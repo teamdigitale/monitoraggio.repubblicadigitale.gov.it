@@ -18,7 +18,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import it.pa.repdgt.ente.exception.ResourceNotFoundException;
-import it.pa.repdgt.ente.repository.ReferentiDelegatiEnteGestoreProgettoRepository;
+import it.pa.repdgt.shared.repository.ReferentiDelegatiEnteGestoreProgettoRepository;
 import it.pa.repdgt.shared.entity.ReferentiDelegatiEnteGestoreProgettoEntity;
 import it.pa.repdgt.shared.entity.key.ReferentiDelegatiEnteGestoreProgettoKey;
 

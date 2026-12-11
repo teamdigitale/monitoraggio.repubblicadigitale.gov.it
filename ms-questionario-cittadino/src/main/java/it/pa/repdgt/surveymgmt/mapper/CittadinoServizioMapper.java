@@ -8,7 +8,7 @@ import javax.validation.constraints.NotNull;
 import org.springframework.stereotype.Component;
 import org.springframework.validation.annotation.Validated;
 
-import it.pa.repdgt.surveymgmt.projection.CittadinoServizioProjection;
+import it.pa.repdgt.shared.projection.CittadinoServizioProjection;
 import it.pa.repdgt.surveymgmt.resource.CittadinoServizioResource;
 
 @Component

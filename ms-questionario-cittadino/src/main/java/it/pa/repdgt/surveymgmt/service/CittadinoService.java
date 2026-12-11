@@ -39,11 +39,11 @@ import it.pa.repdgt.surveymgmt.mapper.CittadinoMapper;
 import it.pa.repdgt.surveymgmt.mongo.repository.QuestionarioCompilatoMongoRepository;
 import it.pa.repdgt.surveymgmt.param.CittadiniPaginatiParam;
 import it.pa.repdgt.surveymgmt.param.FiltroListaCittadiniParam;
-import it.pa.repdgt.surveymgmt.projection.CittadinoProjection;
-import it.pa.repdgt.surveymgmt.projection.DettaglioServizioSchedaCittadinoProjection;
-import it.pa.repdgt.surveymgmt.projection.SedeProjection;
-import it.pa.repdgt.surveymgmt.repository.CittadinoRepository;
-import it.pa.repdgt.surveymgmt.repository.QuestionarioCompilatoRepository;
+import it.pa.repdgt.shared.projection.CittadinoProjection;
+import it.pa.repdgt.shared.projection.DettaglioServizioSchedaCittadinoProjection;
+import it.pa.repdgt.shared.projection.SedeProjection;
+import it.pa.repdgt.shared.repository.CittadinoRepository;
+import it.pa.repdgt.shared.repository.QuestionarioCompilatoRepository;
 import it.pa.repdgt.surveymgmt.request.CittadinoRequest;
 
 @Service

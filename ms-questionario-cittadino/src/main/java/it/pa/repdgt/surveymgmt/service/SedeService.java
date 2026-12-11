@@ -13,8 +13,8 @@ import it.pa.repdgt.shared.exception.CodiceErroreEnum;
 import it.pa.repdgt.surveymgmt.exception.ResourceNotFoundException;
 import it.pa.repdgt.surveymgmt.param.CittadiniPaginatiParam;
 import it.pa.repdgt.surveymgmt.param.FiltroListaCittadiniParam;
-import it.pa.repdgt.surveymgmt.projection.SedeProjection;
-import it.pa.repdgt.surveymgmt.repository.SedeRepository;
+import it.pa.repdgt.shared.projection.SedeProjection;
+import it.pa.repdgt.shared.repository.SedeRepository;
 
 @Service
 public class SedeService {

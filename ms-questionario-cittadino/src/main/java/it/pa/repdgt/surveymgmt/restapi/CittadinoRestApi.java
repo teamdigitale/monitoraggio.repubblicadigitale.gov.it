@@ -31,7 +31,7 @@ import it.pa.repdgt.surveymgmt.dto.RicercaCittadiniDTO;
 import it.pa.repdgt.surveymgmt.dto.SedeDto;
 import it.pa.repdgt.surveymgmt.exception.CittadinoException;
 import it.pa.repdgt.surveymgmt.param.CittadiniPaginatiParam;
-import it.pa.repdgt.surveymgmt.projection.CittadinoProjection;
+import it.pa.repdgt.shared.projection.CittadinoProjection;
 import it.pa.repdgt.surveymgmt.request.CittadinoRequest;
 import it.pa.repdgt.surveymgmt.request.RicercaCittadinoRequest;
 import it.pa.repdgt.surveymgmt.resource.CittadiniPaginatiResource;

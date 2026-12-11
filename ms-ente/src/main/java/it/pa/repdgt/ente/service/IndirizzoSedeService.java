@@ -10,8 +10,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
-import it.pa.repdgt.ente.entity.projection.IndirizzoSedeProjection;
-import it.pa.repdgt.ente.repository.IndirizzoSedeRepository;
+import it.pa.repdgt.shared.projection.IndirizzoSedeProjection;
+import it.pa.repdgt.shared.repository.IndirizzoSedeRepository;
 import it.pa.repdgt.shared.annotation.LogExecutionTime;
 import it.pa.repdgt.shared.annotation.LogMethod;
 import it.pa.repdgt.shared.entity.IndirizzoSedeEntity;

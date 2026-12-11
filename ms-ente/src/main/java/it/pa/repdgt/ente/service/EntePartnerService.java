@@ -19,11 +19,11 @@ import org.springframework.web.multipart.MultipartFile;
 import it.pa.repdgt.ente.bean.EntePartnerUploadBean;
 import it.pa.repdgt.ente.bean.SchedaEntePartnerBean;
 import it.pa.repdgt.ente.bean.SedeBean;
-import it.pa.repdgt.ente.entity.projection.EnteProjection;
-import it.pa.repdgt.ente.entity.projection.UtenteProjection;
+import it.pa.repdgt.shared.projection.EnteProjection;
+import it.pa.repdgt.shared.projection.UtenteProjection;
 import it.pa.repdgt.ente.exception.EnteException;
 import it.pa.repdgt.ente.exception.ResourceNotFoundException;
-import it.pa.repdgt.ente.repository.EntePartnerRepository;
+import it.pa.repdgt.shared.repository.EntePartnerRepository;
 import it.pa.repdgt.ente.request.ReferenteDelegatoPartnerRequest;
 import it.pa.repdgt.ente.restapi.param.EntiPaginatiParam;
 import it.pa.repdgt.ente.util.CSVUtil;
@@ -103,7 +103,7 @@ public class EntePartnerService {
 
 	@LogMethod
 	@LogExecutionTime
-	public List<Long> getEntiPartnerByProgetto(Long idProgetto){
+	public List<EntePartnerEntity> getEntiPartnerByProgetto(Long idProgetto){
 		return this.entePartnerRepository.findEntiPartnerByProgetto(idProgetto);
 	}
 

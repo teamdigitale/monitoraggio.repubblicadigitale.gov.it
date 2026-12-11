@@ -13,8 +13,8 @@ import it.pa.repdgt.shared.annotation.LogMethod;
 import it.pa.repdgt.shared.entity.ProgettoEntity;
 import it.pa.repdgt.shared.exception.CodiceErroreEnum;
 import it.pa.repdgt.surveymgmt.exception.ResourceNotFoundException;
-import it.pa.repdgt.surveymgmt.projection.ProgettoProjection;
-import it.pa.repdgt.surveymgmt.repository.ProgettoRepository;
+import it.pa.repdgt.shared.projection.ProgettoProjection;
+import it.pa.repdgt.shared.repository.ProgettoRepository;
 
 @Service
 @Validated

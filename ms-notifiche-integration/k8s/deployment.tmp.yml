@@ -102,56 +102,6 @@ spec:
                 configMapKeyRef:
                   name: env-${K8S_NAMESPACE}-options
                   key: awsS3UtenteSecretKey
-            - name: AWS.WORKDOCS.ACCESS-KEY
-              valueFrom:
-                configMapKeyRef:
-                  name: env-${K8S_NAMESPACE}-options
-                  key: awsWorkdocsAccessKey
-            - name: AWS.WORKDOCS.SECRET-KEY
-              valueFrom:
-                configMapKeyRef:
-                  name: env-${K8S_NAMESPACE}-options
-                  key: awsWorkdocsSecretKey
-            - name: AWS.WORKDOCS.ORGANIZATION-ID
-              valueFrom:
-                configMapKeyRef:
-                  name: env-${K8S_NAMESPACE}-options
-                  key: awsWorkdocsOrganizationId
-            - name: ROCKET-CHAT.HOST
-              valueFrom:
-                configMapKeyRef:
-                  name: env-${K8S_NAMESPACE}-options
-                  key: rocketChatHost
-            - name: ROCKET-CHAT.BASE-URI
-              valueFrom:
-                configMapKeyRef:
-                  name: env-${K8S_NAMESPACE}-options
-                  key: rocketChatBaseUri
-            - name: ROCKET-CHAT.CLIENT.ACCESS-TOKEN
-              valueFrom:
-                configMapKeyRef:
-                  name: env-${K8S_NAMESPACE}-options
-                  key: rocketChatClientAccessToken
-            - name: ROCKET-CHAT.CLIENT.USER-ID
-              valueFrom:
-                configMapKeyRef:
-                  name: env-${K8S_NAMESPACE}-options
-                  key: rocketChatClientUserId
-            - name: DRUPAL.ENDPOINT
-              valueFrom:
-                configMapKeyRef:
-                  name: env-${K8S_NAMESPACE}-options
-                  key: drupalEndpoint
-            - name: DRUPAL.AUTH.USERNAME
-              valueFrom:
-                configMapKeyRef:
-                  name: env-${K8S_NAMESPACE}-options
-                  key: drupalAuthUsername
-            - name: DRUPAL.AUTH.PASSWORD
-              valueFrom:
-                configMapKeyRef:
-                  name: env-${K8S_NAMESPACE}-options
-                  key: drupalAuthPassword
             - name: ZENDESK_URL
               valueFrom:
                 configMapKeyRef:

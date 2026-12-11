@@ -1,5 +1,6 @@
 package it.pa.repdgt.surveymgmt.dto;
 
+import it.pa.repdgt.shared.dto.ConfigurazioneMinorenniDto;
 import java.util.List;
 
 import lombok.AllArgsConstructor;

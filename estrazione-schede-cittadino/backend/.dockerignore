@@ -1,5 +1,0 @@
-target/
-.env
-.git
-*.iml
-.idea/

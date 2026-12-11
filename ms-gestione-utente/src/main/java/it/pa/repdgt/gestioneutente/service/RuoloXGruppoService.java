@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 
 import it.pa.repdgt.gestioneutente.exception.ResourceNotFoundException;
 import it.pa.repdgt.gestioneutente.exception.RuoloXGruppoException;
-import it.pa.repdgt.gestioneutente.repository.RuoloXGruppoRepository;
+import it.pa.repdgt.shared.repository.RuoloXGruppoRepository;
 import it.pa.repdgt.shared.annotation.LogExecutionTime;
 import it.pa.repdgt.shared.annotation.LogMethod;
 import it.pa.repdgt.shared.entity.RuoloXGruppo;

@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 
 import it.pa.repdgt.shared.entity.VMonitoraggioCaricamentiEntity;
 import it.pa.repdgt.surveymgmt.dto.MonitoraggioCaricamentiDTO;
-import it.pa.repdgt.surveymgmt.repository.VMonitoraggioCaricamentiRepository;
+import it.pa.repdgt.shared.repository.VMonitoraggioCaricamentiRepository;
 import it.pa.repdgt.surveymgmt.request.MonitoraggioCaricamentiRequest;
 import org.springframework.data.domain.Sort;
 

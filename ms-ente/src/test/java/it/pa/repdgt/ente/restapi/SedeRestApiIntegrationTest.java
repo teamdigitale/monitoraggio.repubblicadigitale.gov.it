@@ -12,7 +12,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 
 import it.pa.repdgt.ente.AppTests;
-import it.pa.repdgt.ente.entity.projection.IndirizzoSedeProjection;
+import it.pa.repdgt.shared.projection.IndirizzoSedeProjection;
 import it.pa.repdgt.ente.request.NuovaSedeRequest;
 import it.pa.repdgt.ente.request.NuovaSedeRequest.IndirizzoSedeRequest;
 import it.pa.repdgt.ente.resource.SedeResource;

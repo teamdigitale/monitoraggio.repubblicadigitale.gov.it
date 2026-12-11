@@ -17,7 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import it.pa.repdgt.shared.entity.ProgrammaXQuestionarioTemplateEntity;
 import it.pa.repdgt.shared.entity.key.ProgrammaXQuestionarioTemplateKey;
-import it.pa.repdgt.surveymgmt.repository.ProgrammaXQuestionarioTemplateRepository;
+import it.pa.repdgt.shared.repository.ProgrammaXQuestionarioTemplateRepository;
 
 @ExtendWith(MockitoExtension.class)
 public class ProgrammaXQuestionarioTemplateServiceTest {

@@ -14,7 +14,7 @@ import org.springframework.validation.annotation.Validated;
 import it.pa.repdgt.shared.entity.QuestionarioTemplateEntity;
 import it.pa.repdgt.surveymgmt.collection.QuestionarioTemplateCollection;
 import it.pa.repdgt.surveymgmt.collection.QuestionarioTemplateCollection.SezioneQuestionarioTemplate;
-import it.pa.repdgt.surveymgmt.repository.QuestionarioTemplateSqlRepository;
+import it.pa.repdgt.shared.repository.QuestionarioTemplateSqlRepository;
 import it.pa.repdgt.surveymgmt.request.QuestionarioTemplateRequest;
 import it.pa.repdgt.surveymgmt.request.QuestionarioTemplateRequest.SezioneQuestionarioTemplateRequest;
 import it.pa.repdgt.surveymgmt.resource.QuestionarioTemplateLightResource;

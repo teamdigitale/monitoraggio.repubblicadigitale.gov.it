@@ -9,7 +9,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import it.pa.repdgt.programmaprogetto.repository.UtenteXRuoloRepository;
+import it.pa.repdgt.shared.repository.UtenteXRuoloRepository;
 import it.pa.repdgt.shared.entity.key.UtenteXRuoloKey;
 
 //@SpringBootTest

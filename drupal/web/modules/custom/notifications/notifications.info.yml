@@ -1,5 +1,0 @@
-name: 'Notifications'
-type: module
-description: 'Custom notification module for notification widget'
-core_version_requirement: ^9
-package: CMS

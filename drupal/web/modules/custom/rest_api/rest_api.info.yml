@@ -1,5 +1,0 @@
-name: 'Rest API'
-type: module
-description: 'REST Resource API and custom routes'
-core_version_requirement: ^9
-package: CMS

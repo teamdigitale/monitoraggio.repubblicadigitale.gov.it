@@ -12,7 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import it.pa.repdgt.gestioneutente.exception.UtenteException;
-import it.pa.repdgt.gestioneutente.repository.EntePartnerRepository;
+import it.pa.repdgt.shared.repository.EntePartnerRepository;
 
 //@SpringBootTest
 //@ExtendWith(MockitoExtension.class)

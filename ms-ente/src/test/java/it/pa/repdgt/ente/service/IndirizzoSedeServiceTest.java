@@ -16,8 +16,8 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import it.pa.repdgt.ente.entity.projection.IndirizzoSedeProjection;
-import it.pa.repdgt.ente.repository.IndirizzoSedeRepository;
+import it.pa.repdgt.shared.projection.IndirizzoSedeProjection;
+import it.pa.repdgt.shared.repository.IndirizzoSedeRepository;
 import it.pa.repdgt.shared.entity.IndirizzoSedeEntity;
 
 @ExtendWith(MockitoExtension.class)

@@ -13,7 +13,7 @@ import org.apache.commons.csv.CSVPrinter;
 
 import it.pa.repdgt.opendata.bean.OpenDataCittadinoCSVBean;
 import it.pa.repdgt.opendata.exception.OpenDataCSVExportException;
-import it.pa.repdgt.opendata.projection.OpenDataCittadinoProjection;
+import it.pa.repdgt.shared.projection.OpenDataCittadinoProjection;
 
 public class CSVUtil {
 

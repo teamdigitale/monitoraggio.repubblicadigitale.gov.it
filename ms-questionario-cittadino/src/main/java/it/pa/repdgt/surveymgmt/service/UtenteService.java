@@ -16,7 +16,7 @@ import it.pa.repdgt.shared.entity.UtenteEntity;
 import it.pa.repdgt.shared.entityenum.RuoloUtenteEnum;
 import it.pa.repdgt.shared.exception.CodiceErroreEnum;
 import it.pa.repdgt.surveymgmt.exception.ResourceNotFoundException;
-import it.pa.repdgt.surveymgmt.repository.UtenteRepository;
+import it.pa.repdgt.shared.repository.UtenteRepository;
 
 @Service
 @Validated

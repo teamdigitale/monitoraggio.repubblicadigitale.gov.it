@@ -14,7 +14,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import it.pa.repdgt.shared.entity.ProgrammaEntity;
-import it.pa.repdgt.surveymgmt.repository.ProgrammaRepository;
+import it.pa.repdgt.shared.repository.ProgrammaRepository;
 
 @ExtendWith(MockitoExtension.class)
 public class ProgrammaServiceTest {

@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import it.pa.repdgt.gestioneutente.exception.UtenteException;
 import it.pa.repdgt.gestioneutente.mapper.ContestoMapper;
-import it.pa.repdgt.gestioneutente.repository.UtenteRepository;
+import it.pa.repdgt.shared.repository.UtenteRepository;
 import it.pa.repdgt.gestioneutente.request.CreaContestoRequest;
 import it.pa.repdgt.gestioneutente.request.IntegraContestoRequest;
 import it.pa.repdgt.gestioneutente.resource.ContestoResource;

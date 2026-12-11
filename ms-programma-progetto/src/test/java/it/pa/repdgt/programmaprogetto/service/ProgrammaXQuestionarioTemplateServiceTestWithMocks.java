@@ -15,7 +15,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import it.pa.repdgt.programmaprogetto.repository.ProgrammaXQuestionarioTemplateRepository;
+import it.pa.repdgt.shared.repository.ProgrammaXQuestionarioTemplateRepository;
 import it.pa.repdgt.shared.entity.ProgrammaEntity;
 import it.pa.repdgt.shared.entity.ProgrammaXQuestionarioTemplateEntity;
 import it.pa.repdgt.shared.entity.QuestionarioTemplateEntity;

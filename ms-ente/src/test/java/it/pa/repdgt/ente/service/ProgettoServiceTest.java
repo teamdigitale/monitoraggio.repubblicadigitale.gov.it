@@ -18,7 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import it.pa.repdgt.ente.exception.EnteException;
 import it.pa.repdgt.ente.exception.ResourceNotFoundException;
-import it.pa.repdgt.ente.repository.ProgettoRepository;
+import it.pa.repdgt.shared.repository.ProgettoRepository;
 import it.pa.repdgt.shared.entity.EnteEntity;
 import it.pa.repdgt.shared.entity.ProgettoEntity;
 import it.pa.repdgt.shared.entity.light.ProgettoLightEntity;

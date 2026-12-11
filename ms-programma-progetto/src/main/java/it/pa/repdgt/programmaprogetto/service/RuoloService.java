@@ -8,7 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import it.pa.repdgt.programmaprogetto.exception.RuoloException;
-import it.pa.repdgt.programmaprogetto.repository.RuoloRepository;
+import it.pa.repdgt.shared.repository.RuoloRepository;
 import it.pa.repdgt.shared.annotation.LogExecutionTime;
 import it.pa.repdgt.shared.annotation.LogMethod;
 import it.pa.repdgt.shared.entity.key.UtenteXRuoloKey;

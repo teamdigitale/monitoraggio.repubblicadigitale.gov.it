@@ -26,8 +26,8 @@ import org.springframework.validation.annotation.Validated;
 
 import it.pa.repdgt.opendata.bean.OpenDataCittadinoCSVBean;
 import it.pa.repdgt.opendata.bean.OpenDataDetailsBean;
-import it.pa.repdgt.opendata.projection.OpenDataSqlProjection;
-import it.pa.repdgt.opendata.repository.CittadinoRepository;
+import it.pa.repdgt.shared.projection.OpenDataSqlProjection;
+import it.pa.repdgt.shared.repository.CittadinoRepository;
 import it.pa.repdgt.opendata.util.CSVUtil;
 import it.pa.repdgt.shared.annotation.LogExecutionTime;
 import it.pa.repdgt.shared.annotation.LogMethod;

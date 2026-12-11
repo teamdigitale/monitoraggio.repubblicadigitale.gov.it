@@ -20,6 +20,18 @@ import it.pa.repdgt.shared.data.BasicFileData;
 
 public class Utils {
 
+	/**
+	 * Normalizza il nome di una sede per il confronto: toglie spazi e apostrofi e porta in maiuscolo.
+	 * Deve restare allineata alla query SedeRepository.findSedeByNomeSedeModified, che applica
+	 * la stessa sanificazione (UPPER, REPLACE spazi e apostrofi) alla colonna sede.nome.
+	 */
+	public static String normalizzaNomeSede(String nomeSede) {
+		if(nomeSede == null) {
+			return null;
+		}
+		return nomeSede.replace(" ", "").replace("'", "").toUpperCase();
+	}
+
 	public static String toCamelCase(String str) {
 		String[] strCamel = str.split(" ");
 		String strResult = "";

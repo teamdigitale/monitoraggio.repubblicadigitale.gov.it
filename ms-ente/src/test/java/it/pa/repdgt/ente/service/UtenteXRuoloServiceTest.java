@@ -16,7 +16,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import it.pa.repdgt.ente.exception.UtenteXRuoloException;
-import it.pa.repdgt.ente.repository.UtenteXRuoloRepository;
+import it.pa.repdgt.shared.repository.UtenteXRuoloRepository;
 import it.pa.repdgt.shared.entity.UtenteXRuolo;
 import it.pa.repdgt.shared.entity.key.UtenteXRuoloKey;
 

@@ -16,9 +16,9 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import it.pa.repdgt.programmaprogetto.projection.UtenteFacilitatoreProjection;
-import it.pa.repdgt.programmaprogetto.repository.EnteSedeProgettoFacilitatoreRepository;
-import it.pa.repdgt.programmaprogetto.repository.RuoloRepository;
+import it.pa.repdgt.shared.projection.UtenteFacilitatoreProjection;
+import it.pa.repdgt.shared.repository.EnteSedeProgettoFacilitatoreRepository;
+import it.pa.repdgt.shared.repository.RuoloRepository;
 import it.pa.repdgt.shared.entity.EnteEntity;
 import it.pa.repdgt.shared.entity.EnteSedeProgettoFacilitatoreEntity;
 import it.pa.repdgt.shared.entity.ProgettoEntity;

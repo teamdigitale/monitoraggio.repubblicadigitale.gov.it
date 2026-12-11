@@ -300,7 +300,7 @@ jobs:
           IMAGE_TAG: ${{ needs.DryRunRelease.outputs.version }}
         run: |
           mvn versions:set -DnewVersion=$IMAGE_TAG
-          mvn package
+          mvn package -Drepdgt.version=$IMAGE_TAG
           echo "======DOCKERFILE======"
           cat Dockerfile
           echo "====================="
@@ -451,6 +451,7 @@ jobs:
             fi
             cd "${{ github.workspace }}/$module"
             mvn versions:set -DnewVersion="$NEW_VERSION"
+            mvn versions:set-property -Dproperty=repdgt.version -DnewVersion="$NEW_VERSION"
           done
 
       - name: Push files updated

@@ -8,7 +8,7 @@ import it.pa.repdgt.shared.annotation.LogMethod;
 import it.pa.repdgt.shared.entity.EnteEntity;
 import it.pa.repdgt.shared.exception.CodiceErroreEnum;
 import it.pa.repdgt.surveymgmt.exception.ResourceNotFoundException;
-import it.pa.repdgt.surveymgmt.repository.EnteRepository;
+import it.pa.repdgt.shared.repository.EnteRepository;
 
 @Service
 public class EnteService {

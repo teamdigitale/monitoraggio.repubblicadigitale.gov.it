@@ -64,25 +64,10 @@ public class ApplicationExceptionHandler {
 	}
 
 	@ResponseStatus(value = HttpStatus.INTERNAL_SERVER_ERROR)
-	@ExceptionHandler(value = { UtenteException.class, RocketChatException.class, DrupalException.class,
-			WorkdocsException.class, ZendeskException.class })
-	public Map<String, String> handleBusinessException(Exception exc, HttpServletResponse response) {
+	@ExceptionHandler(value = ZendeskException.class)
+	public Map<String, String> handleBusinessException(ZendeskException exc, HttpServletResponse response) {
 		log.error("Business exception", exc);
-		String errorCode;
-		if (exc instanceof UtenteException) {
-			errorCode = ((UtenteException) exc).getCodiceErroreEnum().toString();
-		} else if (exc instanceof RocketChatException) {
-			errorCode = ((RocketChatException) exc).getCodiceErroreEnum().toString();
-		} else if (exc instanceof DrupalException) {
-			errorCode = ((DrupalException) exc).getCodiceErroreEnum().toString();
-		} else if (exc instanceof WorkdocsException) {
-			errorCode = ((WorkdocsException) exc).getCodiceErroreEnum().toString();
-		} else if (exc instanceof ZendeskException) {
-			errorCode = ((ZendeskException) exc).getCodiceErroreEnum().toString();
-		} else {
-			errorCode = CodiceErroreEnum.G01.toString();
-		}
-		return ErrorResponseBuilder.buildBusiness(exc.getMessage(), errorCode, response);
+		return ErrorResponseBuilder.buildBusiness(exc.getMessage(), exc.getCodiceErroreEnum().toString(), response);
 	}
 
 	@ResponseStatus(value = HttpStatus.INTERNAL_SERVER_ERROR)

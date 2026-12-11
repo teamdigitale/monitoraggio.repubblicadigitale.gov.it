@@ -2,7 +2,7 @@ package it.pa.repdgt.opendata.bean;
 
 import java.io.Serializable;
 
-import it.pa.repdgt.opendata.projection.OpenDataCittadinoProjection;
+import it.pa.repdgt.shared.projection.OpenDataCittadinoProjection;
 import lombok.Getter;
 import lombok.Setter;
 

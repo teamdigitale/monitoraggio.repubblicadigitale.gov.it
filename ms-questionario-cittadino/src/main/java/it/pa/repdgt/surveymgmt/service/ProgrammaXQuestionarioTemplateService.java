@@ -12,7 +12,7 @@ import org.springframework.validation.annotation.Validated;
 import it.pa.repdgt.shared.annotation.LogExecutionTime;
 import it.pa.repdgt.shared.annotation.LogMethod;
 import it.pa.repdgt.shared.entity.ProgrammaXQuestionarioTemplateEntity;
-import it.pa.repdgt.surveymgmt.repository.ProgrammaXQuestionarioTemplateRepository;
+import it.pa.repdgt.shared.repository.ProgrammaXQuestionarioTemplateRepository;
 
 @Service
 @Validated

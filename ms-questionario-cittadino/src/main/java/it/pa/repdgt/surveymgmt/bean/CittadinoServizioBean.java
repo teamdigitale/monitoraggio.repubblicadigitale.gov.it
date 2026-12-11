@@ -3,7 +3,7 @@ package it.pa.repdgt.surveymgmt.bean;
 import java.io.Serializable;
 import java.util.List;
 
-import it.pa.repdgt.surveymgmt.projection.CittadinoServizioProjection;
+import it.pa.repdgt.shared.projection.CittadinoServizioProjection;
 import lombok.Getter;
 import lombok.Setter;
 

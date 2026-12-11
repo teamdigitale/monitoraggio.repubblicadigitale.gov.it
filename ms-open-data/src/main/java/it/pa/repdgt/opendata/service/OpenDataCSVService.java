@@ -17,7 +17,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import it.pa.repdgt.opendata.bean.OpenDataCittadinoCSVBean;
 import it.pa.repdgt.opendata.mongo.collection.SezioneQ3Collection;
 import it.pa.repdgt.opendata.mongo.repository.SezioneQ3Repository;
-import it.pa.repdgt.opendata.repository.CittadinoRepository;
+import it.pa.repdgt.shared.repository.CittadinoRepository;
 import lombok.extern.slf4j.Slf4j;
 
 @Service

@@ -70,10 +70,7 @@ public class RequestWrapper extends HttpServletRequestWrapper {
 				String[] codFiscTinit = jsonCodiceFiscale.asText().split("-");
 
 				this.codiceFiscale = codFiscTinit.length > 1 ? codFiscTinit[1] : codFiscTinit[0];
-				if(FilterUtil.DRUPAL_USER.equals(this.codiceFiscale))
-					this.codiceRuolo = "DTD";
-				else
-					this.codiceRuolo = codiceRuolo.get();
+				this.codiceRuolo = codiceRuolo.get();
 
 				/*se ci troviamo in caso di chiamata a API con HTTP METHOD <> GET 
 				 * allora facciamo arricchimento body con codiceFiscale e codiceRuolo

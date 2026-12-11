@@ -26,7 +26,6 @@ public class FilterUtil {
 	public static final String ID_PROGRAMMA = "idProgramma";
 	public static final String ID_PROGETTO = "idProgetto";
 	public static final String ID_ENTE = "idEnte";
-	public static final String DRUPAL_USER = "Drupal_User";
 	
 	@Autowired
 	private BrokenAccessControlRepository brokenAccessControlRepository;
@@ -45,10 +44,6 @@ public class FilterUtil {
 			"^/v2/api-docs*"
 			);
 
-	public static final List<String> ENDPOINT_DRUPAL = Arrays.asList(
-			"^/utente/all$",
-			"^/gruppo/all$"
-	);
 	public static final CharSequence VERIFICA_PROFILO_BASE_URI = "/contesto/sceltaProfilo";
 
 	//metodo per il problema di timeout su ambiente di DEV per il match delle REGEXP per far passare le api per anonimo
@@ -85,10 +80,6 @@ public class FilterUtil {
 		
 		public static boolean isEndpointNotChecked(String endpoint) {
 			return endpointMatcher(endpoint, ENDPOINT_NOT_CHECKED);
-		}
-		
-		public static boolean isEndpointDrupal(String endpoint) {
-			return endpointMatcher(endpoint, ENDPOINT_DRUPAL);
 		}
 		
 		public static boolean isEndpointSwagger(String endpoint) {

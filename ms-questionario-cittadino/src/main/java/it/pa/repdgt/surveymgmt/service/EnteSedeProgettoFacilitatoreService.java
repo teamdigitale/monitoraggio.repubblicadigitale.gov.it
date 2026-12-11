@@ -15,9 +15,9 @@ import it.pa.repdgt.shared.entity.key.EnteSedeProgettoFacilitatoreKey;
 import it.pa.repdgt.shared.exception.CodiceErroreEnum;
 import it.pa.repdgt.shared.restapi.param.SceltaProfiloParam;
 import it.pa.repdgt.surveymgmt.exception.ResourceNotFoundException;
-import it.pa.repdgt.surveymgmt.projection.EnteProjection;
-import it.pa.repdgt.surveymgmt.projection.SedeProjection;
-import it.pa.repdgt.surveymgmt.repository.EnteSedeProgettoFacilitatoreRepository;
+import it.pa.repdgt.shared.projection.EnteProjection;
+import it.pa.repdgt.shared.projection.SedeProjection;
+import it.pa.repdgt.shared.repository.EnteSedeProgettoFacilitatoreRepository;
 
 @Service
 @Validated

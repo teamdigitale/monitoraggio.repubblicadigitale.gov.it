@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 
 import it.pa.repdgt.programmaprogetto.exception.ProgrammaException;
 import it.pa.repdgt.programmaprogetto.exception.ResourceNotFoundException;
-import it.pa.repdgt.programmaprogetto.repository.EnteRepository;
+import it.pa.repdgt.shared.repository.EnteRepository;
 import it.pa.repdgt.shared.annotation.LogExecutionTime;
 import it.pa.repdgt.shared.annotation.LogMethod;
 import it.pa.repdgt.shared.entity.EnteEntity;

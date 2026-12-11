@@ -10,7 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import it.pa.repdgt.ente.exception.RuoloException;
-import it.pa.repdgt.ente.repository.RuoloRepository;
+import it.pa.repdgt.shared.repository.RuoloRepository;
 import it.pa.repdgt.shared.annotation.LogExecutionTime;
 import it.pa.repdgt.shared.annotation.LogMethod;
 import it.pa.repdgt.shared.entity.RuoloEntity;
@@ -36,7 +36,8 @@ public class RuoloService {
 	@LogMethod
 	@LogExecutionTime
 	public RuoloEntity getRuoloByCodiceRuolo(String codiceRuolo) {
-		return this.ruoloRepository.findByCodice(codiceRuolo);
+		return this.ruoloRepository.findByCodice(codiceRuolo)
+				.orElseThrow(() -> new RuoloException(String.format("Ruolo con codice '%s' non esiste", codiceRuolo), CodiceErroreEnum.U09));
 	}
 
 	@LogMethod

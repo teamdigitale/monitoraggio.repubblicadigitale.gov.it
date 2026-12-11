@@ -1,5 +1,0 @@
-name: 'Banned Words'
-type: module
-description: 'Module to configure the banned words in comments'
-core_version_requirement: ^9.0
-package: CMS

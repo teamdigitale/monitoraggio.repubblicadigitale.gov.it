@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import it.pa.repdgt.shared.annotation.LogExecutionTime;
 import it.pa.repdgt.shared.annotation.LogMethod;
 import it.pa.repdgt.shared.entity.RuoloEntity;
-import it.pa.repdgt.surveymgmt.repository.RuoloRepository;
+import it.pa.repdgt.shared.repository.RuoloRepository;
 
 @Service
 public class RuoloService {

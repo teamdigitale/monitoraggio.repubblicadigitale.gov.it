@@ -13,7 +13,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import it.pa.repdgt.ente.repository.IndirizzoSedeFasciaOrariaRepository;
+import it.pa.repdgt.shared.repository.IndirizzoSedeFasciaOrariaRepository;
 import it.pa.repdgt.shared.entity.IndirizzoSedeFasciaOrariaEntity;
 
 @ExtendWith(MockitoExtension.class)

@@ -1,6 +1,6 @@
 package it.pa.repdgt.surveymgmt.service;
 
-import it.pa.repdgt.surveymgmt.projection.SedeProjection;
+import it.pa.repdgt.shared.projection.SedeProjection;
 import lombok.Setter;
 
 //@ExtendWith(MockitoExtension.class)

@@ -5,9 +5,9 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import it.pa.repdgt.ente.entity.projection.UtenteProjection;
+import it.pa.repdgt.shared.projection.UtenteProjection;
 import it.pa.repdgt.ente.exception.ResourceNotFoundException;
-import it.pa.repdgt.ente.repository.ReferentiDelegatiEntePartnerDiProgettoRepository;
+import it.pa.repdgt.shared.repository.ReferentiDelegatiEntePartnerDiProgettoRepository;
 import it.pa.repdgt.shared.annotation.LogExecutionTime;
 import it.pa.repdgt.shared.annotation.LogMethod;
 import it.pa.repdgt.shared.entity.ReferentiDelegatiEntePartnerDiProgettoEntity;

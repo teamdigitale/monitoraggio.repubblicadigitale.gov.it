@@ -16,7 +16,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import it.pa.repdgt.gestioneutente.exception.ResourceNotFoundException;
-import it.pa.repdgt.gestioneutente.repository.PermessoRepository;
+import it.pa.repdgt.shared.repository.PermessoRepository;
 import it.pa.repdgt.shared.entity.PermessoEntity;
 
 //@ExtendWith(MockitoExtension.class)

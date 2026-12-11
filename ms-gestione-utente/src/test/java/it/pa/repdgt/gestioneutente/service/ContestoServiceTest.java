@@ -21,16 +21,16 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import it.pa.repdgt.gestioneutente.entity.projection.ProfiloProjection;
-import it.pa.repdgt.gestioneutente.entity.projection.ProgettoEnteProjection;
-import it.pa.repdgt.gestioneutente.entity.projection.ProgettoEnteSedeProjection;
-import it.pa.repdgt.gestioneutente.entity.projection.ReferenteDelegatoEnteGestoreProgettoProjection;
+import it.pa.repdgt.shared.projection.ProfiloProjection;
+import it.pa.repdgt.shared.projection.ProgettoEnteProjection;
+import it.pa.repdgt.shared.projection.ProgettoEnteSedeProjection;
+import it.pa.repdgt.shared.projection.ReferenteDelegatoEnteGestoreProgettoProjection;
 import it.pa.repdgt.gestioneutente.exception.ContestoException;
 import it.pa.repdgt.gestioneutente.exception.ResourceNotFoundException;
-import it.pa.repdgt.gestioneutente.repository.ContestoRepository;
-import it.pa.repdgt.gestioneutente.repository.GruppoRepository;
-import it.pa.repdgt.gestioneutente.repository.PermessoRepository;
-import it.pa.repdgt.gestioneutente.repository.UtenteRepository;
+import it.pa.repdgt.shared.repository.ProgrammaRepository;
+import it.pa.repdgt.shared.repository.GruppoRepository;
+import it.pa.repdgt.shared.repository.PermessoRepository;
+import it.pa.repdgt.shared.repository.UtenteRepository;
 import it.pa.repdgt.gestioneutente.request.IntegraContestoRequest;
 import it.pa.repdgt.gestioneutente.resource.RuoloResource;
 import it.pa.repdgt.shared.awsintegration.service.EmailService;
@@ -55,7 +55,7 @@ public class ContestoServiceTest {
 	@Mock
 	private UtenteService utenteService;
 	@Mock
-	private ContestoRepository contestoRepository;
+	private ProgrammaRepository contestoRepository;
 	@Mock
 	private GruppoRepository gruppoRepository;
 	@Mock

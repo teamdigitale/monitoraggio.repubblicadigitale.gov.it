@@ -18,8 +18,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import it.pa.repdgt.opendata.mongo.collection.SezioneQ3Collection;
 import it.pa.repdgt.opendata.mongo.repository.SezioneQ3Repository;
-import it.pa.repdgt.opendata.projection.OpenDataCittadinoProjection;
-import it.pa.repdgt.opendata.repository.CittadinoRepository;
+import it.pa.repdgt.shared.projection.OpenDataCittadinoProjection;
+import it.pa.repdgt.shared.repository.CittadinoRepository;
 import lombok.Setter;
 
 //@ExtendWith(MockitoExtension.class)

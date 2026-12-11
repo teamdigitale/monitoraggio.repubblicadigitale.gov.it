@@ -26,7 +26,7 @@ import org.springframework.mock.web.MockMultipartFile;
 import it.pa.repdgt.ente.bean.EntePartnerUploadBean;
 import it.pa.repdgt.ente.exception.EnteException;
 import it.pa.repdgt.ente.exception.ResourceNotFoundException;
-import it.pa.repdgt.ente.repository.EntePartnerRepository;
+import it.pa.repdgt.shared.repository.EntePartnerRepository;
 import it.pa.repdgt.ente.request.ReferenteDelegatoPartnerRequest;
 import it.pa.repdgt.shared.entity.EnteEntity;
 import it.pa.repdgt.shared.entity.EntePartnerEntity;
@@ -67,7 +67,7 @@ public class EntePartnerServiceTest {
 	List<ReferentiDelegatiEntePartnerDiProgettoEntity> listaReferentiDelegati;
 	UtenteEntity utente1;
 	ReferenteDelegatoPartnerRequest referenteDelegatoPartnerRequest;
-	List<Long> listaIdEntiPartner;
+	List<EntePartnerEntity> listaEntiPartner;
 	RuoloEntity ruolo1;
 	MockMultipartFile file;
 	EntePartnerUploadBean entePartnerUploadBean;
@@ -105,8 +105,8 @@ public class EntePartnerServiceTest {
 		referenteDelegatoPartnerRequest.setIdEntePartner(ente1.getId());
 		referenteDelegatoPartnerRequest.setIdProgettoDelPartner(progetto1.getId());
 		referenteDelegatoPartnerRequest.setMansione("mansione");
-		listaIdEntiPartner = new ArrayList<>();
-		listaIdEntiPartner.add(ente1.getId());
+		listaEntiPartner = new ArrayList<>();
+		listaEntiPartner.add(entePartnerEntity);
 		ruolo1 = new RuoloEntity();
 		ruolo1.setCodice("DEPP");
 		data = new byte[] {1, 2, 3, 4};
@@ -131,9 +131,9 @@ public class EntePartnerServiceTest {
 	
 	@Test
 	public void getEntiPartnerByProgettoTest() {
-		List<Long> listaIdEntiPartner = new ArrayList<>();
-		listaIdEntiPartner.add(ente1.getId());
-		when(this.entePartnerRepository.findEntiPartnerByProgetto(progetto1.getId())).thenReturn(listaIdEntiPartner);
+		List<EntePartnerEntity> listaEntiPartner = new ArrayList<>();
+		listaEntiPartner.add(entePartnerEntity);
+		when(this.entePartnerRepository.findEntiPartnerByProgetto(progetto1.getId())).thenReturn(listaEntiPartner);
 		entePartnerService.getEntiPartnerByProgetto(progetto1.getId());
 	}
 	
@@ -194,7 +194,7 @@ public class EntePartnerServiceTest {
 	public void associaReferenteODelegatoPartnerTest() {
 		when(this.progettoService.esisteProgettoById(referenteDelegatoPartnerRequest.getIdProgettoDelPartner())).thenReturn(true);
 		when(this.enteService.esisteEnteById(referenteDelegatoPartnerRequest.getIdEntePartner())).thenReturn(true);
-		when(this.entePartnerRepository.findEntiPartnerByProgetto(progetto1.getId())).thenReturn(listaIdEntiPartner);
+		when(this.entePartnerRepository.findEntiPartnerByProgetto(progetto1.getId())).thenReturn(listaEntiPartner);
 		when(this.utenteService.getUtenteByCodiceFiscale(utente1.getCodiceFiscale())).thenReturn(utente1);
 		when(this.referentiDelegatiEntePartnerDiProgettoService.esisteById(Mockito.any(ReferentiDelegatiEntePartnerDiProgettoKey.class))).thenReturn(false);
 		when(this.ruoloService.getRuoloByCodiceRuolo(referenteDelegatoPartnerRequest.getCodiceRuoloRefDeg())).thenReturn(ruolo1);
@@ -224,7 +224,7 @@ public class EntePartnerServiceTest {
 		//test KO per utente inesistente
 		when(this.progettoService.esisteProgettoById(referenteDelegatoPartnerRequest.getIdProgettoDelPartner())).thenReturn(true);
 		when(this.enteService.esisteEnteById(referenteDelegatoPartnerRequest.getIdEntePartner())).thenReturn(true);
-		when(this.entePartnerRepository.findEntiPartnerByProgetto(progetto1.getId())).thenReturn(listaIdEntiPartner);
+		when(this.entePartnerRepository.findEntiPartnerByProgetto(progetto1.getId())).thenReturn(listaEntiPartner);
 		when(this.utenteService.getUtenteByCodiceFiscale(utente1.getCodiceFiscale())).thenThrow(ResourceNotFoundException.class);
 		Assertions.assertThrows(EnteException.class, () -> 	entePartnerService.associaReferenteODelegatoPartner(referenteDelegatoPartnerRequest));
 		assertThatExceptionOfType(EnteException.class);
@@ -236,7 +236,7 @@ public class EntePartnerServiceTest {
 		referenteDelegatoPartnerRequest.setCodiceRuoloRefDeg("DSCU");
 		when(this.progettoService.esisteProgettoById(referenteDelegatoPartnerRequest.getIdProgettoDelPartner())).thenReturn(true);
 		when(this.enteService.esisteEnteById(referenteDelegatoPartnerRequest.getIdEntePartner())).thenReturn(true);
-		when(this.entePartnerRepository.findEntiPartnerByProgetto(progetto1.getId())).thenReturn(listaIdEntiPartner);
+		when(this.entePartnerRepository.findEntiPartnerByProgetto(progetto1.getId())).thenReturn(listaEntiPartner);
 		when(this.utenteService.getUtenteByCodiceFiscale(utente1.getCodiceFiscale())).thenReturn(utente1);
 		Assertions.assertThrows(EnteException.class, () -> 	entePartnerService.associaReferenteODelegatoPartner(referenteDelegatoPartnerRequest));
 		assertThatExceptionOfType(EnteException.class);
@@ -247,7 +247,7 @@ public class EntePartnerServiceTest {
 		//test KO per associazione referente/delegato già esistente
 		when(this.progettoService.esisteProgettoById(referenteDelegatoPartnerRequest.getIdProgettoDelPartner())).thenReturn(true);
 		when(this.enteService.esisteEnteById(referenteDelegatoPartnerRequest.getIdEntePartner())).thenReturn(true);
-		when(this.entePartnerRepository.findEntiPartnerByProgetto(progetto1.getId())).thenReturn(listaIdEntiPartner);
+		when(this.entePartnerRepository.findEntiPartnerByProgetto(progetto1.getId())).thenReturn(listaEntiPartner);
 		when(this.utenteService.getUtenteByCodiceFiscale(utente1.getCodiceFiscale())).thenReturn(utente1);
 		when(this.referentiDelegatiEntePartnerDiProgettoService.esisteById(Mockito.any(ReferentiDelegatiEntePartnerDiProgettoKey.class))).thenReturn(true);
 		Assertions.assertThrows(EnteException.class, () -> 	entePartnerService.associaReferenteODelegatoPartner(referenteDelegatoPartnerRequest));

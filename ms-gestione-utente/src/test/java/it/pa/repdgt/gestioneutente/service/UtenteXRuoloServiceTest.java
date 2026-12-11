@@ -15,7 +15,7 @@ import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import it.pa.repdgt.gestioneutente.exception.UtenteXRuoloException;
-import it.pa.repdgt.gestioneutente.repository.UtenteXRuoloRepository;
+import it.pa.repdgt.shared.repository.UtenteXRuoloRepository;
 import it.pa.repdgt.shared.entity.UtenteXRuolo;
 import it.pa.repdgt.shared.entity.key.UtenteXRuoloKey;
 

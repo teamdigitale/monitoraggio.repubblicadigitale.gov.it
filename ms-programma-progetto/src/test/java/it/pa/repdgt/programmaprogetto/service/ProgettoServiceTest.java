@@ -39,14 +39,14 @@ import it.pa.repdgt.programmaprogetto.exception.ProgettoException;
 import it.pa.repdgt.programmaprogetto.exception.ResourceNotFoundException;
 import it.pa.repdgt.programmaprogetto.mapper.ProgettoMapper;
 import it.pa.repdgt.programmaprogetto.mapper.ProgrammaMapper;
-import it.pa.repdgt.programmaprogetto.repository.EnteRepository;
-import it.pa.repdgt.programmaprogetto.repository.EnteSedeProgettoRepository;
-import it.pa.repdgt.programmaprogetto.repository.ProgettoRepository;
-import it.pa.repdgt.programmaprogetto.repository.ProgrammaRepository;
-import it.pa.repdgt.programmaprogetto.repository.QuestionarioTemplateSqlRepository;
-import it.pa.repdgt.programmaprogetto.repository.ReferentiDelegatiEnteGestoreProgettoRepository;
-import it.pa.repdgt.programmaprogetto.repository.ReferentiDelegatiEntePartnerRepository;
-import it.pa.repdgt.programmaprogetto.repository.RuoloRepository;
+import it.pa.repdgt.shared.repository.EnteRepository;
+import it.pa.repdgt.shared.repository.EnteSedeProgettoRepository;
+import it.pa.repdgt.shared.repository.ProgettoRepository;
+import it.pa.repdgt.shared.repository.ProgrammaRepository;
+import it.pa.repdgt.shared.repository.QuestionarioTemplateSqlRepository;
+import it.pa.repdgt.shared.repository.ReferentiDelegatiEnteGestoreProgettoRepository;
+import it.pa.repdgt.shared.repository.ReferentiDelegatiEntePartnerDiProgettoRepository;
+import it.pa.repdgt.shared.repository.RuoloRepository;
 import it.pa.repdgt.programmaprogetto.request.FiltroRequest;
 import it.pa.repdgt.programmaprogetto.request.ProgettiParam;
 import it.pa.repdgt.programmaprogetto.request.ProgettoFiltroRequest;
@@ -88,7 +88,7 @@ public class ProgettoServiceTest {
 	@Mock
 	private ReferentiDelegatiEnteGestoreProgettoRepository referentiDelegatiEnteGestoreProgettoRepository;
 	@Mock
-	private ReferentiDelegatiEntePartnerRepository referentiDelegatiEntePartnerRepository;
+	private ReferentiDelegatiEntePartnerDiProgettoRepository referentiDelegatiEntePartnerRepository;
 	@Mock
 	private EnteSedeProgettoRepository enteSedeProgettoRepository;
 	@Mock

@@ -21,9 +21,9 @@ import org.springframework.beans.factory.annotation.Value;
 
 import it.pa.repdgt.opendata.bean.OpenDataCittadinoCSVBean;
 import it.pa.repdgt.opendata.bean.OpenDataDetailsBean;
-import it.pa.repdgt.opendata.projection.OpenDataCittadinoProjection;
-import it.pa.repdgt.opendata.projection.OpenDataSqlProjection;
-import it.pa.repdgt.opendata.repository.CittadinoRepository;
+import it.pa.repdgt.shared.projection.OpenDataCittadinoProjection;
+import it.pa.repdgt.shared.projection.OpenDataSqlProjection;
+import it.pa.repdgt.shared.repository.CittadinoRepository;
 import it.pa.repdgt.shared.awsintegration.service.S3Service;
 import lombok.Setter;
 import software.amazon.awssdk.core.ResponseBytes;

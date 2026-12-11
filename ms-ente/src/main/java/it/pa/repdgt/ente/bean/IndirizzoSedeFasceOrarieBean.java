@@ -1,6 +1,6 @@
 package it.pa.repdgt.ente.bean;
 
-import it.pa.repdgt.ente.entity.projection.IndirizzoSedeProjection;
+import it.pa.repdgt.shared.projection.IndirizzoSedeProjection;
 import lombok.Getter;
 import lombok.Setter;
 

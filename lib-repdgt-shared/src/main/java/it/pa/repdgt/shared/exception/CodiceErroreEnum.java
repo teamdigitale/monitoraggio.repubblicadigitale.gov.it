@@ -143,15 +143,6 @@ public enum CodiceErroreEnum {
 	,PR08("Errore export csv progetti")
 	,PR09("Errore Impossibile Assegnare gestore progetto per il progetto. Unico Facilitatore o Volontario attivo sul progetto")
 	
-	,D01("Errore chiamata servizio Drupal")
-	
-	,WD01("Errore creazione utente Workdocs")
-	,WD02("Errore attivazione utente Workdocs")
-	
-	,RC01("Errore tecnico creazione utente RocketChat")
-	,RC02("Errore creazione utente RocketChat")
-	,RC03("Errore recupero token utente RocketChat")
-	
 	,A02("Errore tentativo accesso a risorsa non permesso")
 	,A03("Non si dispone dei permessi per compilare il questionario")
 	,A04("Sezionario q4 completamente mancante, almeno una risposta deve essere selezionata")

@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import it.pa.repdgt.surveymgmt.dto.ConfigurazioneMinorenniDto;
+import it.pa.repdgt.shared.dto.ConfigurazioneMinorenniDto;
 import it.pa.repdgt.surveymgmt.dto.ListaConfigurazioniMinorenniPaginatiDTO;
 import it.pa.repdgt.surveymgmt.dto.ProgrammaDaAbilitareDTO;
 import it.pa.repdgt.surveymgmt.request.ConfigurazioneMinorenniPaginatiRequest;

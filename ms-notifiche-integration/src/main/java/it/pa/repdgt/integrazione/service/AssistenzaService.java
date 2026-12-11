@@ -21,8 +21,8 @@ import org.zendesk.client.v2.model.Ticket.Requester;
 
 import it.pa.repdgt.integrazione.dto.AllegatoDTO;
 import it.pa.repdgt.integrazione.dto.AreaTematicaDTO;
-import it.pa.repdgt.integrazione.entity.AssistenzaTematicheEntity;
-import it.pa.repdgt.integrazione.repository.AssistenzaTematicheRepository;
+import it.pa.repdgt.shared.entity.AssistenzaTematicheEntity;
+import it.pa.repdgt.shared.repository.AssistenzaTematicheRepository;
 import it.pa.repdgt.integrazione.request.AperturaTicketRequest;
 import it.pa.repdgt.shared.data.BasicData;
 import it.pa.repdgt.shared.data.BasicFileData;

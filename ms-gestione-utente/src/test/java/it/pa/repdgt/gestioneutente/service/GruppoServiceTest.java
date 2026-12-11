@@ -17,7 +17,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import it.pa.repdgt.gestioneutente.exception.ResourceNotFoundException;
-import it.pa.repdgt.gestioneutente.repository.GruppoRepository;
+import it.pa.repdgt.shared.repository.GruppoRepository;
 import it.pa.repdgt.shared.entity.GruppoEntity;
 
 //@ExtendWith(MockitoExtension.class)

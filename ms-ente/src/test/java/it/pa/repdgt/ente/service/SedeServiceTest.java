@@ -23,8 +23,8 @@ import it.pa.repdgt.ente.exception.ResourceNotFoundException;
 import it.pa.repdgt.ente.exception.SedeException;
 import it.pa.repdgt.ente.mapper.IndirizzoSedeMapper;
 import it.pa.repdgt.ente.mapper.SedeMapper;
-import it.pa.repdgt.ente.repository.IndirizzoSedeFasciaOrariaRepository;
-import it.pa.repdgt.ente.repository.SedeRepository;
+import it.pa.repdgt.shared.repository.IndirizzoSedeFasciaOrariaRepository;
+import it.pa.repdgt.shared.repository.SedeRepository;
 import it.pa.repdgt.ente.request.NuovaSedeRequest;
 import it.pa.repdgt.ente.request.NuovaSedeRequest.IndirizzoSedeRequest;
 import it.pa.repdgt.shared.entity.EnteEntity;
@@ -106,6 +106,8 @@ public class SedeServiceTest {
 	
 @Test
 public void creaNuovaSedeTest() {
+    // indirizzo senza id: la creazione passa dal mapper toEntityFrom
+    indirizzoSedeRequest.setId(null);
     String modifiedNome = nuovaSedeRequest.getNome().replace(" ", "").toUpperCase();
     nuovaSedeRequest.setNome(modifiedNome);
     when(this.sedeRepository.findSedeByNomeSedeModified(modifiedNome)).thenReturn(Optional.empty());
@@ -137,12 +139,21 @@ public void creaNuovaSedeTest() {
 	}
 	
 	@Test
+	public void creaNuovaSedeNomeConApostrofoKOTest() {
+		// Spazi e apostrofi vengono sanificati prima del controllo di esistenza
+		nuovaSedeRequest.setNome("Biblioteca dell'Aquila");
+		when(this.sedeRepository.findSedeByNomeSedeModified("BIBLIOTECADELLAQUILA")).thenReturn(Optional.of(sede1));
+		Assertions.assertThrows(SedeException.class, () -> sedeService.creaNuovaSede(nuovaSedeRequest));
+		verify(sedeRepository).findSedeByNomeSedeModified("BIBLIOTECADELLAQUILA");
+	}
+	
+	@Test
 	public void aggiornaSedeTest() {
 		//test con ID indirizzo diverso da null, quindi va in aggiornamento
 		when(this.sedeRepository.existsById(sede1.getId())).thenReturn(true);
 		when(this.sedeRepository.findById(sede1.getId())).thenReturn(Optional.of(sede1));
-		when(this.indirizzoSedeMapper.toEntityFrom(indirizzoSedeRequest)).thenReturn(indirizzoSedeEntity);
 		when(this.indirizzoSedeService.getIndirizzoSedeById(indirizzoSedeRequest.getId())).thenReturn(indirizzoSedeEntity);
+		when(this.indirizzoSedeService.salvaIndirizzoSede(indirizzoSedeEntity)).thenReturn(indirizzoSedeEntity);
 		sedeService.aggiornaSede(sede1.getId(), nuovaSedeRequest);
 	}
 	

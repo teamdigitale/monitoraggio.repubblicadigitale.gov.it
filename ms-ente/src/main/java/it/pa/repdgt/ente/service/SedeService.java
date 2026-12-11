@@ -20,17 +20,18 @@ import it.pa.repdgt.ente.bean.DettaglioSedeBean;
 import it.pa.repdgt.ente.bean.FasciaOrariaBean;
 import it.pa.repdgt.ente.bean.IndirizzoSedeFasceOrarieBean;
 import it.pa.repdgt.ente.bean.SchedaSedeBean;
-import it.pa.repdgt.ente.entity.projection.IndirizzoSedeProjection;
-import it.pa.repdgt.ente.entity.projection.UtenteProjection;
+import it.pa.repdgt.shared.projection.IndirizzoSedeProjection;
+import it.pa.repdgt.shared.projection.UtenteProjection;
 import it.pa.repdgt.ente.exception.ResourceNotFoundException;
 import it.pa.repdgt.ente.exception.SedeException;
 import it.pa.repdgt.ente.mapper.IndirizzoSedeMapper;
 import it.pa.repdgt.ente.mapper.SedeMapper;
-import it.pa.repdgt.ente.repository.SedeRepository;
+import it.pa.repdgt.shared.repository.SedeRepository;
 import it.pa.repdgt.ente.request.NuovaSedeRequest;
 import it.pa.repdgt.ente.request.NuovaSedeRequest.IndirizzoSedeRequest;
 import it.pa.repdgt.shared.annotation.LogExecutionTime;
 import it.pa.repdgt.shared.annotation.LogMethod;
+import it.pa.repdgt.shared.util.Utils;
 import it.pa.repdgt.shared.entity.IndirizzoSedeEntity;
 import it.pa.repdgt.shared.entity.IndirizzoSedeFasciaOrariaEntity;
 import it.pa.repdgt.shared.entity.ProgettoEntity;
@@ -90,7 +91,7 @@ public class SedeService {
 	@Transactional(rollbackOn = Exception.class)
 	public SedeEntity creaNuovaSede(@NotNull final NuovaSedeRequest nuovaSedeRequest) {
 		final String nomeSede = nuovaSedeRequest.getNome().trim();
-		final String nomeSedeModified = nomeSede.replace(" ", "").toUpperCase();
+		final String nomeSedeModified = Utils.normalizzaNomeSede(nomeSede);
 		if (this.esisteSedeByNome(nomeSedeModified)) {
 			final String messaggioErrore = String.format("Errore Creazione Sede. Sede con nome='%s' già presente",
 					nomeSede);

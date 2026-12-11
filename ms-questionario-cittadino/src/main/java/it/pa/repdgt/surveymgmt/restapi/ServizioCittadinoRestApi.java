@@ -12,7 +12,7 @@ import it.pa.repdgt.surveymgmt.exception.ServizioException;
 import it.pa.repdgt.surveymgmt.mapper.CittadinoServizioMapper;
 import it.pa.repdgt.surveymgmt.mapper.GetCittadinoServizioMapper;
 import it.pa.repdgt.surveymgmt.param.FiltroListaCittadiniServizioParam;
-import it.pa.repdgt.surveymgmt.projection.GetCittadinoProjection;
+import it.pa.repdgt.shared.projection.GetCittadinoProjection;
 import it.pa.repdgt.surveymgmt.request.GetCittadiniRequest;
 import it.pa.repdgt.surveymgmt.request.NuovoCittadinoServizioRequest;
 import it.pa.repdgt.surveymgmt.request.QuestionarioCompilatoAnonimoRequest;

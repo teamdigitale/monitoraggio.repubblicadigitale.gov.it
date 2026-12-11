@@ -19,6 +19,7 @@
 
 	<properties>
 		<skipTests>true</skipTests>
+		<repdgt.version>1.63.0</repdgt.version>
 		<java.version>8</java.version>
 		<maven.compiler.source>1.8</maven.compiler.source>
 		<maven.compiler.target>1.8</maven.compiler.target>
@@ -67,7 +68,7 @@
 		<dependency>
 			<groupId>it.pa.repdgt</groupId>
 			<artifactId>repdgt-shared</artifactId>
-			<version>LATEST</version>
+			<version>${repdgt.version}</version>
 		</dependency>
 	</dependencies>
 

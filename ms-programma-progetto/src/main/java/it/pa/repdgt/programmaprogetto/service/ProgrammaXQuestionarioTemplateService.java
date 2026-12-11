@@ -9,7 +9,7 @@ import javax.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import it.pa.repdgt.programmaprogetto.repository.ProgrammaXQuestionarioTemplateRepository;
+import it.pa.repdgt.shared.repository.ProgrammaXQuestionarioTemplateRepository;
 import it.pa.repdgt.shared.annotation.LogExecutionTime;
 import it.pa.repdgt.shared.annotation.LogMethod;
 import it.pa.repdgt.shared.entity.ProgrammaXQuestionarioTemplateEntity;

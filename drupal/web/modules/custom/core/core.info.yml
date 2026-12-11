@@ -1,5 +1,0 @@
-name: 'CMS Core'
-type: module
-description: 'CMS Core project module'
-core_version_requirement: ^9
-package: CMS

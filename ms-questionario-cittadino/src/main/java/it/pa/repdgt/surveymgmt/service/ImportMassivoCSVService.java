@@ -1,8 +1,15 @@
 package it.pa.repdgt.surveymgmt.service;
 
+import it.pa.repdgt.shared.repository.RegistroAttivitaRepository;
+import it.pa.repdgt.shared.repository.ServizioSqlRepository;
+import it.pa.repdgt.shared.repository.ServizioXCittadinoRepository;
+import it.pa.repdgt.shared.repository.EnteSedeProgettoFacilitatoreRepository;
+import it.pa.repdgt.shared.repository.ProgettoRepository;
+import it.pa.repdgt.shared.repository.SedeRepository;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import it.pa.repdgt.shared.entity.*;
+import it.pa.repdgt.shared.util.Utils;
 import it.pa.repdgt.shared.entity.key.EnteSedeProgettoFacilitatoreKey;
 import it.pa.repdgt.shared.entityenum.JobStatusEnum;
 import it.pa.repdgt.shared.entityenum.PolicyEnum;
@@ -22,7 +29,7 @@ import it.pa.repdgt.surveymgmt.exception.ValidationException;
 import it.pa.repdgt.surveymgmt.model.ElaboratoCSVRequest;
 import it.pa.repdgt.surveymgmt.model.ElaboratoCSVResponse;
 import it.pa.repdgt.surveymgmt.mongo.repository.SezioneQ3Respository;
-import it.pa.repdgt.surveymgmt.repository.*;
+import it.pa.repdgt.shared.repository.UtenteRepository;
 import it.pa.repdgt.surveymgmt.request.QuestionarioCompilatoRequest;
 import it.pa.repdgt.surveymgmt.request.ServizioRequest;
 import it.pa.repdgt.surveymgmt.restapi.ServizioCittadinoRestApi;
@@ -229,7 +236,7 @@ public class ImportMassivoCSVService {
                         throw new ResourceNotFoundException(NoteCSV.NOTE_VOLONTARIO_NON_PRESENTE, CodiceErroreEnum.C01);
                     }
                 }
-                String nominativoSedeModified = servizioElaborato.getCampiAggiuntiviCSV().getNominativoSede().replace(" ", "").replace("'","").toUpperCase();
+                String nominativoSedeModified = Utils.normalizzaNomeSede(servizioElaborato.getCampiAggiuntiviCSV().getNominativoSede());
                 Optional<SedeEntity> optSedeRecuperata = recuperaSedeDaRichiesta(nominativoSedeModified);
                 if (!optSedeRecuperata.isPresent()) {
                     throw new ResourceNotFoundException(NoteCSV.NOTE_SEDE_NON_PRESENTE, CodiceErroreEnum.C01);

@@ -17,7 +17,7 @@ import org.springframework.stereotype.Service;
 import it.pa.repdgt.shared.exception.CodiceErroreEnum;
 import it.pa.repdgt.surveymgmt.dto.CittadinoDto;
 import it.pa.repdgt.surveymgmt.exception.CittadinoException;
-import it.pa.repdgt.surveymgmt.projection.CittadinoProjection;
+import it.pa.repdgt.shared.projection.CittadinoProjection;
 
 @Service
 public class CSVCittadiniUtil {

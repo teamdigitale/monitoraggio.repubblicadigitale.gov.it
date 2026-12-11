@@ -22,8 +22,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import it.pa.repdgt.programmaprogetto.exception.ProgrammaException;
 import it.pa.repdgt.programmaprogetto.exception.ResourceNotFoundException;
-import it.pa.repdgt.programmaprogetto.repository.EnteRepository;
-import it.pa.repdgt.programmaprogetto.repository.ReferentiDelegatiEntePartnerRepository;
+import it.pa.repdgt.shared.repository.EnteRepository;
+import it.pa.repdgt.shared.repository.ReferentiDelegatiEntePartnerDiProgettoRepository;
 import it.pa.repdgt.shared.entity.EnteEntity;
 import it.pa.repdgt.shared.entity.EntePartnerEntity;
 import it.pa.repdgt.shared.entity.ProgettoEntity;
@@ -44,7 +44,7 @@ public class EnteServiceTest {
 	@Mock
 	private StoricoEntePartnerRepository storicoEntePartnerRepository;
 	@Mock
-	private ReferentiDelegatiEntePartnerRepository referentiDelegatiEntePartnerRepository;
+	private ReferentiDelegatiEntePartnerDiProgettoRepository referentiDelegatiEntePartnerRepository;
 	@Mock
 	private EntePartnerService entePartnerService;
 	@Mock

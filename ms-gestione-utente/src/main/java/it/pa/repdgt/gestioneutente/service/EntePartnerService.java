@@ -6,7 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import it.pa.repdgt.gestioneutente.exception.UtenteException;
-import it.pa.repdgt.gestioneutente.repository.EntePartnerRepository;
+import it.pa.repdgt.shared.repository.EntePartnerRepository;
 import it.pa.repdgt.shared.annotation.LogExecutionTime;
 import it.pa.repdgt.shared.annotation.LogMethod;
 import it.pa.repdgt.shared.entity.EntePartnerEntity;

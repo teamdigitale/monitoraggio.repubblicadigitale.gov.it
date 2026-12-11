@@ -2,8 +2,8 @@ package it.pa.repdgt.ente.bean;
 
 import java.util.List;
 
-import it.pa.repdgt.ente.entity.projection.EnteProjection;
-import it.pa.repdgt.ente.entity.projection.UtenteProjection;
+import it.pa.repdgt.shared.projection.EnteProjection;
+import it.pa.repdgt.shared.projection.UtenteProjection;
 import lombok.Getter;
 import lombok.Setter;
 

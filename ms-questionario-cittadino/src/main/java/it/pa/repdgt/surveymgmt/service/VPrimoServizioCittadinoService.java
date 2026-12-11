@@ -16,7 +16,7 @@ import it.pa.repdgt.surveymgmt.dto.PrimoServizioCittadinoDTO;
 import it.pa.repdgt.surveymgmt.dto.RicercaCittadiniDTO;
 import it.pa.repdgt.surveymgmt.dto.ScartoRicercaDTO;
 import it.pa.repdgt.surveymgmt.mapper.PrimoServizioCittadinoMapper;
-import it.pa.repdgt.surveymgmt.repository.VPrimoServizioCittadinoRepository;
+import it.pa.repdgt.shared.repository.VPrimoServizioCittadinoRepository;
 import it.pa.repdgt.surveymgmt.util.EncodeUtils;
 
 @Service

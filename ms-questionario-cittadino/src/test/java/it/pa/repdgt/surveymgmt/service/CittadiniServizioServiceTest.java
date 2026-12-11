@@ -41,13 +41,12 @@ import it.pa.repdgt.surveymgmt.exception.ServizioException;
 import it.pa.repdgt.surveymgmt.mongo.repository.QuestionarioCompilatoMongoRepository;
 import it.pa.repdgt.surveymgmt.mongo.repository.SezioneQ3Respository;
 import it.pa.repdgt.surveymgmt.param.FiltroListaCittadiniServizioParam;
-import it.pa.repdgt.surveymgmt.projection.CittadinoServizioProjection;
-import it.pa.repdgt.surveymgmt.repository.CittadinoRepository;
-import it.pa.repdgt.surveymgmt.repository.CittadinoServizioRepository;
-import it.pa.repdgt.surveymgmt.repository.QuestionarioCompilatoRepository;
-import it.pa.repdgt.surveymgmt.repository.QuestionarioInviatoOnlineRepository;
-import it.pa.repdgt.surveymgmt.repository.ServizioSqlRepository;
-import it.pa.repdgt.surveymgmt.repository.ServizioXCittadinoRepository;
+import it.pa.repdgt.shared.projection.CittadinoServizioProjection;
+import it.pa.repdgt.shared.repository.CittadinoRepository;
+import it.pa.repdgt.shared.repository.QuestionarioCompilatoRepository;
+import it.pa.repdgt.shared.repository.QuestionarioInviatoOnlineRepository;
+import it.pa.repdgt.shared.repository.ServizioSqlRepository;
+import it.pa.repdgt.shared.repository.ServizioXCittadinoRepository;
 import it.pa.repdgt.surveymgmt.request.NuovoCittadinoServizioRequest;
 import lombok.Setter;
 import software.amazon.awssdk.services.pinpoint.model.SendMessagesResponse;
@@ -66,7 +65,7 @@ public class CittadiniServizioServiceTest {
 	 * private ServizioSqlService servizioSqlService;
 	 * 
 	 * @Mock
-	 * private CittadinoServizioRepository cittadinoServizioRepository;
+	 * private CittadinoRepository cittadinoServizioRepository;
 	 * 
 	 * @Mock
 	 * private CittadinoRepository cittadinoRepository;

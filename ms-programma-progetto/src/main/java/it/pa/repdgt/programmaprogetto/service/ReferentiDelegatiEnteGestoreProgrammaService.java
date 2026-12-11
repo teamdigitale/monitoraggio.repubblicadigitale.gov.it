@@ -9,7 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
-import it.pa.repdgt.programmaprogetto.repository.ReferentiDelegatiEnteGestoreProgrammaRepository;
+import it.pa.repdgt.shared.repository.ReferentiDelegatiEnteGestoreProgrammaRepository;
 import it.pa.repdgt.shared.annotation.LogExecutionTime;
 import it.pa.repdgt.shared.annotation.LogMethod;
 import it.pa.repdgt.shared.entity.ReferentiDelegatiEnteGestoreProgrammaEntity;

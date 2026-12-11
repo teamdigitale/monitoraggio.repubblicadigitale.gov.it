@@ -1,8 +1,0 @@
-rest.file_upload.POST:
-  path: '/api/item/{id}/file/upload'
-  defaults: { _controller: 'Drupal\rest_api\Controller\FileUploadResourceApi::fileUpload' }
-  methods: [ POST ]
-  requirements:
-    _role: 'middleware'
-  options:
-    _auth: [ 'basic_auth' ]

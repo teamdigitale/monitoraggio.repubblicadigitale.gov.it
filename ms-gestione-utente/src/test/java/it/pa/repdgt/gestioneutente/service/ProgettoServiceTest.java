@@ -13,7 +13,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import it.pa.repdgt.gestioneutente.repository.ProgettoRepository;
+import it.pa.repdgt.shared.repository.ProgettoRepository;
 import it.pa.repdgt.shared.entity.ProgettoEntity;
 
 //@ExtendWith(MockitoExtension.class)

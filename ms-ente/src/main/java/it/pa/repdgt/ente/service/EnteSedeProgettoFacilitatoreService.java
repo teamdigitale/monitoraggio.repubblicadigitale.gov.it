@@ -13,12 +13,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import it.pa.repdgt.ente.exception.EnteSedeProgettoFacilitatoreException;
-import it.pa.repdgt.ente.repository.EnteSedeProgettoFacilitatoreRepository;
+import it.pa.repdgt.shared.repository.EnteSedeProgettoFacilitatoreRepository;
 import it.pa.repdgt.ente.request.EnteSedeProgettoFacilitatoreRequest;
 import it.pa.repdgt.shared.annotation.LogExecutionTime;
 import it.pa.repdgt.shared.annotation.LogMethod;
 import it.pa.repdgt.shared.awsintegration.service.EmailService;
-import it.pa.repdgt.shared.awsintegration.service.WorkDocsService;
 import it.pa.repdgt.shared.constants.RuoliUtentiConstants;
 import it.pa.repdgt.shared.entity.EnteSedeProgetto;
 import it.pa.repdgt.shared.entity.EnteSedeProgettoFacilitatoreEntity;
@@ -55,8 +54,6 @@ public class EnteSedeProgettoFacilitatoreService {
 	private EnteSedeProgettoService enteSedeProgettoService;
 	@Autowired
 	private EmailService emailService;
-	@Autowired
-	private WorkDocsService workdocsService;
 
 	@LogMethod
 	@LogExecutionTime
@@ -296,22 +293,6 @@ public class EnteSedeProgettoFacilitatoreService {
 		enteSedeProgettoFacilitatoreFetch.setStatoUtente(StatoEnum.TERMINATO.getValue());
 		enteSedeProgettoFacilitatoreFetch.setDataOraTerminazione(new Date());
 		this.enteSedeProgettoFacilitatoreRepository.save(enteSedeProgettoFacilitatoreFetch);
-		
-		final String codiceFiscaleUtenteFacilitaore = id.getIdFacilitatore();
-		final UtenteEntity utenteDBFetch = this.utenteService.getUtenteByCodiceFiscale(codiceFiscaleUtenteFacilitaore);
-		if( utenteDBFetch != null && utenteDBFetch.getIntegrazioneUtente() != null && utenteDBFetch.getIntegrazioneUtente().getIdUtenteWorkdocs() != null){
-			// Utente non presenta relazione su integrazione_utente da eliminare
-			String idUtenteWorkdocs = utenteDBFetch.getIntegrazioneUtente().getIdUtenteWorkdocs();
-			if(utenteDBFetch.getRuoli().size() == 1 && idUtenteWorkdocs != null) {
-				try {
-					new Thread(() -> {
-						this.workdocsService.disattivaWorkDocsUser(idUtenteWorkdocs);
-					}).start();
-				} catch (Exception ex) {
-					log.error("Errore disattivazione utente workdocs ", ex);
-				}
-			}
-		}
 	}
 
 	@LogMethod

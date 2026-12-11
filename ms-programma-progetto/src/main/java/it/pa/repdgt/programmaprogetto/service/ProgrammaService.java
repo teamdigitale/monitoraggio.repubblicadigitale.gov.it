@@ -23,7 +23,7 @@ import it.pa.repdgt.programmaprogetto.bean.SchedaProgrammaBean;
 import it.pa.repdgt.programmaprogetto.exception.ProgrammaException;
 import it.pa.repdgt.programmaprogetto.exception.ResourceNotFoundException;
 import it.pa.repdgt.programmaprogetto.mapper.ProgrammaMapper;
-import it.pa.repdgt.programmaprogetto.repository.ProgrammaRepository;
+import it.pa.repdgt.shared.repository.ProgrammaRepository;
 import it.pa.repdgt.programmaprogetto.request.FiltroRequest;
 import it.pa.repdgt.programmaprogetto.request.ProgettiParam;
 import it.pa.repdgt.programmaprogetto.request.ProgettoFiltroRequest;

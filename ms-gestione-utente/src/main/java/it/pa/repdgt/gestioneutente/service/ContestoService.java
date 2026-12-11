@@ -13,13 +13,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import it.pa.repdgt.gestioneutente.entity.projection.ProfiloProjection;
-import it.pa.repdgt.gestioneutente.entity.projection.ProgettoEnteProjection;
-import it.pa.repdgt.gestioneutente.entity.projection.ProgettoEnteSedeProjection;
+import it.pa.repdgt.shared.projection.ProfiloProjection;
+import it.pa.repdgt.shared.projection.ProgettoEnteProjection;
+import it.pa.repdgt.shared.projection.ProgettoEnteSedeProjection;
 import it.pa.repdgt.gestioneutente.exception.ContestoException;
 import it.pa.repdgt.gestioneutente.exception.ResourceNotFoundException;
-import it.pa.repdgt.gestioneutente.repository.ContestoRepository;
-import it.pa.repdgt.gestioneutente.repository.GruppoRepository;
+import it.pa.repdgt.shared.repository.ProgrammaRepository;
+import it.pa.repdgt.shared.repository.GruppoRepository;
 import it.pa.repdgt.gestioneutente.request.IntegraContestoRequest;
 import it.pa.repdgt.gestioneutente.resource.RuoloProgrammaResource;
 import it.pa.repdgt.gestioneutente.resource.RuoloResource;
@@ -40,7 +40,7 @@ public class ContestoService implements RuoliUtentiConstants{
 	@Autowired
 	private UtenteService utenteService;
 	@Autowired
-	private ContestoRepository contestoRepository;
+	private ProgrammaRepository contestoRepository;
 	@Autowired
 	private GruppoRepository gruppoRepository;
 	@Autowired

@@ -7,7 +7,7 @@ import javax.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import it.pa.repdgt.programmaprogetto.repository.ReferentiDelegatiEntePartnerRepository;
+import it.pa.repdgt.shared.repository.ReferentiDelegatiEntePartnerDiProgettoRepository;
 import it.pa.repdgt.shared.annotation.LogExecutionTime;
 import it.pa.repdgt.shared.annotation.LogMethod;
 import it.pa.repdgt.shared.entity.ReferentiDelegatiEntePartnerDiProgettoEntity;
@@ -18,7 +18,7 @@ public class ReferentiDelegatiEntePartnerService {
 	@Autowired
 	private RuoloService ruoloService;
 	@Autowired
-	private ReferentiDelegatiEntePartnerRepository referentiDelegatiEntePartnerRepository;
+	private ReferentiDelegatiEntePartnerDiProgettoRepository referentiDelegatiEntePartnerRepository;
 	
 	@LogMethod
 	@LogExecutionTime

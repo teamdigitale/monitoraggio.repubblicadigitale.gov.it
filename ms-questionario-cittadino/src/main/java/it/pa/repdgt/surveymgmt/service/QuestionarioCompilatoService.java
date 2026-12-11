@@ -41,9 +41,8 @@ import it.pa.repdgt.surveymgmt.exception.QuestionarioCompilatoException;
 import it.pa.repdgt.surveymgmt.exception.ResourceNotFoundException;
 import it.pa.repdgt.surveymgmt.exception.ServizioException;
 import it.pa.repdgt.surveymgmt.mongo.repository.QuestionarioCompilatoMongoRepository;
-import it.pa.repdgt.surveymgmt.repository.QuestionarioCompilatoRepository;
-import it.pa.repdgt.surveymgmt.repository.QuestionarioCompilatoSqlRepository;
-import it.pa.repdgt.surveymgmt.repository.QuestionarioInviatoOnlineRepository;
+import it.pa.repdgt.shared.repository.QuestionarioCompilatoRepository;
+import it.pa.repdgt.shared.repository.QuestionarioInviatoOnlineRepository;
 import it.pa.repdgt.surveymgmt.request.QuestionarioCompilatoAnonimoRequest;
 import it.pa.repdgt.surveymgmt.request.QuestionarioCompilatoRequest;
 
@@ -66,7 +65,7 @@ public class QuestionarioCompilatoService {
 	@Autowired
 	private CittadinoService cittadinoService;
 	@Autowired
-	private QuestionarioCompilatoSqlRepository questionarioCompilatoSQLRepository;
+	private QuestionarioCompilatoRepository questionarioCompilatoSQLRepository;
 	@Autowired
 	private QuestionarioCompilatoMongoRepository questionarioCompilatoMongoRepository;
 	@Autowired

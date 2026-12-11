@@ -11,7 +11,7 @@ public class QuestionarioCompilatoServiceTest {
 	 * private CittadinoService cittadinoService;
 	 * 
 	 * @Mock
-	 * private QuestionarioCompilatoSqlRepository
+	 * private QuestionarioCompilatoRepository
 	 * questionarioCompilatoSQLRepository;
 	 * 
 	 * @Mock

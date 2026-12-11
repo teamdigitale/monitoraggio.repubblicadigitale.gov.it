@@ -7,8 +7,8 @@ import java.util.concurrent.TimeUnit;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import it.pa.repdgt.integrazione.repository.ProgettoRepository;
-import it.pa.repdgt.integrazione.repository.UtenteRepository;
+import it.pa.repdgt.shared.repository.ProgettoRepository;
+import it.pa.repdgt.shared.repository.UtenteRepository;
 import it.pa.repdgt.shared.entity.ProgettoEntity;
 import it.pa.repdgt.shared.entity.UtenteEntity;
 

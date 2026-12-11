@@ -9,9 +9,9 @@ import org.springframework.stereotype.Service;
 
 import it.pa.repdgt.shared.entity.QuestionarioCompilatoEntity;
 import it.pa.repdgt.shared.entity.ServizioEntity;
-import it.pa.repdgt.surveymgmt.repository.QuestionarioCompilatoRepository;
-import it.pa.repdgt.surveymgmt.repository.ServizioSqlRepository;
-import it.pa.repdgt.surveymgmt.repository.ServizioXCittadinoRepository;
+import it.pa.repdgt.shared.repository.QuestionarioCompilatoRepository;
+import it.pa.repdgt.shared.repository.ServizioSqlRepository;
+import it.pa.repdgt.shared.repository.ServizioXCittadinoRepository;
 import it.pa.repdgt.surveymgmt.service.ServizioService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

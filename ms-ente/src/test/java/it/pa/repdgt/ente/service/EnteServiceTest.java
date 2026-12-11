@@ -25,12 +25,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 
 import it.pa.repdgt.ente.dto.EnteDto;
-import it.pa.repdgt.ente.entity.projection.AllEntiProjection;
+import it.pa.repdgt.shared.projection.AllEntiProjection;
 import it.pa.repdgt.ente.exception.EnteException;
 import it.pa.repdgt.ente.exception.ResourceNotFoundException;
-import it.pa.repdgt.ente.repository.EntePartnerRepository;
-import it.pa.repdgt.ente.repository.EnteRepository;
-import it.pa.repdgt.ente.repository.ProgrammaRepository;
+import it.pa.repdgt.shared.repository.EntePartnerRepository;
+import it.pa.repdgt.shared.repository.EnteRepository;
+import it.pa.repdgt.shared.repository.ProgrammaRepository;
 import it.pa.repdgt.ente.request.FiltroRequest;
 import it.pa.repdgt.ente.request.ReferenteDelegatoGestoreProgettoRequest;
 import it.pa.repdgt.ente.request.ReferenteDelegatoGestoreProgrammaRequest;

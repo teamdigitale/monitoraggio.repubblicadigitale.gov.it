@@ -1,5 +1,10 @@
 package it.pa.repdgt.surveymgmt.service;
 
+import it.pa.repdgt.shared.repository.QuestionarioCompilatoRepository;
+import it.pa.repdgt.shared.repository.QuestionarioInviatoOnlineRepository;
+import it.pa.repdgt.shared.repository.ServizioSqlRepository;
+import it.pa.repdgt.shared.repository.ServizioXCittadinoRepository;
+import it.pa.repdgt.shared.repository.CittadinoRepository;
 import it.pa.repdgt.shared.annotation.LogExecutionTime;
 import it.pa.repdgt.shared.annotation.LogMethod;
 import it.pa.repdgt.shared.awsintegration.service.EmailService;
@@ -16,7 +21,7 @@ import it.pa.repdgt.surveymgmt.bean.CittadinoServizioBean;
 import it.pa.repdgt.surveymgmt.bean.CittadinoUploadBean;
 import it.pa.repdgt.surveymgmt.collection.QuestionarioCompilatoCollection;
 import it.pa.repdgt.surveymgmt.collection.QuestionarioCompilatoCollection.DatiIstanza;
-import it.pa.repdgt.surveymgmt.dto.ConfigurazioneMinorenniDto;
+import it.pa.repdgt.shared.dto.ConfigurazioneMinorenniDto;
 import it.pa.repdgt.surveymgmt.dto.NuovoCittadinoDTO;
 import it.pa.repdgt.surveymgmt.collection.SezioneQ3Collection;
 import it.pa.repdgt.surveymgmt.exception.CittadinoException;
@@ -25,9 +30,8 @@ import it.pa.repdgt.surveymgmt.exception.ServizioException;
 import it.pa.repdgt.surveymgmt.mongo.repository.QuestionarioCompilatoMongoRepository;
 import it.pa.repdgt.surveymgmt.mongo.repository.SezioneQ3Respository;
 import it.pa.repdgt.surveymgmt.param.FiltroListaCittadiniServizioParam;
-import it.pa.repdgt.surveymgmt.projection.CittadinoServizioProjection;
-import it.pa.repdgt.surveymgmt.projection.GetCittadinoProjection;
-import it.pa.repdgt.surveymgmt.repository.*;
+import it.pa.repdgt.shared.projection.CittadinoServizioProjection;
+import it.pa.repdgt.shared.projection.GetCittadinoProjection;
 import it.pa.repdgt.surveymgmt.request.NuovoCittadinoServizioRequest;
 import it.pa.repdgt.surveymgmt.util.CSVServizioUtil;
 import it.pa.repdgt.surveymgmt.util.EncodeUtils;
@@ -100,7 +104,7 @@ public class CittadiniServizioService implements DomandeStrutturaQ1AndQ2Constant
     @Autowired
     private ServizioSqlService servizioSqlService;
     @Autowired
-    private CittadinoServizioRepository cittadinoServizioRepository;
+    private CittadinoRepository cittadinoServizioRepository;
     @Autowired
     private CittadinoRepository cittadinoRepository;
     @Autowired

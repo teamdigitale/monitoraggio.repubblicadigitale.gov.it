@@ -10,8 +10,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
-import it.pa.repdgt.programmaprogetto.projection.UtenteFacilitatoreProjection;
-import it.pa.repdgt.programmaprogetto.repository.EnteSedeProgettoFacilitatoreRepository;
+import it.pa.repdgt.shared.projection.UtenteFacilitatoreProjection;
+import it.pa.repdgt.shared.repository.EnteSedeProgettoFacilitatoreRepository;
 import it.pa.repdgt.shared.annotation.LogExecutionTime;
 import it.pa.repdgt.shared.annotation.LogMethod;
 import it.pa.repdgt.shared.entity.EnteEntity;

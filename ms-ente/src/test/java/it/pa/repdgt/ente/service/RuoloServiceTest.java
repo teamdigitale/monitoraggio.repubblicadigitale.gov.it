@@ -5,6 +5,7 @@ import static org.mockito.Mockito.when;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,7 +17,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import it.pa.repdgt.ente.exception.RuoloException;
-import it.pa.repdgt.ente.repository.RuoloRepository;
+import it.pa.repdgt.shared.repository.RuoloRepository;
 import it.pa.repdgt.shared.entity.RuoloEntity;
 import it.pa.repdgt.shared.entity.UtenteEntity;
 
@@ -57,8 +58,15 @@ public class RuoloServiceTest {
 	
 	@Test
 	public void getRuoloByCodiceRuoloTest() {
-		when(this.ruoloRepository.findByCodice(ruoloEntity.getCodice())).thenReturn(ruoloEntity);
-		ruoloService.getRuoloByCodiceRuolo(ruoloEntity.getCodice());
+		when(this.ruoloRepository.findByCodice(ruoloEntity.getCodice())).thenReturn(Optional.of(ruoloEntity));
+		Assertions.assertEquals(ruoloEntity, ruoloService.getRuoloByCodiceRuolo(ruoloEntity.getCodice()));
+	}
+	
+	@Test
+	public void getRuoloByCodiceRuoloNonTrovatoTest() {
+		when(this.ruoloRepository.findByCodice(ruoloEntity.getCodice())).thenReturn(Optional.empty());
+		assertThatExceptionOfType(RuoloException.class)
+				.isThrownBy(() -> ruoloService.getRuoloByCodiceRuolo(ruoloEntity.getCodice()));
 	}
 	
 	@Test

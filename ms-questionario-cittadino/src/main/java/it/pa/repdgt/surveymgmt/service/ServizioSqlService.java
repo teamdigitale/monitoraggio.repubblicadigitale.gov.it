@@ -30,10 +30,10 @@ import it.pa.repdgt.shared.restapi.param.SceltaProfiloParamLightProgramma;
 import it.pa.repdgt.surveymgmt.exception.QuestionarioTemplateException;
 import it.pa.repdgt.surveymgmt.exception.ResourceNotFoundException;
 import it.pa.repdgt.surveymgmt.exception.ServizioException;
-import it.pa.repdgt.surveymgmt.projection.EnteProjection;
-import it.pa.repdgt.surveymgmt.projection.SedeProjection;
-import it.pa.repdgt.surveymgmt.repository.ServizioSqlRepository;
-import it.pa.repdgt.surveymgmt.repository.TipologiaServizioRepository;
+import it.pa.repdgt.shared.projection.EnteProjection;
+import it.pa.repdgt.shared.projection.SedeProjection;
+import it.pa.repdgt.shared.repository.ServizioSqlRepository;
+import it.pa.repdgt.shared.repository.TipologiaServizioRepository;
 import it.pa.repdgt.surveymgmt.request.ServizioRequest;
 
 @Service

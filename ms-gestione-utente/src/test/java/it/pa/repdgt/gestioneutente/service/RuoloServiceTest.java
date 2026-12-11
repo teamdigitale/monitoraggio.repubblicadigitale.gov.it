@@ -21,7 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import it.pa.repdgt.gestioneutente.bean.DettaglioRuoloBean;
 import it.pa.repdgt.gestioneutente.exception.ResourceNotFoundException;
 import it.pa.repdgt.gestioneutente.exception.RuoloException;
-import it.pa.repdgt.gestioneutente.repository.RuoloRepository;
+import it.pa.repdgt.shared.repository.RuoloRepository;
 import it.pa.repdgt.gestioneutente.request.RuoloRequest;
 import it.pa.repdgt.shared.entity.GruppoEntity;
 import it.pa.repdgt.shared.entity.RuoloEntity;
