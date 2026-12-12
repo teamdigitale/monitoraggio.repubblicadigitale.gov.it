@@ -14,6 +14,14 @@ on:
     - cron: '0 8 * * 1'
   workflow_dispatch:
 
+# Maven Central risponde 429 quando molti job scaricano in parallelo:
+# ritenta (anche sul 429) con attesa crescente invece di fallire subito.
+env:
+  MAVEN_ARGS: >-
+    -Daether.connector.http.retryHandler.count=6
+    -Daether.connector.http.retryHandler.interval=10000
+    -Daether.connector.http.retryHandler.serviceUnavailable=429,503
+
 # Su push consecutivi sullo stesso branch, mantieni solo l'ultimo run:
 # CodeQL scansiona lo stato HEAD, non ha senso accumulare run obsoleti.
 concurrency:
@@ -107,6 +115,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '8'
+          cache: 'maven'
+
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v3
         with:
@@ -133,6 +148,8 @@ jobs:
       security-events: write
     strategy:
       fail-fast: false
+      # Limita i download paralleli da Maven Central (evita i 429)
+      max-parallel: 2
       matrix:
         module:
           - ms-ente
@@ -156,6 +173,14 @@ jobs:
       - name: Checkout repository
         if: steps.skipcheck.outputs.run == 'true'
         uses: actions/checkout@v4
+
+      - name: Setup JDK 8
+        if: steps.skipcheck.outputs.run == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '8'
+          cache: 'maven'
 
       - name: Initialize CodeQL
         if: steps.skipcheck.outputs.run == 'true'
