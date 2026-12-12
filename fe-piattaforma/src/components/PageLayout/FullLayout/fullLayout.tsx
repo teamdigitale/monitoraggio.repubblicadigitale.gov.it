@@ -2,11 +2,10 @@ import React from 'react';
 import {Footer, Header, Loader} from '../../index';
 import Breadcrumb from '../../Breadcrumb/breadCrumb';
 import {useAppSelector} from '../../../redux/hooks';
-import {selectDevice, selectLoader, selectPublishedContent,} from '../../../redux/features/app/appSlice';
+import {selectDevice, selectLoader} from '../../../redux/features/app/appSlice';
 import LocationInterceptor from '../../locationInterceptor';
 import {Outlet, useLocation} from 'react-router-dom';
 import clsx from 'clsx';
-import UserPublishedContents from '../../UserPublishedContents/userPublishedContents';
 
 /**
  * The component has been modified to pass routes guard.
@@ -32,7 +31,6 @@ const FullLayout: React.FC<LayoutProp> = (props) => {
   const loader = useAppSelector(selectLoader);
   const device = useAppSelector(selectDevice);
   const location = useLocation();
-  const publishedContent = useAppSelector(selectPublishedContent);
 
   return (
   <>
@@ -41,15 +39,9 @@ const FullLayout: React.FC<LayoutProp> = (props) => {
       <Header isHeaderFull={isHeaderFull} />
 
       {withBreadcrumb && location.pathname !== '/' && !device.mediaIsPhone && (
-        <div className={clsx(publishedContent && 'lightgrey-bg-b4')}>
-          <div
-            className={clsx(
-              publishedContent &&
-                'd-flex justify-content-around container position-relative'
-            )}
-          >
+        <div>
+          <div>
             {location.pathname !== '/richiesta-assistenza' && <Breadcrumb />}
-            {publishedContent && <UserPublishedContents />}
           </div>
         </div>
       )}

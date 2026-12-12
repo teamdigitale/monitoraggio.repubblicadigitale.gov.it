@@ -6,7 +6,7 @@ import { formFieldI, FormHelper, newForm, newFormField } from '../../utils/formH
 import { Button, Icon } from 'design-react-kit';
 import { uploadFile } from '../../utils/common';
 import InputSublabel from '../../components/InputSubLabel/inputSublabel';
-import { getTematicheAssistenza } from '../../redux/features/notification/notificationThunk';
+import { getTematicheAssistenza } from '../../redux/features/assistenza/assistenzaThunk';
 import TextEditor from '../../components/General/TextEditor/TextEditor';
 import { useDispatch } from 'react-redux';
 import './formAssistenza.scss';

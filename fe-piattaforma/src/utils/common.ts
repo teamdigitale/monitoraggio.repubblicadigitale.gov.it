@@ -17,10 +17,6 @@ import {
 import { RolePermissionI } from '../redux/features/roles/rolesSlice';
 import { formFieldI } from './formHelper';
 import { DeviceI } from '../redux/features/app/appSlice';
-import { getSessionValues } from './sessionHelper';
-import store from '../redux/store';
-import { GetNotificationsByUser } from '../redux/features/user/userThunk';
-import { setUserNotificationsToRead } from '../redux/features/user/userSlice';
 import pako from 'pako'
 
 export const getUserIdsFromNotification = (notification: string) => {
@@ -265,24 +261,6 @@ export const MenuRoutes = [
     path: '/area-dati/report-dati',
     id: 'tab-report',
     visible: ['tab.dshb'],
-  }),
-  newMenuItem({
-    label: 'Bacheca',
-    path: '/bacheca',
-    id: 'tab-bacheca-digitale',
-    visible: ['tab.bach'],
-  }),
-  newMenuItem({
-    label: 'Forum',
-    path: '/forum',
-    id: 'tab-forum',
-    visible: ['tab.comm'],
-  }),
-  newMenuItem({
-    label: 'Documenti',
-    path: '/documenti',
-    id: 'tab-documenti',
-    visible: ['tab.doc'],
   }),
 ];
 
@@ -585,50 +563,6 @@ export const uploadFile = (
   }
 };
 
-export const cleanDrupalFileURL = (url: string) => url.replaceAll('amp;', '');
-
-export const getUnreadNotificationsCount = (force = false) => {
-  const notificationSession = JSON.parse(getSessionValues('notification'));
-
-  if (notificationSession.session_timestamp) {
-    const diff =
-      Math.abs(new Date().getTime() - notificationSession.session_timestamp) /
-      1000;
-    if (force || diff >= 120) {
-      store.dispatch(
-        GetNotificationsByUser(
-          {
-            status: [{ value: 0 }],
-            items_per_page: [{ value: 9 }],
-            page: [{ value: 0 }],
-            sort: [{ value: 'created_desc' }],
-          },
-          true
-        ) as any
-      );
-    } else {
-      if (
-        notificationSession.notificationToRead !==
-        store.getState().user.notificationToRead
-      )
-        store.dispatch(
-          setUserNotificationsToRead(notificationSession.notificationToRead)
-        );
-    }
-  } else {
-    store.dispatch(
-      GetNotificationsByUser(
-        {
-          status: [{ value: 0 }],
-          items_per_page: [{ value: 9 }],
-          page: [{ value: 0 }],
-          sort: [{ value: 'created_desc' }],
-        },
-        true
-      ) as any
-    );
-  }
-};
 
 export const isSafariBrowser = () => {
   const isChrome = navigator.userAgent.indexOf('Chrome') > -1;

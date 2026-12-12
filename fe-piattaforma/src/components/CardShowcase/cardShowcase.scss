@@ -112,3 +112,14 @@
 .showcase-card__title{
   min-height: 80px;
 }
+
+.showcase-card__authority {
+  color: #455b71;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 28px;
+}

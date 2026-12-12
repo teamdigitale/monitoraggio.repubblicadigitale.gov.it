@@ -6,16 +6,10 @@ import { selectLogged } from '../redux/features/user/userSlice';
 import ProtectedComponent from '../hoc/AuthGuard/ProtectedComponent/ProtectedComponent';
 import FullLayout from '../components/PageLayout/FullLayout/fullLayout';
 import { Loader } from '../components';
-import Notifications from '../pages/common/NotificationsPage/notifications';
 import { SessionCheck } from '../redux/features/user/userThunk';
 import ErrorPage from '../pages/common/Error/errorPage';
 
 // TODO import with lazy
-import DocumentsDetails from '../pages/facilitator/Documents/documentsDetails';
-import BachecaDetails from '../pages/facilitator/Home/components/BachecaDigitaleWidget/BachecaDetails';
-import BachecaDigitale from '../pages/facilitator/Home/components/BachecaDigitaleWidget/BachecaDigitale';
-import HomeSearch from '../pages/common/HomeSearch/homeSearch';
-import UserPublishedContentsPage from '../pages/common/UserPublishedContentsPage/userPublishedContentsPage';
 import { selectModalState } from '../redux/features/modal/modalSlice';
 import { PrivacyDisclaimer } from '../pages/common/Privacy/PrivacyDisclaimer';
 import Authicon from '/public/assets/img/auth-box-icon.png';
@@ -33,9 +27,6 @@ const AdministrativeArea = lazy(
 );
 const CitizenArea = lazy(
   () => import('../pages/administrator/CitizensArea/citizensArea')
-);
-const Documents = lazy(
-  () => import('../pages/facilitator/Documents/documents')
 );
 const RoleManagement = lazy(
   () => import('../pages/common/RoleManagement/roleManagement')
@@ -75,12 +66,6 @@ const SurveyOnline = lazy(
 );
 
 // WAVE 3
-const Reports = lazy(() => import('../pages/common/Reports/reports'));
-const Community = lazy(() => import('../pages/common/Community/community'));
-const Category = lazy(() => import('../pages/facilitator/Categories/category'));
-const CommunityDetails = lazy(
-  () => import('../pages/common/Community/communityDetails')
-);
 
 /**
  The "routes.tsx" file is now useless, lazy loading is implemented for every
@@ -149,60 +134,6 @@ const AppRoutes: React.FC = () => {
             />
             <Route path='/' element={<FullLayout isFull />}>
               <Route
-                path='/forum/:id'
-                element={
-                  <ProtectedComponent visibleTo={['view.card.topic']}>
-                    <CommunityDetails />
-                  </ProtectedComponent>
-                }
-              />
-              <Route
-                path='/forum'
-                element={
-                  <ProtectedComponent visibleTo={['tab.comm', 'list.topic']}>
-                    <Community />
-                  </ProtectedComponent>
-                }
-              />
-              <Route
-                path='/documenti/:id'
-                element={
-                  <ProtectedComponent visibleTo={['view.card.doc']}>
-                    <DocumentsDetails />
-                  </ProtectedComponent>
-                }
-              />
-              <Route
-                path='/documenti'
-                element={
-                  <ProtectedComponent visibleTo={['tab.doc', 'list.doc']}>
-                    <Documents />
-                  </ProtectedComponent>
-                }
-              />
-              <Route
-                path='/bacheca/:id'
-                element={
-                  <ProtectedComponent
-                    visibleTo={['view.card.news']}
-                    redirect='/'
-                  >
-                    <BachecaDetails />
-                  </ProtectedComponent>
-                }
-              />
-              <Route
-                path='/bacheca'
-                element={
-                  <ProtectedComponent
-                    visibleTo={['tab.bach', 'list.news']}
-                    redirect='/'
-                  >
-                    <BachecaDigitale />
-                  </ProtectedComponent>
-                }
-              />
-              <Route
                 path='/'
                 element={
                   <ProtectedComponent visibleTo={['tab.home']}>
@@ -218,34 +149,10 @@ const AppRoutes: React.FC = () => {
             <Route path='/' element={<FullLayout withBreadcrumb />}>
               <Route path='/legal' element={<Accessibility />} />
               <Route
-                path='/area-personale/contenuti-pubblicati'
-                element={
-                  <ProtectedComponent visibleTo={['btn.cont']}>
-                    <UserPublishedContentsPage />
-                  </ProtectedComponent>
-                }
-              />
-              <Route
                 path='/area-personale'
                 element={
                   <ProtectedComponent visibleTo={[]}>
                     <UserProfile />
-                  </ProtectedComponent>
-                }
-              />
-              <Route
-                path='/area-gestionale/gestione-segnalazioni'
-                element={
-                  <ProtectedComponent visibleTo={['btn.rprt']}>
-                    <Reports />
-                  </ProtectedComponent>
-                }
-              />
-              <Route
-                path='/area-gestionale/gestione-categorie'
-                element={
-                  <ProtectedComponent visibleTo={['btn.cat']}>
-                    <Category />
                   </ProtectedComponent>
                 }
               />
@@ -315,26 +222,10 @@ const AppRoutes: React.FC = () => {
                   }
                 />
               <Route
-                path='/notifiche'
-                element={
-                  <ProtectedComponent visibleTo={['list.ntf.nr']}>
-                    <Notifications />
-                  </ProtectedComponent>
-                }
-              />
-              <Route
                 path='/richiesta-assistenza'
                 element={
                   <ProtectedComponent visibleTo={[]}>
                     <AssistenzaArea />
-                  </ProtectedComponent>
-                }
-              />
-              <Route
-                path='/home/cerca'
-                element={
-                  <ProtectedComponent visibleTo={[]}>
-                    <HomeSearch />
                   </ProtectedComponent>
                 }
               />

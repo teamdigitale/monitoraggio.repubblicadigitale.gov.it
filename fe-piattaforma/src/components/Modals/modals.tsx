@@ -17,11 +17,10 @@ interface ModalI {
   isRoleManaging?: boolean;
   isUserRole?: boolean;
   className?: string | undefined;
-  isRocketChatModal?: boolean;
 }
 
 const Modal: React.FC<ModalI> = (props) => {
-  const { id, children, onClose, isRoleManaging, isRocketChatModal } = props;
+  const { id, children, onClose, isRoleManaging } = props;
   const currentId = useAppSelector(selectModalId);
   const expandedModal = useAppSelector(selectExpandModal);
 
@@ -52,7 +51,6 @@ const Modal: React.FC<ModalI> = (props) => {
               !isMobile && 'h-75',
               !isMobile && 'modal-dialog-centered'
             )}
-            style={{ width: isRocketChatModal ? '95%' : '' }}
           >
             <div
               className={clsx(
@@ -63,12 +61,9 @@ const Modal: React.FC<ModalI> = (props) => {
                   ? 'h-100 pt-5'
                   : expandedModal
                   ? 'user-role-modal'
-                  : isRocketChatModal
-                  ? 'mt-5'
                   : 'h-auto'
               )}
-              style={{ width: isRocketChatModal ? '95%' : '' }}
-            >
+              >
               {children}
             </div>
           </div>

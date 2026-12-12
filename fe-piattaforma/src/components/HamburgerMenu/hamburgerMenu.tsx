@@ -127,9 +127,7 @@ const HamburgerMenu: React.FC<HBMenuProps> = (props) => {
                     </li>
                   );
                 })}
-              {hasUserPermission(['btn.gest.ruoli']) ||
-              hasUserPermission(['btn.cat']) ||
-              hasUserPermission(['btn.rprt']) ? (
+              {hasUserPermission(['btn.gest.ruoli']) ? (
                 <li className='manage-profile-container'>
                   <div>
                     <div className='nav-divider primary-bg-a6'></div>
@@ -157,22 +155,6 @@ const HamburgerMenu: React.FC<HBMenuProps> = (props) => {
                             className='primary-color manage-profile font-weight-normal'
                           >
                             Gestione configurazioni
-                          </Link>
-                        ) : null}
-                        {hasUserPermission(['btn.cat']) ? (
-                          <Link
-                            to='/area-gestionale/gestione-categorie'
-                            className='primary-color manage-profile font-weight-normal'
-                          >
-                            Gestione categorie
-                          </Link>
-                        ) : null}
-                        {hasUserPermission(['btn.rprt']) ? (
-                          <Link
-                            to='/area-gestionale/gestione-segnalazioni'
-                            className='primary-color manage-profile font-weight-normal'
-                          >
-                            Gestione segnalazioni
                           </Link>
                         ) : null}
                       </div>

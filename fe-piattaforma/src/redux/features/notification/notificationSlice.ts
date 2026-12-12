@@ -54,14 +54,10 @@ export const notificationSlice = createSlice({
         );
       }
     },
-    setNotificationsList: (state, action: PayloadAction<any>) => {
-      state.list = action.payload.data;
-    },
   },
 });
 
-export const { emitNotify, removeNotify, setNotificationsList } =
-  notificationSlice.actions;
+export const { emitNotify, removeNotify } = notificationSlice.actions;
 
 export const selectNotification = (state: RootState) => state.notification.list;
 

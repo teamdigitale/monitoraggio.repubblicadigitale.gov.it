@@ -26,13 +26,8 @@ export interface UserStateI {
         mostraBio: boolean;
         mostraTipoContratto: boolean;
         immagineProfilo?: string;
-        utenteRegistratoInWorkdocs: boolean;
       }
     | Record<string, never>;
-  notification: any[];
-  notificationToRead: number;
-  notificationsPreview: any[];
-  chatToRead: number;
   permissions: RolePermissionI[];
   idProgramma: string | null;
   idProgetto: string[] | null;
@@ -76,7 +71,6 @@ const initialStateLogged: UserStateI = {
     profiliUtente: [],
     mostraBio: false,
     mostraTipoContratto: false,
-    utenteRegistratoInWorkdocs: false,
   },
   permissions: [],
   idProgramma: '0',
@@ -87,9 +81,6 @@ const initialStateLogged: UserStateI = {
     descrizioneRuolo: 'Referente',
   },
   ruoli: [],
-  notification: [],
-  notificationToRead: 0,
-  chatToRead: 0,
   loginType: getSessionValues ? getSessionValues('loginType') : (typeof window !== 'undefined' ? sessionStorage.getItem('loginType') : null),
 };
 const initialStateNotLogged: UserStateI = {
@@ -101,10 +92,6 @@ const initialStateNotLogged: UserStateI = {
   idEnte: null,
   profilo: null,
   ruoli: [],
-  notification: [],
-  notificationToRead: 0,
-  notificationsPreview: [],
-  chatToRead: 0,
   loginType: getSessionValues ? getSessionValues('loginType') : (typeof window !== 'undefined' ? sessionStorage.getItem('loginType') : null),
 };
 
@@ -152,24 +139,6 @@ export const userSlice = createSlice({
         setSessionValues('profile', payload);
       }
     },
-    setUserNotifications: (state, action: PayloadAction<any>) => {
-      state.notification = [...action.payload];
-    },
-    setUserNotificationsToRead: (state, action: PayloadAction<any>) => {
-      state.notificationToRead = action.payload;
-      setSessionValues('notification', {
-        notificationToRead: action.payload || 0,
-      });
-    },
-    setUserNotificationsPreview: (state, action: PayloadAction<any>) => {
-      state.notificationsPreview = [...action.payload];
-    },
-    setUserChatToRead: (state, action: PayloadAction<any>) => {
-      state.chatToRead = action.payload;
-      setSessionValues('chat', {
-        chatToRead: action.payload || 0,
-      });
-    },
     login: (state) => {
       if (state.user) {
         state.user['cfUtenteLoggato'] = state?.user?.codiceFiscale;
@@ -193,10 +162,6 @@ export const {
   logout,
   setUserContext,
   setUserProfile,
-  setUserNotifications,
-  setUserNotificationsToRead,
-  setUserChatToRead,
-  setUserNotificationsPreview,
   setLoginType,
   clearLoginType
 } = userSlice.actions;
@@ -205,13 +170,6 @@ export const selectLogged = (state: RootState) => state.user.isLogged;
 export const selectUser = (state: RootState) => state.user.user;
 export const selectProfile = (state: RootState) => state.user.profilo;
 export const selectPermissions = (state: RootState) => state.user.permissions;
-export const selectUserNotification = (state: RootState) =>
-  state.user.notification;
-export const selectUserNotificationsPreview = (state: RootState) =>
-  state.user.notificationsPreview;
-export const selectUserNotificationToRead = (state: RootState) =>
-  state.user.notificationToRead > 100 ? '99+' : state.user.notificationToRead;
-export const selectUserChatToRead = (state: RootState) => state.user.chatToRead;
 export const selectImmagineProfilo = (state: RootState) =>
   state.user.user?.immagineProfilo;
 export const selectLoginType = (state: RootState) => state.user.loginType;

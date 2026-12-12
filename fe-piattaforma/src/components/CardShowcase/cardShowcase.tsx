@@ -6,48 +6,35 @@ import bookmark from '/public/assets/img/bookmark.png';
 import './cardShowcase.scss';
 import { useAppSelector } from '../../redux/hooks';
 import { selectDevice } from '../../redux/features/app/appSlice';
-import PublishingAuthority from '../CardDocument/PublishingAuthority';
-import { useNavigate } from 'react-router-dom';
 import HTMLParser from '../General/HTMLParser/HTMLParse';
 import coverPlaceholder from '/public/assets/img/placeholder-news.png';
 import placeholder_1200x650 from '/public/assets/img/placeholder_1200x650.jpeg'
-import { cleanDrupalFileURL } from '../../utils/common';
 import { formatDate } from '../../utils/datesHelper';
 
-export interface CommentI {
-  user?: string;
-  picture?: string;
-  commmentText?: string;
-  commentDate?: string;
-}
-
-export interface ForumCardsI extends CardProps {
+/**
+ * Dati di una singola scheda della Bacheca.
+ * Il tipo e' indipendente dalla sorgente dati (la sorgente definitiva
+ * sara' realizzata in seguito).
+ */
+export interface BachecaCardI extends CardProps {
   id?: string | undefined;
   title?: string | undefined;
-  forum?: string | undefined;
   description?: string | undefined;
   entity?: string | undefined;
-  colorLeft?: string | undefined;
   date?: string | undefined;
-  likes?: string | undefined;
-  comment_count?: number | undefined;
-  comments?: CommentI[] | undefined;
   cover?: string | undefined;
   category_label?: string | undefined;
-  views?: string | undefined;
   highlighted?: boolean | undefined;
-  onClick?: () => void | undefined;
   isHome?: boolean | undefined;
-  fileType?: string | undefined;
-  downloads?: number | undefined;
-  isDocument?: boolean | undefined;
-  isNews?: boolean | undefined;
-  isForum?: boolean | undefined;
+  likes?: string | undefined;
+  comment_count?: number | undefined;
+  views?: string | undefined;
+  /** Azione al click sulla scheda (es. apertura del dettaglio). */
+  onClick?: () => void;
 }
 
-const CardShowcase: React.FC<ForumCardsI> = (props) => {
+const CardShowcase: React.FC<BachecaCardI> = (props) => {
   const {
-    id,
     title,
     description,
     entity,
@@ -59,20 +46,19 @@ const CardShowcase: React.FC<ForumCardsI> = (props) => {
     views,
     highlighted,
     isHome,
+    onClick,
   } = props;
 
   const [imageSrc, setImageSrc] = useState<string>(placeholder_1200x650);
   const device = useAppSelector(selectDevice);
   const isMobile = device.mediaIsPhone;
-  const navigate = useNavigate();
 
   useEffect(() => {
     const loadImage = async () => {
       if (cover) {
-        const cleanedUrl = cleanDrupalFileURL(cover);
         const img = new Image();
-        img.src = cleanedUrl;
-        img.onload = () => setImageSrc(cleanedUrl);
+        img.src = cover;
+        img.onload = () => setImageSrc(cover);
       } else{
         setImageSrc(coverPlaceholder)
       }
@@ -81,7 +67,7 @@ const CardShowcase: React.FC<ForumCardsI> = (props) => {
   }, [cover]);
 
   const navigateTo = () => {
-    navigate(`/bacheca/${id}`);
+    if (onClick) onClick();
   };
   
   return (
@@ -171,7 +157,17 @@ const CardShowcase: React.FC<ForumCardsI> = (props) => {
             </CardText>
           ) : null}
           {entity ? (
-              <PublishingAuthority authority={entity} />
+              <div className='d-flex align-items-center'>
+                <Icon
+                  icon='it-pa'
+                  fill='#2578CB'
+                  aria-label='Editore'
+                  aria-hidden
+                />
+                <p className='showcase-card__authority ml-2 text-serif font-weight-bold'>
+                  {entity}
+                </p>
+              </div>
             ) : (
             <div className='pt-4 pb-3'></div>
           )}

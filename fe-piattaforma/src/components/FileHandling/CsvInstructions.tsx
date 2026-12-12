@@ -1,10 +1,9 @@
 import React from 'react';
-import uploadIcon from '../../../public/assets/img/it-upload-primary.png';
 import { selectProjects } from '../../redux/features/administrativeArea/administrativeAreaSlice';
 import { useAppSelector } from '../../redux/hooks';
 import { policy } from '../../pages/administrator/AdministrativeArea/Entities/utils';
 
-export default function CsvInstructions({ urlGuida, attachmentGuida }: { urlGuida: string | "" , attachmentGuida: any}) {
+export default function CsvInstructions() {
   const projectDetail = useAppSelector(selectProjects).detail?.dettagliInfoProgetto;
   const fileInputConsentito = projectDetail?.policy === policy.RFD ? 'CSV' : 'EXCEL';
   return (
@@ -49,24 +48,6 @@ export default function CsvInstructions({ urlGuida, attachmentGuida }: { urlGuid
           un nuovo caricamento seguendo gli stessi step descritti in precedenza.
         </p>
 
-
-      <hr />
-      <div>
-        <p className='text-secondary mb-2'>
-          Scarica il manuale e consulta i dettagli su come caricare un nuovo
-          file e leggere il registro dei caricamenti.
-        </p>
-        <a
-          href={urlGuida == "" ? undefined : urlGuida}
-          target='_blank'
-          className='btn p-0 text-primary-action'
-          onClick={attachmentGuida}
-          rel="noopener noreferrer"
-        >
-          <img className='delete-csv-btn-img mr-2' src={uploadIcon} alt='' />
-          Scarica la guida operativa (PDF)
-        </a>
-      </div>
     </div>
   );
 }

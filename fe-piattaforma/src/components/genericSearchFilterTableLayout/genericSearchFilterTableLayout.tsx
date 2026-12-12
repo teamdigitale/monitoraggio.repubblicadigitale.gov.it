@@ -19,7 +19,6 @@ import ButtonsBar, { ButtonInButtonsBar } from '../ButtonsBar/buttonsBar';
 import Sticky from 'react-sticky-el';
 import CardCounter, { CardCounterI } from '../CardCounter/cardCounter';
 import { cleanEntityFiltersCitizen } from '../../redux/features/citizensArea/citizensAreaSlice';
-import { cleanForumFilters } from '../../redux/features/forum/forumSlice';
 
 export interface SearchInformationI {
   onHandleSearch?: (searchValue: string) => void;
@@ -138,7 +137,6 @@ const GenericSearchFilterTableLayout: React.FC<
       dispatch(cleanEntityFiltersCitizen({ filterKey, value: value }));
     } else {
       dispatch(cleanEntityFilters({ filterKey, value: value }));
-      dispatch(cleanForumFilters({ filterKey, value: value }));
     }
     if (
       filterKey === 'filtroCriterioRicerca' ||

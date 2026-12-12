@@ -6,7 +6,7 @@ import AnnullaAssistenzaModal from "./AnnullaAssistenzaModal";
 import { useDispatch } from "react-redux";
 import { openModal } from "../../../redux/features/modal/modalSlice";
 import FormAssistenza from "../../forms/formAssistenza";
-import { createTicketAssistenza } from "../../../redux/features/notification/notificationThunk";
+import { createTicketAssistenza } from "../../../redux/features/assistenza/assistenzaThunk";
 import CardProfile from "../../../components/CardProfile/cardProfile";
 import { compressPayload, toBase64 } from "../../../utils/common";
 

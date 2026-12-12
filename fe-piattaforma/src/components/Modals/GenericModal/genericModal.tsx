@@ -48,7 +48,6 @@ export interface GenericModalI {
   isSuccesModal?: boolean;
   isUserRole?: boolean;
   darkTitle?: boolean;
-  isRocketChatModal?: boolean;
   subtitle?: ReactNode;
   showCloseBtn?: boolean;
   onCloseFromHeader?: () => void;
@@ -83,7 +82,6 @@ const GenericModal: React.FC<GenericModalI> = (props) => {
     isSuccesModal = false,
     isUserRole = false,
     //darkTitle = false,
-    isRocketChatModal = false,
     subtitle,
     showCloseBtn = false,
     onCloseFromHeader,
@@ -127,7 +125,6 @@ const GenericModal: React.FC<GenericModalI> = (props) => {
       {...props}
       isRoleManaging={isRoleManaging}
       isUserRole={isUserRole}
-      isRocketChatModal={isRocketChatModal}
     >
       {withIcon && icon ? (
         <div
@@ -164,8 +161,7 @@ const GenericModal: React.FC<GenericModalI> = (props) => {
         <button className='hidden-btn' aria-label='modale' />
       )}
       <>
-        {isRocketChatModal ||
-          (showCloseBtn && (
+        {showCloseBtn && (
             <Button
               onClick={handleCloseFromHeaderFn}
               className='close-button align-self-end'
@@ -179,14 +175,14 @@ const GenericModal: React.FC<GenericModalI> = (props) => {
                 aria-hidden
               />
             </Button>
-          ))}
+          )}
         {title || payload?.title ? (
           <div
             className={clsx(
               'modal-header-container',
               !noSpaceAfterTitle && 'mb-4',
               noSpaceAfterTitle && 'pb-0 mb-0',
-              withIcon ? 'mt-1 pt-1' : isRocketChatModal ? '' : 'mt-4 pt-3'
+              withIcon ? 'mt-1 pt-1' : 'mt-4 pt-3'
             )}
           >
             <p
@@ -214,7 +210,6 @@ const GenericModal: React.FC<GenericModalI> = (props) => {
       {hasSearch || description || payload?.description || children ? (
         <ModalBody
           className={`p-0 ${modalBodyClassNames}`}
-          style={{ maxHeight: isRocketChatModal ? '70vh' : '' }}
         >
           {hasSearch ? (
             //

@@ -5,10 +5,9 @@ import './pageTitle.scss';
 import SectionInfo from '../../components/SectionInfo/sectionInfo';
 import '../SectionInfo/sectionInfo.scss';
 import { useLocation } from 'react-router-dom';
-import { documentsBody, surveyBody } from '../SectionInfo/bodies';
+import { surveyBody } from '../SectionInfo/bodies';
 import { useAppSelector } from '../../redux/hooks';
 import { selectDevice } from '../../redux/features/app/appSlice';
-import { selectUserNotification } from '../../redux/features/user/userSlice';
 import DOMPurify from 'dompurify';
 
 interface BreadcrumbI {
@@ -22,7 +21,6 @@ export interface PageTitleI {
   hasBackground?: boolean;
   sectionInfo?: boolean;
   alignTitle?: boolean;
-  badge?: boolean;
   cta?:
     | {
         action: () => void;
@@ -45,7 +43,6 @@ const PageTitle: React.FC<PageTitleI> = (props) => {
     lastUpdate,
     sectionInfo,
     alignTitle,
-    badge,
     innerHTML,
     HTMLsubtitle = '',
     defaultOpen = false,
@@ -55,10 +52,7 @@ const PageTitle: React.FC<PageTitleI> = (props) => {
   const [sectionInfoOpened, setSectionInfoOpened] =
     useState<boolean>(defaultOpen);
   const device = useAppSelector(selectDevice);
-  // TODO integrate notification count
-  const notificationsList = useAppSelector(selectUserNotification);
   const location = useLocation();
-  //const notificationsList = useAppSelector(selectNotificationList);
 
   const openSectionInfo = () => {
     setSectionInfoOpened((current) => !current);
@@ -79,8 +73,6 @@ const PageTitle: React.FC<PageTitleI> = (props) => {
         return surveyBody;
       case '/area-dati':
         return 'Per una consultazione ottimale dei grafici si consiglia di visualizzare la pagina da desktop';
-      case '/documenti':
-        return documentsBody;
       default:
         return '';
     }
@@ -88,14 +80,14 @@ const PageTitle: React.FC<PageTitleI> = (props) => {
 
   return (
     <div className={clsx('page-title', hasBackground && 'lightgrey-bg-a1')}>
-      <Container className={clsx('mt-3 pl-0', badge && 'd-flex')}>
+      <Container className={clsx('mt-3 pl-0')}>
         <div
           className={clsx(
             'd-flex',
             'flex-row',
             'align-items-center',
             alignTitle ? 'justify-content-center' : null,
-            device.mediaIsPhone && !badge && 'container'
+            device.mediaIsPhone && 'container'
           )}
         >
           {title && (
@@ -194,11 +186,6 @@ const PageTitle: React.FC<PageTitleI> = (props) => {
             }}
             isSurveyList={isSurveyList}
           />
-        ) : null}
-        {badge ? (
-          <span className='badge-notifications'>
-            {notificationsList?.length}
-          </span>
         ) : null}
       </Container>
     </div>

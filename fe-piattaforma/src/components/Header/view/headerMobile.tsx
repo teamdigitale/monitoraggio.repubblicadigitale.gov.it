@@ -10,8 +10,6 @@ import {
 } from 'design-react-kit';
 //import LogoMobile from '/public/assets/img/logo-mobile.png';
 //import LogoMobile from '/public/assets/img/logo_tmp3.png';
-import Bell from '/public/assets/img/campanella.png';
-import RocketChatIcon from '/public/assets/img/rocketchat-2x.png';
 import { HeaderI } from '../header';
 import HamburgerMenu from '../../HamburgerMenu/hamburgerMenu';
 import { openModal } from '../../../redux/features/modal/modalSlice';
@@ -23,23 +21,17 @@ import { defaultRedirectUrl } from '../../../routes';
 
 import UserAvatar from '../../Avatar/UserAvatar/UserAvatar';
 import { LogoutRedirect } from '../../../redux/features/user/userThunk';
-import useGuard from '../../../hooks/guard';
-import NotificationsPreview from '../../NotificationsPreview/notificationsPreview';
 
 const HeaderMobile: React.FC<HeaderI> = ({
   dispatch,
   user,
   userProfile,
   isLogged,
-  notification,
   menuRoutes,
   profilePicture,
-  handleOpenRocketChat = () => ({}),
-  chatToRead,
 }) => {
   const [openUser, setOpenUser] = useState<boolean>(false);
   const navigate = useNavigate();
-  const { hasUserPermission } = useGuard();
   const userDropdownOptions = [
     { optionName: 'Il mio profilo', action: () => navigate('/area-personale') },
   ];
@@ -172,26 +164,6 @@ const HeaderMobile: React.FC<HeaderI> = ({
               </Button>
             </li>
           ) : null}
-          {hasUserPermission(['btn.cont']) ? (
-            <li role='none' className='px-4'>
-              <Button
-                className={clsx(
-                  'primary-color-b1',
-                  'py-2',
-                  'w-100',
-                  'd-flex',
-                  'justify-content-between'
-                )}
-                role='menuitem'
-                onClick={() => {
-                  navigate('/area-personale/contenuti-pubblicati');
-                  setOpenUser(false);
-                }}
-              >
-                Contenuti pubblicati
-              </Button>
-            </li>
-          ) : null}
           {isLogged ? (
             <li role='none' className='px-4 header-container__divider'>
               <Button
@@ -223,7 +195,6 @@ const HeaderMobile: React.FC<HeaderI> = ({
     </Dropdown>
   );
   const [isOpen, setIsOpen] = useState(false);
-  const [notificationsIsOpen, setNotificationsIsOpen] = useState(false);
   return (
     <header
       className={clsx('header-container', isLogged && 'user-logged', 'w-100')}
@@ -258,58 +229,6 @@ const HeaderMobile: React.FC<HeaderI> = ({
             {isLogged ? (
               <>
                 {userDropDown()}
-                <div className='d-flex align-items-center'>
-                  {hasUserPermission(['btn.chat']) && handleOpenRocketChat ? (
-                    <div className='ml-3'>
-                      <Button
-                        onClick={handleOpenRocketChat}
-                        onKeyPress={(e) => {
-                          if (e.key === 'Enter') {
-                            handleOpenRocketChat();
-                          }
-                        }}
-                        className='mr-3 position-relative p-0'
-                        aria-label={`${chatToRead} messaggi da leggere su Rocketchat`}
-                      >
-                        <Icon
-                          color='white'
-                          icon={RocketChatIcon}
-                          size='sm'
-                          aria-label='RocketChat'
-                          aria-hidden
-                        />
-                        {chatToRead ? (
-                          <span className='chat-notifications'>
-                            {chatToRead}
-                          </span>
-                        ) : null}
-                      </Button>
-                    </div>
-                  ) : null}
-                  <div className='ml-3'>
-                    <Button
-                      onClick={() => setNotificationsIsOpen(true)}
-                      className='primary-bg-a6 px-2 bg-transparent position-relative'
-                    >
-                      <Icon
-                        color='white'
-                        icon={Bell}
-                        size='sm'
-                        aria-label='Notifiche'
-                      />
-                      {notification ? (
-                        <span className='badge-notifications'>
-                          {notification}
-                        </span>
-                      ) : null}
-                    </Button>
-                  </div>
-                  <NotificationsPreview
-                    open={notificationsIsOpen}
-                    setOpen={setNotificationsIsOpen}
-                    menuRoutes={menuRoutes}
-                  />
-                </div>
               </>
             ) : null}
           </div>
@@ -361,38 +280,6 @@ const HeaderMobile: React.FC<HeaderI> = ({
                 </div>
             </NavLink>
           </div>
-          {isLogged && !isAssistenzaPage ? (
-            <div className='header-container__main__search ml-auto'>
-              <div
-                className={clsx(
-                  'primary-color-b1',
-                  'd-flex',
-                  'flex-row',
-                  'justify-content-center',
-                  'align-items-center',
-                  'ml-5'
-                )}
-                role='button'
-                tabIndex={0}
-                onClick={() => navigate('/home/cerca')}
-                onKeyDown={(e) => {
-                  if (e.key === ' ') {
-                    e.preventDefault();
-                    navigate('/home/cerca');
-                  }
-                }}
-              >
-                <div className='header-container__icon-container ml-2'>
-                  <Icon
-                    icon='it-search'
-                    color='white'
-                    size='sm'
-                    aria-label='Cerca'
-                  />
-                </div>
-              </div>
-            </div>
-          ) : null}
         </div>
       </div>
     </header>

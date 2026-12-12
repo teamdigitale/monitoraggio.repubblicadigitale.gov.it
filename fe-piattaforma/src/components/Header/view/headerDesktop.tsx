@@ -10,8 +10,6 @@ import {
   LinkList,
 } from 'design-react-kit';
 //import Logo from '/public/assets/img/logo_tmp3.png';
-import Bell from '/public/assets/img/campanella.png';
-import RocketChatIcon from '/public/assets/img/rocketchat-2x.png';
 import { useTranslation } from 'react-i18next';
 import { HeaderI } from '../header';
 import HeaderMenu from '../../HeaderMenu/headerMenu';
@@ -22,7 +20,6 @@ import {
 } from '../../Avatar/AvatarInitials/avatarInitials';
 import useGuard from '../../../hooks/guard';
 import { defaultRedirectUrl } from '../../../routes';
-import { NotificationsPreview } from '../../index';
 import UserAvatar from '../../Avatar/UserAvatar/UserAvatar';
 import { LogoutRedirect } from '../../../redux/features/user/userThunk';
 // import API from '../../../utils/apiHelper';
@@ -33,11 +30,8 @@ const HeaderDesktop: React.FC<HeaderI> = ({
   user,
   userProfile,
   isLogged,
-  notification,
   menuRoutes,
   profilePicture,
-  handleOpenRocketChat = () => ({}),
-  chatToRead,
 }) => {
   //const languages = ['ITA', 'ENG'];
 
@@ -46,7 +40,6 @@ const HeaderDesktop: React.FC<HeaderI> = ({
   const { t } = useTranslation();
   const [openUser, setOpenUser] = useState<boolean>(false);
   const navigate = useNavigate();
-  const [notificationsIsOpen, setNotificationsIsOpen] = useState(false);
   const [openManagementArea, setOpenManagementArea] = useState<boolean>(false);
   const location = useLocation();
   const isAssistenzaPage = location.pathname === '/richiesta-assistenza';
@@ -193,26 +186,6 @@ const HeaderDesktop: React.FC<HeaderI> = ({
               </Button>
             </li>
           ) : null}
-          {hasUserPermission(['btn.cont']) ? (
-            <li role='none' className='px-4'>
-              <Button
-                className={clsx(
-                  'primary-color-b1',
-                  'py-2',
-                  'w-100',
-                  'd-flex',
-                  'justify-content-between'
-                )}
-                role='menuitem'
-                onClick={() => {
-                  navigate('/area-personale/contenuti-pubblicati');
-                  setOpenUser(false);
-                }}
-              >
-                Contenuti pubblicati
-              </Button>
-            </li>
-          ) : null}
           <li role='none' className='px-4 header-container__divider'>
             <Button
               className={clsx(
@@ -244,9 +217,7 @@ const HeaderDesktop: React.FC<HeaderI> = ({
   );
 
   const userDropDownAreaGestionale = () =>
-    hasUserPermission(['btn.gest.ruoli']) ||
-    hasUserPermission(['btn.cat']) ||
-    hasUserPermission(['btn.rprt']) ? (
+    hasUserPermission(['btn.gest.ruoli']) ? (
       <Dropdown
         className='p-0 header-container__top__user-dropdown'
         isOpen={openManagementArea}
@@ -340,48 +311,6 @@ const HeaderDesktop: React.FC<HeaderI> = ({
                 </Button>
               </li>
             ) : null}
-            {hasUserPermission(['btn.cat']) ? (
-              <li role='none' className='px-4'>
-                <Button
-                  className={clsx(
-                    'primary-color-b1',
-                    'py-2',
-                    'w-100',
-                    'd-flex',
-                    'justify-content-between'
-                  )}
-                  role='menuitem'
-                  onClick={() => {
-                    navigate('/area-gestionale/gestione-categorie');
-                    setOpenManagementArea(false);
-                  }}
-                  aria-label='Gestione categorie'
-                >
-                  <span> Gestione categorie</span>
-                </Button>
-              </li>
-            ) : null}
-            {hasUserPermission(['btn.rprt']) ? (
-              <li role='none' className='px-4'>
-                <Button
-                  className={clsx(
-                    'primary-color-b1',
-                    'py-2',
-                    'w-100',
-                    'd-flex',
-                    'justify-content-between'
-                  )}
-                  role='menuitem'
-                  onClick={() => {
-                    navigate('/area-gestionale/gestione-segnalazioni');
-                    setOpenManagementArea(false);
-                  }}
-                  aria-label='Gestione segnalazioni'
-                >
-                  <span> Gestione segnalazioni</span>
-                </Button>
-              </li>
-            ) : null}
           </LinkList>
         </DropdownMenu>
       </Dropdown>
@@ -437,56 +366,6 @@ const HeaderDesktop: React.FC<HeaderI> = ({
             {isLogged ? (
               <>
                 {userDropDown()}
-                {hasUserPermission(['btn.chat']) && handleOpenRocketChat ? (
-                  <div className='ml-4'>
-                    <Button
-                      onClick={handleOpenRocketChat}
-                      onKeyPress={(e) => {
-                        if (e.key === 'Enter') {
-                          handleOpenRocketChat();
-                        }
-                      }}
-                      className='mr-3 position-relative p-0'
-                      aria-label={`${chatToRead} messaggi da leggere su Rocketchat`}
-                    >
-                      <Icon
-                        color='white'
-                        icon={RocketChatIcon}
-                        size='sm'
-                        aria-label='RocketChat'
-                        aria-hidden
-                      />
-                      {chatToRead ? (
-                        <span className='chat-notifications'>{chatToRead}</span>
-                      ) : null}
-                    </Button>
-                  </div>
-                ) : null}
-                {hasUserPermission(['list.ntf.nr']) ? (
-                  <div className='ml-4'>
-                    <Button
-                      onClick={() => setNotificationsIsOpen(true)}
-                      className='primary-bg-a6 px-2 bg-transparent position-relative'
-                    >
-                      <Icon
-                        color='white'
-                        icon={Bell}
-                        size='sm'
-                        aria-label='Notifiche'
-                      />
-                      {notification ? (
-                        <span className='badge-notifications'>
-                          {notification}
-                        </span>
-                      ) : null}
-                    </Button>
-                    <NotificationsPreview
-                      open={notificationsIsOpen}
-                      setOpen={setNotificationsIsOpen}
-                      menuRoutes={menuRoutes}
-                    />
-                  </div>
-                ) : null}
               </>
             ) : null}
           </div>
@@ -589,43 +468,6 @@ const HeaderDesktop: React.FC<HeaderI> = ({
                 className='ml-1 mr-2'
               />
             </div> */}
-            {isLogged && !isAssistenzaPage ? (
-              <div className='header-container__main__search ml-auto'>
-                {/* <SearchBox onClick={(v) => console.log('output:', v)} /> */}
-                <div
-                  className={clsx(
-                    'primary-color-b1',
-                    'd-flex',
-                    'flex-row',
-                    'justify-content-center',
-                    'align-items-center',
-                    'ml-5'
-                  )}
-                  role='button'
-                  tabIndex={0}
-                  onClick={() => navigate('/home/cerca')}
-                  onKeyDown={(e) => {
-                    if (e.key === ' ') {
-                      e.preventDefault();
-                      navigate('/home/cerca');
-                    }
-                  }}
-                >
-                  <span className='mr-2 text-white font-weight-light'>
-                    Cerca
-                  </span>
-                  <div className='header-container__icon-container bg-white ml-2'>
-                    <Icon
-                      icon='it-search'
-                      color='primary'
-                      size='sm'
-                      aria-label='Cerca'
-                      aria-hidden
-                    />
-                  </div>
-                </div>
-              </div>
-            ) : null}
           </div>
         </div>
       )}

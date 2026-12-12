@@ -110,4 +110,3 @@ export const surveyDocumentBody = `
     </p><br>
   </div>`;
 
-export const documentsBody = `In Documenti puoi scoprire risorse utili per la gestione dei servizi a cui partecipi.<br>Utilizza l&apos;<b>Area di collaborazione</b> per lavorare in simultanea alla creazione di nuovi documenti&nbsp;<b>con altri utenti aggiungendo il loro indirizzo email</b>. Hai a disposizione fino a&nbsp;<b>1 Giga di spazio</b>&nbsp;per caricare e condividere file in formato doc, docx, xls, .xlsx, ppt e pptx. Per accedere dopo esserti registrato, utilizza il&nbsp;<b>tuo indirizzo email come username</b>.`;

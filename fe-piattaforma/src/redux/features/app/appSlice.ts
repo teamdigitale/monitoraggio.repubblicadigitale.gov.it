@@ -18,7 +18,6 @@ interface AppStateI {
   isBreadCrumbPresent: boolean;
   customBreadCrumb: BreadcrumbI[];
   infoIdsBreadcrumb: { id: string | number; nome: string }[];
-  publishedContent?: boolean;
 }
 
 const initialState: AppStateI = {
@@ -34,7 +33,6 @@ const initialState: AppStateI = {
   isBreadCrumbPresent: true,
   customBreadCrumb: [],
   infoIdsBreadcrumb: [],
-  publishedContent: false,
 };
 
 export const appSlice = createSlice({
@@ -92,10 +90,8 @@ export const appSlice = createSlice({
     hideBreadCrumb: (state) => {
       state.isBreadCrumbPresent = false;
     },
-    setPublishedContent: (state, action: PayloadAction<any>) => {
-      state.publishedContent = action.payload;
-    },
-    resetPublishedContentState: () => initialState,
+    // Riporta lo slice app allo stato iniziale (chiamato a ogni cambio rotta)
+    resetAppState: () => initialState,
   },
 });
 
@@ -109,8 +105,7 @@ export const {
   resetInfoIdsBreadcrumb,
   showBreadCrumb,
   hideBreadCrumb,
-  setPublishedContent,
-  resetPublishedContentState,
+  resetAppState,
 } = appSlice.actions;
 
 export const selectLoader = (state: RootState) => state.app.loader;
@@ -121,7 +116,5 @@ export const selectInfoIdsBreadcrumb = (state: RootState) =>
   state.app.infoIdsBreadcrumb;
 export const selectIsBreadcrumbPresent = (state: RootState) =>
   state.app.isBreadCrumbPresent;
-export const selectPublishedContent = (state: RootState) =>
-  state.app.publishedContent;
 
 export default appSlice.reducer;
