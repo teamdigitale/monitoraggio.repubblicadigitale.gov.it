@@ -55,7 +55,7 @@ public class ServizioSqlService {
 	public ServizioEntity getServizioById(@NotNull Long idServizio) {
 		final String messaggioErrore = String.format("Servizio con id=%s non presente", idServizio);
 		return this.servizioSqlRepository.findById(idServizio)
-				.orElseThrow(() -> new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01));
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore));
 	}
 
 	/**
@@ -260,7 +260,7 @@ public class ServizioSqlService {
 			final String messaggioErrore = String.format(
 					"Impossibile creare servizio. Nessun questionario template associato al programma con id '%s'",
 					idProgramma);
-			throw new ServizioException(messaggioErrore, CodiceErroreEnum.S04);
+			throw new ServizioException(CodiceErroreEnum.S04, messaggioErrore);
 		}
 
 		final String idQuestinarioTemplate = listaProgrammaXQuestionario
@@ -376,7 +376,7 @@ public class ServizioSqlService {
 			final String messaggioErrore = String.format(
 					"Ruolo non definito per l'utente con codice fiscale '%s'.\nOppure l'utente non è un FACILITATORE/VOLONTARIO",
 					codiceFiscaleUtenteLoggato);
-			throw new QuestionarioTemplateException(messaggioErrore, CodiceErroreEnum.U06);
+			throw new QuestionarioTemplateException(CodiceErroreEnum.U06, messaggioErrore);
 		}
 
 		return this.enteSedeProgettoFacilitatoreService.getEntiByFacilitatore(profilazioneParam);
@@ -400,7 +400,7 @@ public class ServizioSqlService {
 			final String messaggioErrore = String.format(
 					"Ruolo non definito per l'utente con codice fiscale '%s'.\nOppure l'utente non è un FACILITATORE/VOLONTARIO",
 					codiceFiscaleUtenteLoggato);
-			throw new QuestionarioTemplateException(messaggioErrore, CodiceErroreEnum.U06);
+			throw new QuestionarioTemplateException(CodiceErroreEnum.U06, messaggioErrore);
 		}
 
 		return this.enteSedeProgettoFacilitatoreService.getSediByFacilitatore(profilazioneParam);

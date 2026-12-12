@@ -8,7 +8,20 @@ import lombok.Getter;
 public class ProgrammaException extends BaseException {
 	private static final long serialVersionUID = 4751093921632088853L;
 
-	public ProgrammaException(String exceptionMessage, CodiceErroreEnum codiceErroreEnum) {
-		super(exceptionMessage, codiceErroreEnum);
+	// Costruttori enum-first: titolo e messaggio utente vengono dal CodiceErroreEnum
+	public ProgrammaException(CodiceErroreEnum codiceErroreEnum) {
+		super(codiceErroreEnum);
+	}
+
+	public ProgrammaException(CodiceErroreEnum codiceErroreEnum, String dettaglio) {
+		super(codiceErroreEnum, dettaglio);
+	}
+
+	public ProgrammaException(CodiceErroreEnum codiceErroreEnum, Throwable causa) {
+		super(codiceErroreEnum, causa);
+	}
+
+	public ProgrammaException(CodiceErroreEnum codiceErroreEnum, String dettaglio, Throwable causa) {
+		super(codiceErroreEnum, dettaglio, causa);
 	}
 }

@@ -45,7 +45,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.IncorrectResultSizeDataAccessException;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import org.springframework.transaction.annotation.Transactional;
 
@@ -168,7 +167,7 @@ public class ImportMassivoCSVService {
                 .findByIdEnteAndIdProgettoAndJobStatus(idEnte, idProgetto, JobStatusEnum.IN_PROGRESS);
         if (CollectionUtils.isNotEmpty(registroAttivita)) {
             log.info("E' già in corso un caricamento dati: idEnte {} - idProgetto {}", idEnte, idProgetto);
-            throw new ValidationException("E' già in corso un caricamento dati", CodiceErroreEnum.CM01);
+            throw new ValidationException(CodiceErroreEnum.CM01);
         }
     }
 
@@ -231,15 +230,15 @@ public class ImportMassivoCSVService {
                         servizioElaborato.getCampiAggiuntiviCSV().getNominativoFacilitatore());
                 if (!utenteFacilitatoreDellaRichiesta.isPresent()) {
                     if(policy.equals(PolicyEnum.RFD)){
-                        throw new ResourceNotFoundException(NoteCSV.NOTE_FACILITATORE_NON_PRESENTE, CodiceErroreEnum.C01);
+                        throw new ResourceNotFoundException(CodiceErroreEnum.C01, NoteCSV.NOTE_FACILITATORE_NON_PRESENTE);
                     }else{
-                        throw new ResourceNotFoundException(NoteCSV.NOTE_VOLONTARIO_NON_PRESENTE, CodiceErroreEnum.C01);
+                        throw new ResourceNotFoundException(CodiceErroreEnum.C01, NoteCSV.NOTE_VOLONTARIO_NON_PRESENTE);
                     }
                 }
                 String nominativoSedeModified = Utils.normalizzaNomeSede(servizioElaborato.getCampiAggiuntiviCSV().getNominativoSede());
                 Optional<SedeEntity> optSedeRecuperata = recuperaSedeDaRichiesta(nominativoSedeModified);
                 if (!optSedeRecuperata.isPresent()) {
-                    throw new ResourceNotFoundException(NoteCSV.NOTE_SEDE_NON_PRESENTE, CodiceErroreEnum.C01);
+                    throw new ResourceNotFoundException(CodiceErroreEnum.C01, NoteCSV.NOTE_SEDE_NON_PRESENTE);
                 }
                 SedeEntity sedeRecuperata = optSedeRecuperata.get();
                 UtenteEntity utenteRecuperato = utenteFacilitatoreDellaRichiesta.get();
@@ -254,11 +253,9 @@ public class ImportMassivoCSVService {
                                 servizioRequest.getIdSedeServizio());
                 if (enteSedeProgettoFacilitatore == null) {
                     if(policy.equals(PolicyEnum.RFD)){
-                        throw new ResourceNotFoundException(NoteCSV.NOTE_UTENTE_SEDE_NON_ASSOCIATI_AL_PROGETTO_RFD,
-                            CodiceErroreEnum.C01);
+                        throw new ResourceNotFoundException(CodiceErroreEnum.C01, NoteCSV.NOTE_UTENTE_SEDE_NON_ASSOCIATI_AL_PROGETTO_RFD);
                     }else{
-                        throw new ResourceNotFoundException(NoteCSV.NOTE_UTENTE_SEDE_NON_ASSOCIATI_AL_PROGETTO_SCD,
-                        CodiceErroreEnum.C01);
+                        throw new ResourceNotFoundException(CodiceErroreEnum.C01, NoteCSV.NOTE_UTENTE_SEDE_NON_ASSOCIATI_AL_PROGETTO_SCD);
                     }
                 }
                 if(policy.equals(PolicyEnum.RFD)){ // Per SCD dovrò sempre inserire un nuovo servizio, il controllo sarà sulla coppia servizio_x_cittadino
@@ -331,7 +328,7 @@ public class ImportMassivoCSVService {
                 if (progettoEntity.isPresent()) {
                     questionarioCompilatoRequest.setIdProgramma(progettoEntity.get().getProgramma().getId());
                 } else {
-                    throw new ResourceNotFoundException(NoteCSV.NOTE_PROGETTO_NON_PRESENTE, CodiceErroreEnum.C01);
+                    throw new ResourceNotFoundException(CodiceErroreEnum.C01, NoteCSV.NOTE_PROGETTO_NON_PRESENTE);
                 }
                 ProgettoEntity progettoEntityData = progettoEntity.get();
                 if (!servizioRequest.getDataServizio().after(progettoEntityData.getDataFineProgetto()) &&
@@ -350,8 +347,7 @@ public class ImportMassivoCSVService {
 
                     idServizio = servizioEntity.getId();
                 } else {
-                    throw new ResourceNotFoundException(NoteCSV.NOTE_DATA_SERVIZIO_NON_COMPRESA_IN_PROGETTO,
-                            CodiceErroreEnum.A06);
+                    throw new ResourceNotFoundException(CodiceErroreEnum.A06, NoteCSV.NOTE_DATA_SERVIZIO_NON_COMPRESA_IN_PROGETTO);
                 }
             } catch (ResourceNotFoundException ex) {
                 if (serviziAggiunti > 0 && nuovoAggiunto)
@@ -433,7 +429,7 @@ public class ImportMassivoCSVService {
                             isStessoServizio = checkUguaglianzaServizio(servizioEntity, servizioElaborato);
                             if(isStessoServizio){
                                 // servizio_x_cittadino duplicato, rollback
-                                throw new CittadinoException(NoteCSV.NOTE_CITTADINO_PRESENTE, CodiceErroreEnum.U23);
+                                throw new CittadinoException(CodiceErroreEnum.U23, NoteCSV.NOTE_CITTADINO_PRESENTE);
                             }
                             // Se no vado avanti
 
@@ -446,37 +442,6 @@ public class ImportMassivoCSVService {
                 log.info("-XXX- Eccezione gestita cittadino: {} -XXX-", e.getMessage());
                 e.printStackTrace();
                 servizioElaborato.getCampiAggiuntiviCSV().setNote(e.getMessage());
-                serviziScartati.add(servizioElaborato);
-                try {
-                    if (idQuestionario != null) {
-                        questionarioCompilatoService.rimuoviQuestionarioById(idQuestionario);
-                    }
-                    if (nuovoCittadinoDTO != null && nuovoCittadinoDTO.isNuovoCittadino()) {
-                        cittadinoService.removeCittadino(nuovoCittadinoDTO.getCittadinoEntity().getId());
-                    }
-                    if (nuovoAggiunto) {
-                        servizioService.eliminaServizioForce(idServizio);
-                        serviziAggiuntiList = removeFromList(serviziAggiuntiList, idServizio);
-                        if (serviziAggiunti > 0)
-                            serviziAggiunti--;
-                    }
-                } catch (Exception exc) {
-                    log.info("-XXX- Exception eccezione bonifica record cittadino: {} -XXX-", exc.getMessage());
-                    exc.printStackTrace();
-                    log.info(
-                            "-XXX- Eccezione bonifica record andato in errore in servizio: {} e cittadino {} -XXX-",
-                            idServizio,
-                            nuovoCittadinoDTO != null && nuovoCittadinoDTO.getCittadinoEntity() != null
-                                    ? nuovoCittadinoDTO.getCittadinoEntity().getId()
-                                    : "NON ANCORA CREATO");
-                }
-                continue;
-            } catch (ResponseStatusException e) {
-                if (cittadiniAggiunti > 0)
-                    cittadiniAggiunti--;
-                log.info("-XXX- Eccezione gestita cittadino: {} -XXX-", e.getReason());
-                e.printStackTrace();
-                servizioElaborato.getCampiAggiuntiviCSV().setNote(e.getReason());
                 serviziScartati.add(servizioElaborato);
                 try {
                     if (idQuestionario != null) {

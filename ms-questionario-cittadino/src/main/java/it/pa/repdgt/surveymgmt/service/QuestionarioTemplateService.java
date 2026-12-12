@@ -259,7 +259,7 @@ public class QuestionarioTemplateService {
 		
 		final String messaggioErrore = String.format("templateQuestionario con id=%s non presente.", idQuestionarioTemplate);
 		return this.questionarioTemplateRepository.findTemplateQuestionarioById(idQuestionarioTemplate)
-				.orElseThrow(() -> new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01));
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore));
 	}
 	
 	public boolean isAutorizzatoForGetQuestionarioTemplateById(
@@ -296,7 +296,7 @@ public class QuestionarioTemplateService {
 		final String nomeQuestionarioTemplate = questionarioTemplateCollection.getNomeQuestionarioTemplate();
 		if(questionarioTemplateSqlService.getQuestionarioTemplateByNome(nomeQuestionarioTemplate).isPresent()) {
 			String errorMessage = String.format("Impossibile aggiornare il questionario. Questionario con nome = %s già presente", nomeQuestionarioTemplate);
-			throw new QuestionarioTemplateException(errorMessage, CodiceErroreEnum.QT02);
+			throw new QuestionarioTemplateException(CodiceErroreEnum.QT02, errorMessage);
 		}
 		final String idQuestionarioTemplateDaCreare = UUID.randomUUID().toString();
 		questionarioTemplateCollection.setIdQuestionarioTemplate(idQuestionarioTemplateDaCreare);
@@ -327,7 +327,7 @@ public class QuestionarioTemplateService {
 			questionarioTemplateCollectionFetchDB = this.getQuestionarioTemplateById(idQuestionarioTemplate);
 		} catch (ResourceNotFoundException ex) {
 			final String messaggioErrore = String.format("Impossibile aggiornare il questionario. Questionario con id='%s' non esiste.", idQuestionarioTemplate);
-			throw new QuestionarioTemplateException(messaggioErrore, ex, CodiceErroreEnum.QT02);
+			throw new QuestionarioTemplateException(CodiceErroreEnum.QT02, messaggioErrore, ex);
 		}
 		
 		QuestionarioTemplateEntity questionarioTemplateEntity = null;
@@ -337,7 +337,7 @@ public class QuestionarioTemplateService {
 			questionarioTemplateEntity = this.questionarioTemplateSqlService.getQuestionarioTemplateById(idQuestionarioTemplate);
 		} catch (ResourceNotFoundException ex) {
 			final String messaggioErrore = String.format("Impossibile recuperare il questionario template con id='%s' poichè inesistente su MySql", idQuestionarioTemplate);
-			throw new QuestionarioTemplateException(messaggioErrore, ex, CodiceErroreEnum.QT05);
+			throw new QuestionarioTemplateException(CodiceErroreEnum.QT05, messaggioErrore, ex);
 		}
 		
 		// Verifico se è possibile aggiornare il questionario template in base al ciclo di vita
@@ -345,14 +345,14 @@ public class QuestionarioTemplateService {
 		if(!this.isQuestionarioTemplateModificabileByStato(statoQuestionario)) {
 			final String messaggioErrore = String.format("Impossibile aggiornare il questionario con id '%s'. Stato questionario = '%s'.",
 					idQuestionarioTemplate, statoQuestionario);
-			throw new QuestionarioTemplateException(messaggioErrore, CodiceErroreEnum.QT02);
+			throw new QuestionarioTemplateException(CodiceErroreEnum.QT02, messaggioErrore);
 		}
 		
 		//verifico se esiste un altro questionario con id diverso ma con lo stesso nome
 		final String nomeQuestionarioTemplate = questionarioTemplateDaAggiornare.getNomeQuestionarioTemplate();
 		if(questionarioTemplateSqlService.getQuestionarioTemplateByNomeAndIdDiverso(nomeQuestionarioTemplate, idQuestionarioTemplate).isPresent()) {
 			String errorMessage = String.format("Impossibile aggiornare il questionario. Questionario con nome = %s già presente", nomeQuestionarioTemplate);
-			throw new QuestionarioTemplateException(errorMessage, CodiceErroreEnum.QT02);
+			throw new QuestionarioTemplateException(CodiceErroreEnum.QT02, errorMessage);
 		}
 		
 		questionarioTemplateCollectionFetchDB.setNomeQuestionarioTemplate(questionarioTemplateDaAggiornare.getNomeQuestionarioTemplate());
@@ -396,7 +396,7 @@ public class QuestionarioTemplateService {
 			questionarioTemplateMysqlDaCancellare = this.questionarioTemplateSqlService.getQuestionarioTemplateById(idQuestioanarioTemplate);
 		} catch (ResourceNotFoundException ex) {
 			messaggioErrore = String.format("Impossibile cancellare il questionario. Questionario con id='%s' non esiste.", idQuestioanarioTemplate);
-			throw new QuestionarioTemplateException(messaggioErrore, ex, CodiceErroreEnum.QT03);
+			throw new QuestionarioTemplateException(CodiceErroreEnum.QT03, messaggioErrore, ex);
 		}
 
 		// Verifico se è possibile cancellare il questionario template
@@ -404,7 +404,7 @@ public class QuestionarioTemplateService {
 		if(!this.isQuestionarioTemplateCancellabile(questionarioTemplateMysqlDaCancellare)) {
 			messaggioErrore = String.format("Impossibile cancellare il questionario con id '%s'. "
 					+ "Stato del questionario diverso da 'NON ATTIVO' oppure è un questionario di default per policy RFD o SCD", idQuestioanarioTemplate);
-			throw new QuestionarioTemplateException(messaggioErrore, CodiceErroreEnum.QT03);
+			throw new QuestionarioTemplateException(CodiceErroreEnum.QT03, messaggioErrore);
 		}
 		
 		// 1. Cancellazione record di associazioni programmma_x_questioanario_template (id_programma, id_questionario_template)
@@ -507,13 +507,13 @@ public class QuestionarioTemplateService {
 		try {
 			this.programmaService.getProgrammaById(idProgramma);
 		} catch (NoSuchElementException ex) {
-			throw new QuestionarioTemplateException(errorMessage, ex, CodiceErroreEnum.Q01);
+			throw new QuestionarioTemplateException(CodiceErroreEnum.Q01, errorMessage, ex);
 		}
 
 		List<ProgrammaXQuestionarioTemplateEntity> programmaTemplateList = this.programmaXQuestionarioTemplateService.getByIdProgramma(idProgramma);
 		if(programmaTemplateList.isEmpty()) {
 			errorMessage = String.format("Programma con id='%s' deve avere associato un questionarioTemplate", idProgramma);
-			throw new QuestionarioTemplateException(errorMessage, CodiceErroreEnum.QT06);
+			throw new QuestionarioTemplateException(CodiceErroreEnum.QT06, errorMessage);
 		}
 
 		// Recupero il primo soltanto perchè attualmente da specifiche si prevede che il programma abbia associato
@@ -526,7 +526,7 @@ public class QuestionarioTemplateService {
 			this.questionarioTemplateSqlService.getQuestionarioTemplateById(idQuestionairioTemplateAssociatoAlProgramma);
 		} catch (ResourceNotFoundException ex) {
 			errorMessage = String.format("QuestionarioTemplate con id=%s non presente in MySql", idQuestionairioTemplateAssociatoAlProgramma);
-			throw new ServizioException(errorMessage, ex, CodiceErroreEnum.QT05);
+			throw new ServizioException(CodiceErroreEnum.QT05, errorMessage, ex);
 		}
 
 		// verifico se il questionarioTemplate associato al programma è presente su MongoDb
@@ -535,7 +535,7 @@ public class QuestionarioTemplateService {
 			questionarioTemplateAssociatoAlProgramma = this.getQuestionarioTemplateById(idQuestionairioTemplateAssociatoAlProgramma);
 		} catch (ResourceNotFoundException ex) {
 			errorMessage = String.format("QuestionarioTemplate con id=%s non presente in MongoDB", idQuestionairioTemplateAssociatoAlProgramma);
-			throw new ServizioException(errorMessage, ex, CodiceErroreEnum.QT04);
+			throw new ServizioException(CodiceErroreEnum.QT04, errorMessage, ex);
 		}
 
 		return questionarioTemplateAssociatoAlProgramma;

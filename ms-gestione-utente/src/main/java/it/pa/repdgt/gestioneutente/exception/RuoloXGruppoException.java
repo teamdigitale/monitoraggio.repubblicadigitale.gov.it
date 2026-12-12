@@ -6,16 +6,21 @@ import lombok.Getter;
 
 @Getter
 public class RuoloXGruppoException extends BaseException {
-	public RuoloXGruppoException(String exceptionMessage, CodiceErroreEnum codiceErroreEnum) {
-		super(exceptionMessage, codiceErroreEnum);
+
+	// Costruttori enum-first: titolo e messaggio utente vengono dal CodiceErroreEnum
+	public RuoloXGruppoException(CodiceErroreEnum codiceErroreEnum) {
+		super(codiceErroreEnum);
 	}
-	
-	public RuoloXGruppoException(String exceptionMessage, Exception ex) {
-		super(exceptionMessage, ex);
+
+	public RuoloXGruppoException(CodiceErroreEnum codiceErroreEnum, String dettaglio) {
+		super(codiceErroreEnum, dettaglio);
 	}
-	
-	public RuoloXGruppoException(String exceptionMessage, Exception ex, CodiceErroreEnum codiceErroreEnum) {
-		super(exceptionMessage, ex);
-		this.codiceErroreEnum = codiceErroreEnum;
+
+	public RuoloXGruppoException(CodiceErroreEnum codiceErroreEnum, Throwable causa) {
+		super(codiceErroreEnum, causa);
+	}
+
+	public RuoloXGruppoException(CodiceErroreEnum codiceErroreEnum, String dettaglio, Throwable causa) {
+		super(codiceErroreEnum, dettaglio, causa);
 	}
 }

@@ -123,7 +123,7 @@ public class UtenteRestApi {
 			@PathVariable(value = "idUtente") Long idUtente,
 			@RequestBody SceltaProfiloParam sceltaProfilo) {
 		if(!utenteService.isAutorizzatoForGetSchedaUtenteByIdUtente(idUtente, sceltaProfilo)) {
-			throw new UtenteException("Errore permesso accesso alla risorsa", CodiceErroreEnum.A02);
+			throw new UtenteException(CodiceErroreEnum.A02);
 		}
 		return this.utenteService.getSchedaUtenteByIdUtente(idUtente, sceltaProfilo);
 	}
@@ -168,7 +168,7 @@ public class UtenteRestApi {
 	public void cancellaUtente(@PathVariable(value = "idUtente") Long idUtente,
 			@RequestBody SceltaProfiloParam sceltaProfilo) {
 		if(!utenteService.isAutorizzatoForGetSchedaUtenteByIdUtente(idUtente, sceltaProfilo)) {
-			throw new UtenteException("Errore permesso accesso alla risorsa", CodiceErroreEnum.A02);
+			throw new UtenteException(CodiceErroreEnum.A02);
 		}
 		this.utenteService.cancellaUtente(idUtente);
 	}

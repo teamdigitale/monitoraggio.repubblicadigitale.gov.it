@@ -92,7 +92,7 @@ public class SedeRestApi {
 			@RequestBody SceltaProfiloParam sceltaProfiloParam) {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(sceltaProfiloParam, idProgetto) ||
 				!accessControServiceUtils.checkPermessoIdEnte(sceltaProfiloParam, idEnte))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.enteSedeProgettoService.associaEnteSedeProgetto(idSede, idEnte, ruoloEnte, idProgetto);
 	}
 	
@@ -107,7 +107,7 @@ public class SedeRestApi {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(sceltaProfiloParam, idProgetto) ||
 				!accessControServiceUtils.checkPermessoIdEnte(sceltaProfiloParam, idEnte) ||
 					!accessControServiceUtils.checkPermessoIdSede(sceltaProfiloParam, idSede))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.enteSedeProgettoService.cancellaOTerminaAssociazioneEnteSedeProgetto(idEnte, idSede, idProgetto);
 	}
 	
@@ -136,7 +136,7 @@ public class SedeRestApi {
 			@PathVariable(value = "idSede") 	Long idSede,
 			@RequestBody final SceltaProfiloParam sceltaProfiloParam) {
 		if(!accessControServiceUtils.checkPermessoIdSede(sceltaProfiloParam, idSede)) {
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		}
 		return this.sedeService.getSchedaSedeByIdProgettoAndIdEnteAndIdSede(idProgetto, idEnte, idSede, sceltaProfiloParam.getCodiceRuoloUtenteLoggato());
 	}

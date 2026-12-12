@@ -1,8 +1,8 @@
 package it.pa.repdgt.surveymgmt.util;
 
+import it.pa.repdgt.shared.exception.CodiceErroreEnum;
+import it.pa.repdgt.surveymgmt.exception.CittadinoException;
 import com.github.mervick.aes_everywhere.Aes256;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -16,7 +16,7 @@ public class EncodeUtils {
             encryptedData = encryptedData.replace(" ", "+");
             return Aes256.decrypt(encryptedData, key);
         } catch (Exception e) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Il dato inviato non è corretto");
+            throw new CittadinoException(CodiceErroreEnum.CIT08, e);
         }
     }
 
@@ -34,7 +34,7 @@ public class EncodeUtils {
             }
             return hexString.toString();
         } catch (Exception e) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Impossibile salvare il dato");
+            throw new CittadinoException(CodiceErroreEnum.CIT09, e);
         }
     }
 }

@@ -1,5 +1,7 @@
 package it.pa.repdgt.surveymgmt.service;
 
+import it.pa.repdgt.shared.exception.CodiceErroreEnum;
+import it.pa.repdgt.surveymgmt.exception.RegistroAttivitaException;
 import com.amazonaws.HttpMethod;
 import it.pa.repdgt.shared.entity.RegistroAttivitaEntity;
 import it.pa.repdgt.shared.entity.UtenteEntity;
@@ -17,9 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import javax.persistence.EntityNotFoundException;
 import java.util.Optional;
@@ -56,7 +56,7 @@ public class RegistroAttivitaService {
     private String getNomeCognomeOperatore(String operatore) {
         Optional<UtenteEntity> utenteOpt = utenteRepository.findByCodiceFiscale(operatore);
         if (!utenteOpt.isPresent()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+            throw new RegistroAttivitaException(CodiceErroreEnum.RA01);
         }
         UtenteEntity utente = utenteOpt.get();
         return utente.getNome() + " " + utente.getCognome();
@@ -110,7 +110,7 @@ public class RegistroAttivitaService {
         Optional<RegistroAttivitaEntity> registroAttivitaOptional = registroAttivitaRepository
                 .findById(registroAttivitaId);
         if (!registroAttivitaOptional.isPresent()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+            throw new RegistroAttivitaException(CodiceErroreEnum.RA02);
         }
         return registroAttivitaOptional.get();
     }

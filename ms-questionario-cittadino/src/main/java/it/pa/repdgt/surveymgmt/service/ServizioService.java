@@ -136,7 +136,7 @@ public class ServizioService {
 		int start = (int) pagina.getOffset();
 		int end = Math.min((start + pagina.getPageSize()), listaServizi.size());
 		if (start > end) {
-			throw new ServizioException("ERRORE: pagina richiesta inesistente", CodiceErroreEnum.G03);
+			throw new ServizioException(CodiceErroreEnum.G03);
 		}
 		return new PageImpl<ServizioEntity>(listaServizi.subList(start, end), pagina, listaServizi.size());
 	}
@@ -243,13 +243,13 @@ public class ServizioService {
 			final String messaggioErrore = String.format(
 					"Impossibile creare servizio. Utente con codice fiscale '%s' non ha ruolo FACILITATORE o VOLONTARIO",
 					codiceFiscaletenteLoggato);
-			throw new ServizioException(messaggioErrore, CodiceErroreEnum.S05);
+			throw new ServizioException(CodiceErroreEnum.S05, messaggioErrore);
 		}
 
 		ProgettoEntity progettoServizio = progettoService.getProgettoById(servizioRequest.getIdProgetto());
 		if(servizioRequest.getDataServizio().before(progettoServizio.getDataInizioProgetto()) || servizioRequest.getDataServizio().after(progettoServizio.getDataFineProgetto())){
 			final String messaggioErrore = "Impossibile creare servizio. La data del servizio deve essere compresa fra la data di inizio e data di fine progetto";
-			throw new ServizioException(messaggioErrore, CodiceErroreEnum.A06);
+			throw new ServizioException(CodiceErroreEnum.A06, messaggioErrore);
 		}
 
 		if(!isMassivo){
@@ -277,8 +277,7 @@ public class ServizioService {
 						servizioRequest.getIdProgetto(),
 						servizioRequest.getIdSedeServizio());
 		if (enteSedeProgettoFacilitatore == null) {
-			throw new ResourceNotFoundException(CodiceErroreEnum.C01.getDescrizioneErrore(),
-					CodiceErroreEnum.C01);
+			throw new ResourceNotFoundException(CodiceErroreEnum.C01);
 		}
 
 		List<ServizioEntity> listaServizi = getServizioByDatiControllo(servizioRequest, enteSedeProgettoFacilitatore.getId());
@@ -304,7 +303,7 @@ public class ServizioService {
 					}
 					if (isStessoServizio) {
 						final String messaggioErrore = "Il servizio che vuoi creare riporta gli stessi dati di un servizio già esistente. Per creare una nuovo servizio, assicurati di differenziare almeno un’informazione, per esempio il nome o la descrizione";
-						throw new ServizioException(messaggioErrore, CodiceErroreEnum.S10);
+						throw new ServizioException(CodiceErroreEnum.S10, messaggioErrore);
 					} 
 				}
 			}
@@ -357,7 +356,7 @@ public class ServizioService {
 			@NotNull @Valid ServizioRequest servizioDaAggiornareRequest) {
 		if (!isAutorizzatoForGetSchedaDettaglioServizioAndEliminaServizio(idServizioDaAggiornare,
 				servizioDaAggiornareRequest)) {
-			throw new ServizioException("Errore permesso accesso alla risorsa", CodiceErroreEnum.A02);
+			throw new ServizioException(CodiceErroreEnum.A02);
 		}
 		final String codiceFiscaletenteLoggato = servizioDaAggiornareRequest.getCfUtenteLoggato();
 		final String ruoloUtenteLoggato = servizioDaAggiornareRequest.getCodiceRuoloUtenteLoggato().toString();
@@ -366,13 +365,13 @@ public class ServizioService {
 			final String messaggioErrore = String.format(
 					"Impossibile aggiornare servizio. Utente con codice fiscale '%s' non ha ruolo FACILITATORE o VOLONTARIO",
 					codiceFiscaletenteLoggato);
-			throw new ServizioException(messaggioErrore, CodiceErroreEnum.S05);
+			throw new ServizioException(CodiceErroreEnum.S05, messaggioErrore);
 		}
 
 		ProgettoEntity progettoServizio = progettoService.getProgettoById(servizioDaAggiornareRequest.getIdProgetto());
 		if(servizioDaAggiornareRequest.getDataServizio().before(progettoServizio.getDataInizioProgetto()) || servizioDaAggiornareRequest.getDataServizio().after(progettoServizio.getDataFineProgetto())){
 			final String messaggioErrore = "Impossibile creare servizio. La data del servizio deve essere compresa fra la data di inizio e data di fine progetto";
-			throw new ServizioException(messaggioErrore, CodiceErroreEnum.A06);
+			throw new ServizioException(CodiceErroreEnum.A06, messaggioErrore);
 		}
 
 		checkUnicitaServizio(servizioDaAggiornareRequest);
@@ -385,9 +384,7 @@ public class ServizioService {
 		final String idSezioneQ3Compilato = servizioAggiornato.getIdTemplateCompilatoQ3();
 		final SezioneQ3Collection sezioneQ3CompilatoDBFetch = this.sezioneQ3Repository
 				.findById(idSezioneQ3Compilato)
-				.orElseThrow(() -> new ResourceNotFoundException(
-						String.format("SezioneQ3Compilato con id=%s non presente", idSezioneQ3Compilato),
-						CodiceErroreEnum.C01));
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, String.format("SezioneQ3Compilato con id=%s non presente", idSezioneQ3Compilato)));
 
 		// Salvo SezioneQ3Compilato con i dati da aggiornare su MongoDB
 		final SezioneQ3Collection sezioneQ3DaAggiornare = this.servizioMapper
@@ -467,7 +464,7 @@ public class ServizioService {
 			final SceltaProfiloParam profilazioneParam) {
 		if (profilazioneParam != null
 				&& !isAutorizzatoForGetSchedaDettaglioServizioAndEliminaServizio(idServizio, profilazioneParam)) {
-			throw new ServizioException("Errore permesso accesso alla risorsa", CodiceErroreEnum.A02);
+			throw new ServizioException(CodiceErroreEnum.A02);
 		}
 		// Recupero servizio
 		final ServizioEntity servizioEntity = this.servizioSQLService.getServizioById(idServizio);
@@ -501,7 +498,7 @@ public class ServizioService {
 			String errorMessage = String.format(
 					"QuestionarioTemplate con id=%s associato al servizio non presente in MySql",
 					servizioEntity.getIdQuestionarioTemplateSnapshot());
-			throw new ServizioException(errorMessage, ex, CodiceErroreEnum.QT05);
+			throw new ServizioException(CodiceErroreEnum.QT05, errorMessage, ex);
 		}
 
 		// verifico se il questionarioTemplate associato al servizio è presente su
@@ -514,7 +511,7 @@ public class ServizioService {
 			String errorMessage = String.format(
 					"QuestionarioTemplate con id=%s associato al servizio non presente in MongoDB",
 					servizioEntity.getIdQuestionarioTemplateSnapshot());
-			throw new ServizioException(errorMessage, ex, CodiceErroreEnum.QT04);
+			throw new ServizioException(CodiceErroreEnum.QT04, errorMessage, ex);
 		}
 		dettaglioServizioBean.setQuestionarioTemplateSnapshot(questionarioTemplateAssociatoAlServizio);
 
@@ -533,9 +530,8 @@ public class ServizioService {
 	@LogExecutionTime
 	@Transactional(rollbackFor = Exception.class)
 	public void eliminaServizio(@NotNull final Long idServizio, final SceltaProfiloParam profilazioneParam) {
-		if (profilazioneParam != null
-				&& !isAutorizzatoForGetSchedaDettaglioServizioAndEliminaServizio(idServizio, profilazioneParam)) {
-			throw new ServizioException("Errore permesso accesso alla risorsa", CodiceErroreEnum.G01);
+		if (profilazioneParam != null && !isAutorizzatoForGetSchedaDettaglioServizioAndEliminaServizio(idServizio, profilazioneParam)) {
+			throw new ServizioException(CodiceErroreEnum.A02);
 		}
 		final ServizioEntity servizioEntity = this.servizioSQLService.getServizioById(idServizio);
 
@@ -544,7 +540,7 @@ public class ServizioService {
 		if (!this.isServizioEliminabile(statoServizio)) {
 			final String messaggioErrore = String.format(
 					"Impossibile eliminare Servizio con id=%s. Stato Servizio = '%s'", idServizio, statoServizio);
-			throw new ServizioException(messaggioErrore, CodiceErroreEnum.S07);
+			throw new ServizioException(CodiceErroreEnum.S07, messaggioErrore);
 		}
 
 		// cancello servizio su MySql

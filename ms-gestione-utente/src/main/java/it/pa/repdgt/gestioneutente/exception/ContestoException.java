@@ -6,16 +6,21 @@ import lombok.Getter;
 
 @Getter
 public class ContestoException extends BaseException {
-	public ContestoException(String exceptionMessage, CodiceErroreEnum codiceErroreEnum) {
-		super(exceptionMessage, codiceErroreEnum);
+
+	// Costruttori enum-first: titolo e messaggio utente vengono dal CodiceErroreEnum
+	public ContestoException(CodiceErroreEnum codiceErroreEnum) {
+		super(codiceErroreEnum);
 	}
-	
-	public ContestoException(String exceptionMessage, Exception ex) {
-		super(exceptionMessage, ex);
+
+	public ContestoException(CodiceErroreEnum codiceErroreEnum, String dettaglio) {
+		super(codiceErroreEnum, dettaglio);
 	}
-	
-	public ContestoException(String exceptionMessage, Exception ex, CodiceErroreEnum codiceErroreEnum) {
-		super(exceptionMessage, ex);
-		this.codiceErroreEnum = codiceErroreEnum;
+
+	public ContestoException(CodiceErroreEnum codiceErroreEnum, Throwable causa) {
+		super(codiceErroreEnum, causa);
+	}
+
+	public ContestoException(CodiceErroreEnum codiceErroreEnum, String dettaglio, Throwable causa) {
+		super(codiceErroreEnum, dettaglio, causa);
 	}
 }

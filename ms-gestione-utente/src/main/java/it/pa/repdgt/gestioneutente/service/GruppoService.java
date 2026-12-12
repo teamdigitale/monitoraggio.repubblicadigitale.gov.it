@@ -36,7 +36,7 @@ public class GruppoService {
 		String messaggioErrore = String.format("Gruppo con codice=%s non presente", codiceGruppo);
 		
 		return this.gruppoRepository.findByCodice(codiceGruppo)
-				.orElseThrow(() -> new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01));
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore));
 	}
 	
 	@LogMethod

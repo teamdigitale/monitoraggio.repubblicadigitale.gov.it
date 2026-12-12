@@ -8,12 +8,21 @@ import lombok.Setter;
 @Getter
 @Setter
 public class CittadinoException extends BaseException {
-	public CittadinoException(String messageException, Exception ex, CodiceErroreEnum codiceErroreEnum) {
-		super(messageException, ex);
-		this.codiceErroreEnum = codiceErroreEnum;
+
+	// Costruttori enum-first: titolo e messaggio utente vengono dal CodiceErroreEnum
+	public CittadinoException(CodiceErroreEnum codiceErroreEnum) {
+		super(codiceErroreEnum);
 	}
-	
-	public CittadinoException(String messageException, CodiceErroreEnum codiceErroreEnum) {
-		super(messageException, codiceErroreEnum);
+
+	public CittadinoException(CodiceErroreEnum codiceErroreEnum, String dettaglio) {
+		super(codiceErroreEnum, dettaglio);
+	}
+
+	public CittadinoException(CodiceErroreEnum codiceErroreEnum, Throwable causa) {
+		super(codiceErroreEnum, causa);
+	}
+
+	public CittadinoException(CodiceErroreEnum codiceErroreEnum, String dettaglio, Throwable causa) {
+		super(codiceErroreEnum, dettaglio, causa);
 	}
 }

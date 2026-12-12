@@ -75,9 +75,7 @@ public class EnteSedeProgettoFacilitatoreService {
 		// verifico se utente esiste
 		boolean esisteUtente = this.utenteService.esisteUtenteByCodiceFiscale(codiceFiscaleUtente);
 		if(!esisteUtente) {
-			throw new EnteSedeProgettoFacilitatoreException(
-					String.format(CodiceErroreEnum.U20.getDescrizioneErrore(), codiceFiscaleUtente),
-					CodiceErroreEnum.U20);
+			throw new EnteSedeProgettoFacilitatoreException(CodiceErroreEnum.U20, String.format(CodiceErroreEnum.U20.getDescrizioneErrore(), codiceFiscaleUtente));
 		}
 		
 		// verifico se ente, sede e progetto esistono
@@ -88,7 +86,7 @@ public class EnteSedeProgettoFacilitatoreService {
 		if(!(esisteEnte && esisteSede && esisteProgetto)) {
 			String errorMessage = String.format("Impossibile associare facilitatore/volontario alla sede con id=%s per l'ente con id=%s sul progetto con id=%s, sede e/o ente e/o progetto non esistente/i", 
 					codiceFiscaleUtente, idSede, idEnte, idProgetto);
-			throw new EnteSedeProgettoFacilitatoreException(errorMessage, CodiceErroreEnum.EN07);
+			throw new EnteSedeProgettoFacilitatoreException(CodiceErroreEnum.EN07, errorMessage);
 		}
 		
 		
@@ -121,7 +119,7 @@ public class EnteSedeProgettoFacilitatoreService {
 			)	
 		) {
 			String errorMessage = "Impossibile associare facilitatore/volontario alla sede. L'utente non possiede il ruolo corretto per effettuare l'operazione";
-			throw new EnteSedeProgettoFacilitatoreException(errorMessage, CodiceErroreEnum.EN07);
+			throw new EnteSedeProgettoFacilitatoreException(CodiceErroreEnum.EN07, errorMessage);
 		}
 		// final UtenteEntity utenteDBFetch = this.utenteService.getUtenteByCodiceFiscale(codiceFiscaleUtente);
 		// final RuoloEntity ruoloFacilitatore = this.ruoloService.getRuoloByCodiceRuolo(RuoloUtenteEnum.FAC.toString());
@@ -131,14 +129,14 @@ public class EnteSedeProgettoFacilitatoreService {
 			if(enteSedeProgettoFacilitatoreRepository.hasRuoloVolontarioValido(codiceFiscaleUtente)>0) { //SE L'UTENTE HA RUOLO VOL
 				String errorMessage = String.format("Impossibile associare facilitatore con codiceFiscale=%s alla sede con id=%s per l'ente con id=%s sul progetto con id=%s, l'utente è già un volontario",
 						codiceFiscaleUtente, idSede, idEnte, idProgetto);
-				throw new EnteSedeProgettoFacilitatoreException(errorMessage, CodiceErroreEnum.EN07);
+				throw new EnteSedeProgettoFacilitatoreException(CodiceErroreEnum.EN07, errorMessage);
 			}
 			codiceRuolo = RuoloUtenteEnum.FAC.toString();
 		} else {
 			if(enteSedeProgettoFacilitatoreRepository.hasRuoloFacilitatoreValido(codiceFiscaleUtente)>0) { //SE L'UTENTE HA RUOLO FAC
 				String errorMessage = String.format("Impossibile associare volontario con codiceFiscale=%s alla sede con id=%s per l'ente con id=%s sul progetto con id=%s, l'utente è già un facilitatore",
 						codiceFiscaleUtente, idSede, idEnte, idProgetto);
-				throw new EnteSedeProgettoFacilitatoreException(errorMessage, CodiceErroreEnum.EN07);
+				throw new EnteSedeProgettoFacilitatoreException(CodiceErroreEnum.EN07, errorMessage);
 			}
 			codiceRuolo = RuoloUtenteEnum.VOL.toString();
 		}
@@ -150,7 +148,7 @@ public class EnteSedeProgettoFacilitatoreService {
 		enteSedeProgettoFacilitatore.setRuoloUtente(codiceRuolo);
 		if(this.enteSedeProgettoFacilitatoreRepository.existsById(id)) {
 			String messaggioErrore = String.format("Impossibile assegnare facilitatore/volontario a ente, sede, progetto perchè l'utente con codice fiscale =%s è già facilitatore/volontario", codiceFiscaleUtente);
-			throw new EnteSedeProgettoFacilitatoreException(messaggioErrore, CodiceErroreEnum.EN07);
+			throw new EnteSedeProgettoFacilitatoreException(CodiceErroreEnum.EN07, messaggioErrore);
 		}
 		enteSedeProgettoFacilitatore.setDataOraCreazione(new Date());
 		enteSedeProgettoFacilitatore.setDataOraAggiornamento(new Date());
@@ -230,15 +228,10 @@ public class EnteSedeProgettoFacilitatoreService {
 		boolean isUnicoFacilitatore = this.enteSedeProgettoFacilitatoreRepository.findAltriFacilitatoriAttivi(codiceFiscaleUtente, idProgetto, codiceRuolo).isEmpty();
 		
 		if(RuoliUtentiConstants.FACILITATORE.equals(codiceRuolo) && isUnicoFacilitatore) {
-			throw new EnteSedeProgettoFacilitatoreException(
-					"Impossibile cancellare associazione facilitatore. E' l'unico facilitatore ATTIVO del progetto. "
-					+ "Per eliminarlo procedere prima con l'associazione di un altro facilitatore al progetto.",
-					CodiceErroreEnum.EN08);
+			throw new EnteSedeProgettoFacilitatoreException(CodiceErroreEnum.EN08);
 		}
 		if(RuoliUtentiConstants.VOLONTARIO.equals(codiceRuolo) && isUnicoFacilitatore) {
-			throw new EnteSedeProgettoFacilitatoreException("Impossibile cancellare associazione volontario. E' l'unico volontario ATTIVO del progetto. "
-					+ "Per eliminarlo procedere prima con l'associazione di un altro volontario al progetto.",
-					CodiceErroreEnum.EN08);
+			throw new EnteSedeProgettoFacilitatoreException(CodiceErroreEnum.EN08);
 		}
 		//quando lo stato del facilitatore è attivo dobbiamo terminarlo
 		this.terminaAssociazioneFacilitatoreOVolontario(id);

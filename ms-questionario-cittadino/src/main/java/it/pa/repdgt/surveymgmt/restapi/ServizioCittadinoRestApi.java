@@ -136,7 +136,7 @@ public class ServizioCittadinoRestApi {
 			HttpServletRequest request) {
 
 		if (file == null || !CSVServizioUtil.hasExcelFormat(file)) {
-			throw new ServizioException("il file non è valido", CodiceErroreEnum.S01);
+			throw new ServizioException(CodiceErroreEnum.S01);
 		}
 		return this.cittadiniServizioService.caricaCittadiniSuServizio(file, idServizio,
 				request.getAttribute("cfUtenteLoggato").toString());
@@ -211,7 +211,7 @@ public class ServizioCittadinoRestApi {
 		questionarioCompilatoService.valorizzaIPrimiTreQuestionari(idQuestionario, questionarioCompilatoRequest);
 		if (!cittadiniServizioService.checkPermessoIdQuestionarioCompilato(questionarioCompilatoRequest,
 				idQuestionario)) {
-			new ServizioException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A03);
+			new ServizioException(CodiceErroreEnum.A03, ERROR_MESSAGE_PERMESSO);
 		}
 		this.questionarioCompilatoService.compilaQuestionario(idQuestionario, questionarioCompilatoRequest);
 	}
@@ -221,7 +221,7 @@ public class ServizioCittadinoRestApi {
 			JsonNode jsonNode = objectMapper.readTree(questionarioCompilatoRequest.getSezioneQ4Questionario());
 			if (jsonNode.has("properties") && jsonNode.get("properties").isArray() &&
 				jsonNode.get("properties").size() < 1) {
-				throw new ServizioException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A05);
+				throw new ServizioException(CodiceErroreEnum.A05, ERROR_MESSAGE_PERMESSO);
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -251,7 +251,7 @@ public class ServizioCittadinoRestApi {
 			@PathVariable(value = "idQuestionarioCompilato") final String questionarioCompilatoId,
 			@RequestBody SceltaProfiloParam sceltaProfilo) {
 		if (!cittadiniServizioService.checkPermessoIdQuestionarioCompilato(sceltaProfilo, questionarioCompilatoId)) {
-			new ServizioException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			new ServizioException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		}
 		return this.questionarioCompilatoService.getQuestionarioCompilatoById(questionarioCompilatoId);
 	}

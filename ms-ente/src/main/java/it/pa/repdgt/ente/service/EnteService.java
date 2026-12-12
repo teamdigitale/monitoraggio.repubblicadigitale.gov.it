@@ -118,7 +118,7 @@ public class EnteService {
 	public EnteEntity getEnteById(Long idEnte) {
 		String messaggioErrore = String.format("Ente con id=%s non presente", String.valueOf(idEnte));
 		return this.enteRepository.findById(idEnte)
-				.orElseThrow( () -> new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01));
+				.orElseThrow( () -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore));
 	}
 	
 	/**
@@ -129,7 +129,7 @@ public class EnteService {
 	public EnteEntity getEnteByPartitaIva(String partitaIva) {
 		String messaggioErrore = String.format("Ente con partita iva = %s non presente", partitaIva);
 		return this.enteRepository.findByPartitaIva(partitaIva)
-				.orElseThrow( () -> new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01) );
+				.orElseThrow( () -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore) );
 	}
 	
 	@LogMethod
@@ -155,7 +155,7 @@ public class EnteService {
 		int end = Math.min((start + paginazione.getPageSize()), entiUtenteAggregati.size());
 		
 		if(start > end) {
-			throw new EnteException("ERRORE: pagina richiesta inesistente", CodiceErroreEnum.G03);
+			throw new EnteException(CodiceErroreEnum.G03);
 		}
 		
 		return new PageImpl<EnteDto>(entiUtenteAggregati.subList(start, end), paginazione, entiUtenteAggregati.size());
@@ -572,11 +572,11 @@ public class EnteService {
 	public EnteEntity creaNuovoEnte(@NotNull EnteEntity enteEntity) {
 		if(this.esisteEnteByPartitaIva(enteEntity.getPiva())) {
 			String messaggioErrore = String.format("Ente con partita iva = '%s' già presente", enteEntity.getPiva());
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN10);
+			throw new EnteException(CodiceErroreEnum.EN10, messaggioErrore);
 		}
 		if(this.esisteEnteByNome(enteEntity.getNome())) {
 			String messaggioErrore = String.format("Ente con nome = '%s' già presente", enteEntity.getNome());
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN25);
+			throw new EnteException(CodiceErroreEnum.EN25, messaggioErrore);
 		}
 		enteEntity.setDataOraCreazione(new Date());
 		enteEntity.setDataOraAggiornamento(new Date());
@@ -597,7 +597,7 @@ public class EnteService {
 		
 		if(!this.programmaService.esisteProgrammaById(idProgramma)) {
 			String messaggioErrore = String.format("Impossibile assegnare referente/delegato ente gestore di programma per programma con id=%s poiché non esistente", idProgramma);
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN11);
+			throw new EnteException(CodiceErroreEnum.EN11, messaggioErrore);
 		}
 		
 		UtenteEntity utenteFetch;
@@ -605,20 +605,20 @@ public class EnteService {
 			utenteFetch = this.utenteService.getUtenteByCodiceFiscale(codiceFiscaleUtente);
 		} catch (ResourceNotFoundException ex) {
 			String messaggioErrore = String.format("Impossibile assegnare referente/delegato ente gestore di programma perche l'utente con codice fiscale=%s poiché non esiste", codiceFiscaleUtente);
-			throw new EnteException(messaggioErrore, ex, CodiceErroreEnum.EN11);
+			throw new EnteException(CodiceErroreEnum.EN11, messaggioErrore, ex);
 		}
 		if(!this.esisteEnteById(idEnte)) {
 			String messaggioErrore = String.format("Impossibile assegnare referente/delegato ente gestore di programma all'ente con id=%s poiché non esistente", idEnte);
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN11);
+			throw new EnteException(CodiceErroreEnum.EN11, messaggioErrore);
 		}
 		if(!this.programmaService.getIdEnteGestoreProgramma(idProgramma).equals(idEnte)) {
 			String messaggioErrore = String.format("Impossibile assegnare referente/delegato id ente non è gestore di programma per programma con id=%s", idProgramma);
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN11);
+			throw new EnteException(CodiceErroreEnum.EN11, messaggioErrore);
 		}
 		
 		if(!(RuoloUtenteEnum.REG.toString().equals(codiceRuolo) || RuoloUtenteEnum.DEG.toString().equals(codiceRuolo))) {
 			String messaggioErrore = String.format("Impossibile assegnare referente/delegato ente gestore di programma all'ente con id=%s, codice ruolo errato: usare 'REG' o 'DEG'", idEnte);
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN11);
+			throw new EnteException(CodiceErroreEnum.EN11, messaggioErrore);
 		}
 		
 		if(utenteFetch.getMansione() == null) {
@@ -637,7 +637,7 @@ public class EnteService {
 		//Controllo se l'associazione già esiste
 		if(this.referentiDelegatiEnteGestoreProgrammaService.esisteById(id)) {
 			String messaggioErrore = String.format("Impossibile assegnare referente/delegato a ente gestore di programma perchè l'utente con codice fiscale =%s è già referente/delegato", codiceFiscaleUtente);
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN11);
+			throw new EnteException(CodiceErroreEnum.EN11, messaggioErrore);
 		}
 		
 		//Se l'associazione non esiste la creo
@@ -701,7 +701,7 @@ public class EnteService {
 		
 		if(!this.progettoService.esisteProgettoById(idProgetto)) {
 			String messaggioErrore = String.format("Impossibile assegnare referente/delegato ente gestore di progetto per progetto con id=%s non esistente", idProgetto);
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN12);
+			throw new EnteException(CodiceErroreEnum.EN12, messaggioErrore);
 		}
 		
 		UtenteEntity utenteFetch;
@@ -709,12 +709,12 @@ public class EnteService {
 			utenteFetch = this.utenteService.getUtenteByCodiceFiscale(codiceFiscaleUtente);
 		} catch (ResourceNotFoundException ex) {
 			String messaggioErrore = String.format("Impossibile assegnare referente/delegato ente gestore di progetto perche l'utente con codice fiscale=%s non esiste", codiceFiscaleUtente);
-			throw new EnteException(messaggioErrore, ex, CodiceErroreEnum.EN12);
+			throw new EnteException(CodiceErroreEnum.EN12, messaggioErrore, ex);
 		}
 		
 		if(!(RuoloUtenteEnum.REGP.toString().equals(codiceRuolo) || RuoloUtenteEnum.DEGP.toString().equals(codiceRuolo))) {
 			String messaggioErrore = String.format("Impossibile assegnare referente/delegato ente gestore di progetto all'ente con id=%s, codice ruolo errato: usare 'REGP' o 'DEGP'", idEnte);
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN12);
+			throw new EnteException(CodiceErroreEnum.EN12, messaggioErrore);
 		}
 		
 		if(utenteFetch.getMansione() == null) {
@@ -733,7 +733,7 @@ public class EnteService {
 		//Controllo se l'associazione già esiste
 		if(this.referentiDelegatiEnteGestoreProgettoService.esisteById(id)) {
 			String messaggioErrore = String.format("Impossibile assegnare referente/delegato a ente gestore di progetto perchè l'utente con codice fiscale = %s è già referente/delegato", codiceFiscaleUtente);
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN12);
+			throw new EnteException(CodiceErroreEnum.EN12, messaggioErrore);
 		}
 		
 		//Se l'associazione non esiste la creo
@@ -789,7 +789,7 @@ public class EnteService {
 		String errorMessage = String.format("Non esiste nessun ente gestore per programma con id=%s", idProgramma);
 		SchedaEnteGestoreBean schedaEnteGestoreProgramma = new SchedaEnteGestoreBean();
 		EnteProjection ente = this.enteRepository.findEnteGestoreProgrammaByIdProgramma(idProgramma)
-				.orElseThrow(() -> new EnteException(errorMessage, CodiceErroreEnum.C01));
+				.orElseThrow(() -> new EnteException(CodiceErroreEnum.C01, errorMessage));
 		
 		List<UtenteProjection> referenti = this.referentiDelegatiEnteGestoreProgrammaService.getReferentiEnteGestoreByIdProgrammaAndIdEnte(codiceRuolo, idProgramma, ente.getId());
 		List<UtenteProjection> delegati = this.referentiDelegatiEnteGestoreProgrammaService.getDelegatiEnteGestoreByIdProgrammaAndIdEnte(codiceRuolo, idProgramma, ente.getId());
@@ -806,7 +806,7 @@ public class EnteService {
 		String errorMessage = String.format("Non esiste nessun ente gestore per progetto con id=%s", idProgetto);
 		SchedaEnteGestoreProgettoBean schedaEnteGestoreProgetto = new SchedaEnteGestoreProgettoBean();
 		EnteProjection ente = this.enteRepository.findEnteGestoreProgettoByIdProgetto(idProgetto)
-				.orElseThrow(() -> new EnteException(errorMessage, CodiceErroreEnum.C01));
+				.orElseThrow(() -> new EnteException(CodiceErroreEnum.C01, errorMessage));
 
 		List<UtenteProjection> referenti = this.referentiDelegatiEnteGestoreProgettoService.getReferentiEnteGestoreByIdProgettoAndIdEnte(codiceRuolo, idProgetto, ente.getId());
 		List<UtenteProjection> delegati = this.referentiDelegatiEnteGestoreProgettoService.getDelegatiEnteGestoreByIdProgettoAndIdEnte(codiceRuolo, idProgetto, ente.getId());
@@ -845,7 +845,7 @@ public class EnteService {
 	@LogExecutionTime
 	public SchedaEnteBean getSchedaEnteById(Long idEnte) {
 		String errorMessage = String.format("Non esiste nessun ente con id = %s ", idEnte);
-		EnteEntity ente = this.enteRepository.findById(idEnte).orElseThrow(() -> new EnteException(errorMessage, CodiceErroreEnum.C01));
+		EnteEntity ente = this.enteRepository.findById(idEnte).orElseThrow(() -> new EnteException(CodiceErroreEnum.C01, errorMessage));
 		
 		DettaglioEnteBean dettaglioEnte = new DettaglioEnteBean();
 		dettaglioEnte.setId(idEnte);
@@ -949,16 +949,16 @@ public class EnteService {
 	public void aggiornaEnte(EnteEntity enteEntity, Long idEnte) {
 		if (!this.enteRepository.existsById(idEnte)) {
 			String errorMessage = String.format("Impossibile aggiornare l'ente con id=%s. Ente non presente", idEnte);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN13);
+			throw new EnteException(CodiceErroreEnum.EN13, errorMessage);
 		}
 		if(idEnte != null && this.enteRepository.findByNomeAndIdNot(enteEntity.getNome(), idEnte).isPresent()) {
 			String errorMessage = String.format("Errore: Ente con stesso nome già esistente", enteEntity.getNome());
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN25);
+			throw new EnteException(CodiceErroreEnum.EN25, errorMessage);
 		}
 		final String partitaIva = enteEntity.getPiva();
 		if (this.enteRepository.findByPartitaIvaAndIdDiverso(partitaIva, idEnte).isPresent()) {
 			String errorMessage = String.format("Impossibile aggiornare l'ente con codice fiscale=%s. Ente con codice fiscale inserito già presente", partitaIva);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN14);
+			throw new EnteException(CodiceErroreEnum.EN14, errorMessage);
 		}
 		EnteEntity enteFetchDB = this.getEnteById(idEnte);
 		enteEntity.setDataOraCreazione(enteFetchDB.getDataOraCreazione());
@@ -977,7 +977,7 @@ public class EnteService {
 		if(enteModificato.getId().equals(idEnte)) {
 			if(this.esisteEnteByNomeNotEqual(enteModificato.getNome(), idEnte)) {
 				String messaggioErrore = String.format("Ente con nome = '%s' già presente", enteModificato.getNome());
-				throw new EnteException(messaggioErrore, CodiceErroreEnum.EN25);
+				throw new EnteException(CodiceErroreEnum.EN25, messaggioErrore);
 			}
 			enteModificato.setDataOraCreazione(enteFetchDB.getDataOraCreazione());
 			enteModificato.setDataOraAggiornamento(new Date());
@@ -987,13 +987,13 @@ public class EnteService {
 				this.enteRepository.save(enteModificato);
 			} else {
 				String errorMessage = "E' già presente un ente con questa Partita IVA, usare la funzione di ricerca";
-				throw new EnteException(errorMessage, CodiceErroreEnum.EN14);
+				throw new EnteException(CodiceErroreEnum.EN14, errorMessage);
 			}
 		} else {
 			if(!optionalEnte.isPresent()) {
 				if(this.esisteEnteByNomeNotEqual(enteModificato.getNome(), idEnte)) {
 					String messaggioErrore = String.format("Ente con nome = '%s' già presente", enteModificato.getNome());
-					throw new EnteException(messaggioErrore, CodiceErroreEnum.EN25);
+					throw new EnteException(CodiceErroreEnum.EN25, messaggioErrore);
 				}
 			}
 			// nuova associazione
@@ -1010,7 +1010,7 @@ public class EnteService {
 				this.programmaService.assegnaEnteGestoreProgramma(idProgramma, enteModificato.getId());
 			} else {
 				String errorMessage = "E' già presente un ente con questa Partita IVA, usare la funzione di ricerca";
-				throw new EnteException(errorMessage, CodiceErroreEnum.EN14);
+				throw new EnteException(CodiceErroreEnum.EN14, errorMessage);
 			}
 		}
 	}
@@ -1025,7 +1025,7 @@ public class EnteService {
 		if(enteModificato.getId().equals(idEnte)) {
 			if(this.esisteEnteByNomeNotEqual(enteModificato.getNome(), idEnte)) {
 				String messaggioErrore = String.format("Ente con nome = '%s' già presente", enteModificato.getNome());
-				throw new EnteException(messaggioErrore, CodiceErroreEnum.EN25);
+				throw new EnteException(CodiceErroreEnum.EN25, messaggioErrore);
 			}
 			enteModificato.setDataOraCreazione(enteFetchDB.getDataOraCreazione());
 			enteModificato.setDataOraAggiornamento(new Date());
@@ -1035,13 +1035,13 @@ public class EnteService {
 				this.enteRepository.save(enteModificato);
 			} else {
 				String errorMessage = "E' già presente un ente con questa Partita IVA, usare la funzione di ricerca";
-				throw new EnteException(errorMessage, CodiceErroreEnum.EN15);
+				throw new EnteException(CodiceErroreEnum.EN15, errorMessage);
 			}
 		} else {
 			if(!optionalEnte.isPresent()) {
 				if(this.esisteEnteByNomeNotEqual(enteModificato.getNome(), idEnte)) {
 					String messaggioErrore = String.format("Ente con nome = '%s' già presente", enteModificato.getNome());
-					throw new EnteException(messaggioErrore, CodiceErroreEnum.EN25);
+					throw new EnteException(CodiceErroreEnum.EN25, messaggioErrore);
 				}
 			}
 			if(!optionalEnte.isPresent() || optionalEnte.get().getId().equals(enteModificato.getId())) {
@@ -1057,7 +1057,7 @@ public class EnteService {
 				this.progettoService.assegnaEnteGestoreProgetto(idProgetto, enteModificato.getId());
 			} else {
 				String errorMessage = "E' già presente un ente con questa Partita IVA, usare la funzione di ricerca";
-				throw new EnteException(errorMessage, CodiceErroreEnum.EN15);
+				throw new EnteException(CodiceErroreEnum.EN15, errorMessage);
 			}
 		}
 	}
@@ -1068,19 +1068,19 @@ public class EnteService {
 	public void cancellaEntePartnerPerProgetto(Long idEnte, Long idProgetto) {
 		if(!this.esisteEnteById(idEnte)) {
 			String errorMessage = String.format("L'ente con id=%s non esiste", idEnte);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN16);
+			throw new EnteException(CodiceErroreEnum.EN16, errorMessage);
 		}
 		//controllo se esiste l'associazione tra progetto e ente partner
 		if(this.entePartnerService.getEntePartnerByIdEnteAndIdProgetto(idEnte, idProgetto) == null) {
 			String errorMessage = String.format("L'ente con id=%s non è ente partner del progetto con id=%s", idEnte, idProgetto);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN16);
+			throw new EnteException(CodiceErroreEnum.EN16, errorMessage);
 		}
 		//prendo l'associazione tra progetto e ente partner
 		EntePartnerEntity entePartnerProgetto = this.entePartnerService.getEntePartnerByIdEnteAndIdProgetto(idEnte, idProgetto);
 		//controllo se lo stato dell'ente partner è diverso da NON ATTIVO
 		if(!entePartnerProgetto.getStatoEntePartner().equals(StatoEnum.NON_ATTIVO.getValue())) {
 			String errorMessage = String.format("Imposibile cancellare l'ente con id=%s poiché risulta essere attivo su questo progetto", idEnte);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN16);
+			throw new EnteException(CodiceErroreEnum.EN16, errorMessage);
 		}
 		//prendo referenti e delegati per l'ente partner di quel progetto
 		List<ReferentiDelegatiEntePartnerDiProgettoEntity> listaReferentiDelegatiEntePartner = this.referentiDelegatiEntePartnerDiProgettoService.getReferentiDelegatiEntePartner(idEnte, idProgetto);
@@ -1120,17 +1120,17 @@ public class EnteService {
 	public void cancellaGestoreProgramma(Long idEnte, Long idProgramma) {
 		if(!this.esisteEnteById(idEnte)) {
 			String errorMessage = String.format("L'ente con id=%s non esiste", idEnte);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN17);
+			throw new EnteException(CodiceErroreEnum.EN17, errorMessage);
 		}
 		ProgrammaEntity programma = this.programmaService.getProgrammaById(idProgramma);
 		if(programma.getEnteGestoreProgramma() == null || !programma.getEnteGestoreProgramma().getId().equals(idEnte)) {
 			String errorMessage = String.format("L'ente con id=%s non è il gestore di programma", idEnte);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN17);
+			throw new EnteException(CodiceErroreEnum.EN17, errorMessage);
 		}
 		//controllo se lo stato dell'ente gestore di programma è diverso da NON ATTIVO
 		if(!programma.getStatoGestoreProgramma().equals(StatoEnum.NON_ATTIVO.getValue())) {
 			String errorMessage = String.format("Impossibile cancellare l'ente gestore di programma poiché lo stato dell'ente risulta attivo per questo programma");
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN17);
+			throw new EnteException(CodiceErroreEnum.EN17, errorMessage);
 		}
 		
 		ProgrammaEntity programmaFetchDB = this.programmaService.getProgrammaById(idProgramma);
@@ -1159,17 +1159,17 @@ public class EnteService {
 	public void cancellaGestoreProgetto(Long idEnte, Long idProgetto) {
 		if(!this.esisteEnteById(idEnte)) {
 			String errorMessage = String.format("L'ente con id=%s non esiste", idEnte);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN18);
+			throw new EnteException(CodiceErroreEnum.EN18, errorMessage);
 		}
 		ProgettoEntity progetto = this.progettoService.getProgettoById(idProgetto);
 		if(progetto.getEnteGestoreProgetto() == null || !progetto.getEnteGestoreProgetto().getId().equals(idEnte)) {
 			String errorMessage = String.format("L'ente con id=%s non è il gestore di progetto", idEnte);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN18);
+			throw new EnteException(CodiceErroreEnum.EN18, errorMessage);
 		}
 		//controllo se lo stato dell'ente gestore di progetto è diverso da NON ATTIVO
 		if(!this.progettoService.getProgettoById(idProgetto).getStatoGestoreProgetto().equals(StatoEnum.NON_ATTIVO.getValue())) {
 			String errorMessage = String.format("Impossibile cancellare l'ente gestore di progetto poiché lo stato dell'ente risulta diverso da non attivo per questo progetto");
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN18);
+			throw new EnteException(CodiceErroreEnum.EN18, errorMessage);
 		}
 		
 		ProgettoEntity progettoFetchDB = this.progettoService.getProgettoById(idProgetto);
@@ -1213,17 +1213,17 @@ public class EnteService {
 	public void terminaGestoreProgramma(Long idEnte, Long idProgramma){
 		if(!this.esisteEnteById(idEnte)) {
 			String errorMessage = String.format("L'ente con id=%s non esiste", idEnte);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN19);
+			throw new EnteException(CodiceErroreEnum.EN19, errorMessage);
 		}
 		ProgrammaEntity programma = this.programmaService.getProgrammaById(idProgramma);
 		if(programma.getEnteGestoreProgramma() == null || !programma.getEnteGestoreProgramma().getId().equals(idEnte)) {
 			String errorMessage = String.format("L'ente con id=%s non è il gestore di programma", idEnte);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN17);
+			throw new EnteException(CodiceErroreEnum.EN17, errorMessage);
 		}
 		//controllo se lo stato dell'ente gestore di programma è diverso da ATTIVO
 		if(!this.programmaService.getProgrammaById(idProgramma).getStatoGestoreProgramma().equals(StatoEnum.ATTIVO.getValue())) {
 			String errorMessage = String.format("Impossibile terminare l'ente gestore di programma poiché lo stato dell'ente risulta non attivo o terminato per questo programma");
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN19);
+			throw new EnteException(CodiceErroreEnum.EN19, errorMessage);
 		}
 		ProgrammaEntity programmaFetchDB = this.programmaService.getProgrammaById(idProgramma);
 		List<ReferentiDelegatiEnteGestoreProgrammaEntity> referentiEDelegatiEnte = this.referentiDelegatiEnteGestoreProgrammaService.getReferentiAndDelegatiByIdProgrammaAndIdEnte(idProgramma, idEnte);
@@ -1239,7 +1239,7 @@ public class EnteService {
 		try {
 			this.storicoService.storicizzaEnteGestoreProgramma(programmaFetchDB, StatoEnum.TERMINATO.getValue());
 		} catch (Exception e) {
-			throw new EnteException("Impossibile Storicizzare Ente", CodiceErroreEnum.C02);
+			throw new EnteException(CodiceErroreEnum.C02);
 		}
 		programmaFetchDB.setEnteGestoreProgramma(null);
 		programmaFetchDB.setStatoGestoreProgramma(null);
@@ -1252,17 +1252,17 @@ public class EnteService {
 	public void terminaGestoreProgetto(Long idEnte, Long idProgetto) {
 		if(!this.esisteEnteById(idEnte)) {
 			String errorMessage = String.format("L'ente con id=%s non esiste", idEnte);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN20);
+			throw new EnteException(CodiceErroreEnum.EN20, errorMessage);
 		}
 		ProgettoEntity progetto = this.progettoService.getProgettoById(idProgetto);
 		if(progetto.getEnteGestoreProgetto() == null || !progetto.getEnteGestoreProgetto().getId().equals(idEnte)) {
 			String errorMessage = String.format("L'ente con id=%s non è il gestore di progetto", idEnte);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN18);
+			throw new EnteException(CodiceErroreEnum.EN18, errorMessage);
 		}
 		//controllo se lo stato dell'ente gestore di progetto è diverso da ATTIVO
 		if(!this.progettoService.getProgettoById(idProgetto).getStatoGestoreProgetto().equals(StatoEnum.ATTIVO.getValue())) {
 			String errorMessage = String.format("Impossibile terminare l'ente gestore di progetto poiché lo stato dell'ente risulta non attivo o terminato per questo progetto");
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN20);
+			throw new EnteException(CodiceErroreEnum.EN20, errorMessage);
 		}
 		ProgettoEntity progettoFetchDB = this.progettoService.getProgettoById(idProgetto);
 		List<ReferentiDelegatiEnteGestoreProgettoEntity> referentiEDelegatiEnte = this.referentiDelegatiEnteGestoreProgettoService.getReferentiAndDelegatiByIdProgettoAndIdEnte(idProgetto, idEnte);
@@ -1278,7 +1278,7 @@ public class EnteService {
 		try {
 			this.storicoService.storicizzaEnteGestoreProgetto(progettoFetchDB, StatoEnum.TERMINATO.getValue());
 		} catch (Exception e) {
-			throw new EnteException("Impossibile Storicizzare Ente", CodiceErroreEnum.C02);
+			throw new EnteException(CodiceErroreEnum.C02);
 		}
 		progettoFetchDB.setEnteGestoreProgetto(null);
 		progettoFetchDB.setStatoGestoreProgetto(null);
@@ -1302,19 +1302,19 @@ public class EnteService {
 	public void terminaEntePartnerPerProgetto(Long idEnte, Long idProgetto) {
 		if(!this.esisteEnteById(idEnte)) {
 			String errorMessage = String.format("L'ente con id=%s non esiste", idEnte);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN21);
+			throw new EnteException(CodiceErroreEnum.EN21, errorMessage);
 		}
 		//controllo se esiste l'associazione tra progetto e ente partner
 		if(this.entePartnerService.getEntePartnerByIdEnteAndIdProgetto(idEnte, idProgetto) == null) {
 			String errorMessage = String.format("L'ente con id=%s non è ente partner del progetto con id=%s", idEnte, idProgetto);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN21);
+			throw new EnteException(CodiceErroreEnum.EN21, errorMessage);
 		}
 		//prendo l'associazione tra progetto e ente partner
 		EntePartnerEntity entePartnerProgetto = this.entePartnerService.getEntePartnerByIdEnteAndIdProgetto(idEnte, idProgetto);
 		//controllo se lo stato dell'ente partner è diverso da ATTIVO
 		if(!entePartnerProgetto.getStatoEntePartner().equals(StatoEnum.ATTIVO.getValue())) {
 			String errorMessage = String.format("Imposibile terminare l'ente partner con id=%s poiché risulta essere non attivo o terminato su questo progetto", idEnte);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN21);
+			throw new EnteException(CodiceErroreEnum.EN21, errorMessage);
 		}
 		//prendo le sedi del progetto per quell'ente
 		List<EnteSedeProgetto> listaSediPerProgettoAndEnte = this.enteSedeProgettoService.getSediPerProgettoAndEnte(idEnte, idProgetto);
@@ -1340,7 +1340,7 @@ public class EnteService {
 		try {
 			this.storicoService.storicizzaEntePartner(entePartnerProgetto, StatoEnum.TERMINATO.getValue());
 		} catch (Exception e) {
-			throw new EnteException("Impossibile Storicizzare Ente", CodiceErroreEnum.C02);
+			throw new EnteException(CodiceErroreEnum.C02);
 		}
 		entePartnerProgetto.setStatoEntePartner(StatoEnum.TERMINATO.getValue());
 		entePartnerProgetto.setTerminatoSingolarmente(Boolean.TRUE);
@@ -1379,8 +1379,7 @@ public class EnteService {
 		
 		//Se l'utente è REG(referente) e non ci sono altri REG(referenti) oltre a lui lancio eccezione.
 		if (codiceRuolo.equalsIgnoreCase(RuoloUtenteEnum.REG.toString()) && unicoReferenteODelegato) {
-			throw new EnteException("Impossibile terminare associazione referente. E' l'unico referente ATTIVO del gestore programma."
-					+ " Per terminarlo procedere prima con l'associazione di un altro referente al gestore programma.", CodiceErroreEnum.EN22);
+			throw new EnteException(CodiceErroreEnum.EN22);
 		}
 		referentiDelegatiEnteGestoreProgrammaEntity.setStatoUtente(StatoEnum.TERMINATO.getValue());
 		referentiDelegatiEnteGestoreProgrammaEntity.setDataOraAggiornamento(new Date());
@@ -1427,8 +1426,7 @@ public class EnteService {
 		
 		//Se l'utente è REGP(referente) e non ci sono altri REGP(referenti) oltre a lui lancio eccezione.
 		if (codiceRuolo.equalsIgnoreCase("REGP") && unicoReferenteODelegato) {
-			throw new EnteException("Impossibile cancellare associazione referente. E' l'unico referente ATTIVO del gestore progetto. "
-					+ "Per eliminarlo procedere prima con l'associazione di un altro referente al gestore progetto.", CodiceErroreEnum.EN23);
+			throw new EnteException(CodiceErroreEnum.EN23);
 		 }
 		referentiDelegatiEnteGestoreProgettoEntity.setStatoUtente(StatoEnum.TERMINATO.getValue());
 		referentiDelegatiEnteGestoreProgettoEntity.setDataOraAggiornamento(new Date());
@@ -1444,7 +1442,7 @@ public class EnteService {
 
 	public DettaglioEnteBean getSchedaEnteLight(Long idEnte) {
 		String errorMessage = String.format("Non esiste nessun ente con id = %s ", idEnte);
-		EnteEntity ente = this.enteRepository.findById(idEnte).orElseThrow(() -> new EnteException(errorMessage, CodiceErroreEnum.C01));
+		EnteEntity ente = this.enteRepository.findById(idEnte).orElseThrow(() -> new EnteException(CodiceErroreEnum.C01, errorMessage));
 		
 		DettaglioEnteBean dettaglioEnte = new DettaglioEnteBean();
 		dettaglioEnte.setId(idEnte);

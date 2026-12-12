@@ -94,7 +94,7 @@ public class ProgettoService {
 	public ProgettoEntity getProgettoById(Long idProgetto) {
 		String errorMessage = String.format("Progetto con id=%s non presente", idProgetto);
 		return this.progettoRepository.findById(idProgetto)
-				.orElseThrow(() -> new ResourceNotFoundException(errorMessage));
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, errorMessage));
 	}
 
 	@LogMethod
@@ -109,7 +109,7 @@ public class ProgettoService {
 		CreaProgettoResource creaProgettoResource = new CreaProgettoResource();
 		if(progettoEntity.getDataInizioProgetto().after(progettoEntity.getDataFineProgetto())) {
 			String errorMessage = String.format("Impossibile creare il progetto. La data di fine non può essere antecedente alla data di inizio");
-			throw new ProgettoException(errorMessage, CodiceErroreEnum.PR01);
+			throw new ProgettoException(CodiceErroreEnum.PR01, errorMessage);
 		}
 		progettoEntity.setStato(StatoEnum.NON_ATTIVO.getValue());
 		progettoEntity.setDataOraCreazione(new Date());
@@ -150,14 +150,14 @@ public class ProgettoService {
 		if (!this.progettoRepository.existsById(idProgetto)) {
 			String errorMessage = String.format("Impossibile cancellare Progetto con id=%s perchè non presente",
 					idProgetto);
-			throw new ProgettoException(errorMessage, CodiceErroreEnum.PR02);
+			throw new ProgettoException(CodiceErroreEnum.PR02, errorMessage);
 		}
 		ProgettoEntity progettoFetchDB = this.getProgettoById(idProgetto);
 		if (!isProgettoCancellabileByStatoProgetto(progettoFetchDB.getStato())) {
 			String errorMessage = String.format(
 					"Impossibile cancellare Progetto con id=%s perchè il suo stato è diverso da NON_ATTIVO",
 					idProgetto);
-			throw new ProgettoException(errorMessage, CodiceErroreEnum.PR02);
+			throw new ProgettoException(CodiceErroreEnum.PR02, errorMessage);
 		}
 		this.referentiDelegatiEnteGestoreProgettoService.cancellaReferentiDelegatiProgetto(idProgetto);
 		this.referentiDelegatiEntePartnerService.cancellaReferentiDelegatiPartner(idProgetto);
@@ -189,7 +189,7 @@ public class ProgettoService {
 		} catch (ResourceNotFoundException ex) {
 			String errorMessage = String.format(
 					"Impossibile Assegnare progetto a programma perchè progetto con id=%s non presente", idProgetto);
-			throw new ProgettoException(errorMessage, CodiceErroreEnum.PR06);
+			throw new ProgettoException(CodiceErroreEnum.PR06, errorMessage);
 		}
 		ProgrammaEntity programmaFetchDB = null;
 		try {
@@ -197,7 +197,7 @@ public class ProgettoService {
 		} catch (ResourceNotFoundException ex) {
 			String errorMessage = String.format(
 					"Impossibile Assegnare progetto a programma perchè programma con id=%s non presente", idProgramma);
-			throw new ProgettoException(errorMessage, CodiceErroreEnum.PR06);
+			throw new ProgettoException(CodiceErroreEnum.PR06, errorMessage);
 		}
 		progettoFetchDB.setProgramma(programmaFetchDB);
 		return this.salvaProgetto(progettoFetchDB);
@@ -215,12 +215,12 @@ public class ProgettoService {
 		} catch (ResourceNotFoundException ex) {
 			String errorMessage = String.format(
 					"Impossibile Assegnare gestore a progetto perchè progetto con id=%s non presente", idProgetto);
-			throw new ProgettoException(errorMessage, CodiceErroreEnum.PR05);
+			throw new ProgettoException(CodiceErroreEnum.PR05, errorMessage);
 		}
 		List<Long> listaIdEntiPartner = this.entePartnerService.getIdEntiPartnerByProgetto(idProgetto);
 		if(listaIdEntiPartner.contains(idEnteGestore)) {
 			String errorMessage = String.format("Impossibile associare ente gestore progetto perche l'ente con id=%s è già associato come ente partner del progetto con id=%s", idEnteGestore, idProgetto);
-			throw new ProgettoException(errorMessage, CodiceErroreEnum.EN27);
+			throw new ProgettoException(CodiceErroreEnum.EN27, errorMessage);
 		}
 		EnteEntity enteFetchDB = null;
 		try {
@@ -229,7 +229,7 @@ public class ProgettoService {
 			String errorMessage = String.format(
 					"Impossibile Assegnare gestore a progetto perchè ente gestore con id=%s non presente",
 					idEnteGestore);
-			throw new ProgettoException(errorMessage, CodiceErroreEnum.PR05);
+			throw new ProgettoException(CodiceErroreEnum.PR05, errorMessage);
 		}
 		progettoFetchDB.setEnteGestoreProgetto(enteFetchDB);
 		progettoFetchDB.setStatoGestoreProgetto(StatoEnum.NON_ATTIVO.getValue());
@@ -245,7 +245,7 @@ public class ProgettoService {
 		WarningResource warningResource = new WarningResource();
 		if(!this.progettoRepository.existsById(idProgetto)) {
 			String errorMessage = String.format("Impossibile aggiornare il progetto. Progetto con id=%s non presente", idProgetto);
-			throw new ProgettoException(errorMessage, CodiceErroreEnum.PR04);
+			throw new ProgettoException(CodiceErroreEnum.PR04, errorMessage);
 		}
 
 		ProgettoEntity progettoFetch = this.getProgettoById(idProgetto);
@@ -253,7 +253,7 @@ public class ProgettoService {
 			String errorMessage = String.format(
 					"Impossibile aggiornare Progetto con id=%s perchè il suo stato è diverso da NON_ATTIVO, ATTIVABILE o ATTIVO",
 					idProgetto);
-			throw new ProgettoException(errorMessage, CodiceErroreEnum.PR04);
+			throw new ProgettoException(CodiceErroreEnum.PR04, errorMessage);
 		}
 		boolean cupModificato = !progettoRequest.getCup().equals(progettoFetch.getCup());
 		this.progettoMapper.toEntityFrom(progettoRequest, progettoFetch);
@@ -385,7 +385,7 @@ public class ProgettoService {
 		paginaProgetti.setTotalPages(numeroElementi % pageSize > 0 ? pagine + 1 : pagine);
 
 		if (paginaProgetti.getTotalElements() > 0 && currPage >= paginaProgetti.getTotalPages()) {
-			throw new ProgettoException("Errore Pagina richiesta non esistente", CodiceErroreEnum.G03);
+			throw new ProgettoException(CodiceErroreEnum.G03);
 		}
 
 		return paginaProgetti;
@@ -787,14 +787,14 @@ public class ProgettoService {
 		Date currentDate = c.getTime();
 		if (dataTerminazione.after(currentDate)) {
 			final String errorMessage = String.format("la data terminazione non può essere nel futuro");
-			throw new ProgettoException(errorMessage, CodiceErroreEnum.PR03);
+			throw new ProgettoException(CodiceErroreEnum.PR03, errorMessage);
 		}
 		ProgettoEntity progettoDBFetch = this.getProgettoById(idProgetto);
 		if (!isProgettoTerminabileByStatoProgetto(progettoDBFetch.getStato())) {
 			String errorMessage = String.format(
 					"Impossibile terminare il progetto con id=%s perchè stato diverso da 'ATTIVABILE' o 'ATTIVO'",
 					idProgetto);
-			throw new ProgettoException(errorMessage, CodiceErroreEnum.PR03);
+			throw new ProgettoException(CodiceErroreEnum.PR03, errorMessage);
 		}
 		// prendo la lista di referenti e delegati
 		List<ReferentiDelegatiEnteGestoreProgettoEntity> referentiEDelegatiProgetto = this.referentiDelegatiEnteGestoreProgettoService
@@ -808,7 +808,7 @@ public class ProgettoService {
 				this.storicoService.storicizzaEnteGestoreProgetto(progettoDBFetch, StatoEnum.TERMINATO.getValue());
 				progettoDBFetch.setStatoGestoreProgetto(StatoEnum.TERMINATO.getValue());
 			} catch (Exception e) {
-				throw new ProgettoException("Impossibile Storicizzare Ente", e, CodiceErroreEnum.C02);
+				throw new ProgettoException(CodiceErroreEnum.C02, e);
 			}
 		} else if (StatoEnum.NON_ATTIVO.getValue().equals(progettoDBFetch.getStatoGestoreProgetto())) {
 			progettoDBFetch.setEnteGestoreProgetto(null);
@@ -851,7 +851,7 @@ public class ProgettoService {
 		if (!StatoEnum.ATTIVABILE.getValue().equalsIgnoreCase(progetto.getStato())) {
 			String errorMessage = String.format("Impossibile attivare il progetto con id %s --> stato progetto = %s",
 					progetto.getId(), progetto.getStato());
-			throw new ProgettoException(errorMessage, CodiceErroreEnum.PR07);
+			throw new ProgettoException(CodiceErroreEnum.PR07, errorMessage);
 		}
 		progetto.setStato(StatoEnum.ATTIVO.getValue());
 		progetto.setDataOraAttivazione(new Date());

@@ -42,7 +42,7 @@ public class CSVCittadiniUtil {
 			csvPrinter.flush();
 			return new ByteArrayInputStream(outputStream.toByteArray());
 		} catch (IOException ex) {
-			throw new CittadinoException("Errore export csv cittadini", ex, CodiceErroreEnum.CIT03);
+			throw new CittadinoException(CodiceErroreEnum.CIT03, ex);
 		}
 	}
 

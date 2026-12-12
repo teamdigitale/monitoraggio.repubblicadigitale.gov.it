@@ -203,7 +203,7 @@ public class ProgrammaService {
 		paginaProgrammi.setTotalPages(numeroElementi%pageSize > 0 ? pagine + 1 : pagine);
 
 		if(paginaProgrammi.getTotalElements() > 0 && currPage >= paginaProgrammi.getTotalPages()) {
-			throw new ProgrammaException("Errore Pagina richiesta non esistente", CodiceErroreEnum.G03);
+			throw new ProgrammaException(CodiceErroreEnum.G03);
 		}
 
 		return paginaProgrammi;
@@ -343,7 +343,7 @@ public class ProgrammaService {
 	public String getStatoProgrammaByProgrammaId(Long idProgramma) {
 		String errorMessage = String.format("Stato programma non presente");
 		return this.programmaRepository.findStatoById(idProgramma)
-				.orElseThrow(() -> new ResourceNotFoundException(errorMessage));
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, errorMessage));
 	}
 
 	@LogMethod
@@ -351,7 +351,7 @@ public class ProgrammaService {
 	public String getPolicyProgrammaByProgrammaId(Long idProgramma) {
 		String errorMessage = String.format("Policy programma non presente");
 		return this.programmaRepository.findPolicyById(idProgramma)
-				.orElseThrow(() -> new ResourceNotFoundException(errorMessage));
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, errorMessage));
 	}
 
 	@LogMethod
@@ -460,7 +460,7 @@ public class ProgrammaService {
 	public ProgrammaEntity getProgrammaEagerById(Long idProgramma) {
 		String errorMessage = String.format("Programma con id=%s non presente", String.valueOf(idProgramma));
 		return this.programmaRepository.findById(idProgramma)
-				.orElseThrow(() -> new ResourceNotFoundException(errorMessage));
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, errorMessage));
 	}
 
 	/**
@@ -471,7 +471,7 @@ public class ProgrammaService {
 	public ProgrammaEntity getProgrammaById(Long idProgramma) {
 		String errorMessage = String.format("Programma con id=%s non presente", String.valueOf(idProgramma));
 		return this.programmaRepository.findById(idProgramma)
-				.orElseThrow(() -> new ResourceNotFoundException(errorMessage));
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, errorMessage));
 	}
 
 	public boolean existsProgrammaByNome(String nomeProgramma) {
@@ -488,18 +488,18 @@ public class ProgrammaService {
 		CreaProgrammaResource creaProgrammaResource = new CreaProgrammaResource();
 		if(this.programmaRepository.findProgrammaByCodice(programma.getCodice()).isPresent()) {
 			String errorMessage = String.format("Errore creazione programma. Programma con codice='%s' già presente.", programma.getCodice());
-			throw new ProgrammaException(errorMessage, CodiceErroreEnum.P01);
+			throw new ProgrammaException(CodiceErroreEnum.P01, errorMessage);
 		}
 		if (programma.getDataInizioProgramma().after(programma.getDataFineProgramma())) {
 			String errorMessage = String.format("Errore creazione programma. Data inizio programma deve essere antecedenta alla data fine programma");
-			throw new ProgrammaException(errorMessage, CodiceErroreEnum.P01);
+			throw new ProgrammaException(CodiceErroreEnum.P01, errorMessage);
 		}
 		programma.setStato(StatoEnum.NON_ATTIVO.getValue());
 		programma.setDataOraCreazione(new Date());
 		programma.setDataOraAggiornamento(programma.getDataOraCreazione());
 		QuestionarioTemplateEntity questionarioTemplate = this.questionarioTemplateSqlService.getQuestionarioTemplateByPolicy(programma.getPolicy().getValue());
 		if(questionarioTemplate == null) {
-			throw new ProgrammaException("Impossibile creare programma. Questionario template di default inesistente", CodiceErroreEnum.P02);
+			throw new ProgrammaException(CodiceErroreEnum.P02);
 		}
 		if(programma.getCup() == "" || programma.getCup() == null) {
 			programma.setCup("cup_non_presente-"+ programma.getCodice());
@@ -537,13 +537,13 @@ public class ProgrammaService {
 	public void cancellazioneProgramma(final Long idProgramma) {
 		if (!this.programmaRepository.existsById(idProgramma)) {
 			final String errorMessage = String.format("Impossibile cancellare Programma con id=%s perchè non presente", idProgramma);
-			throw new ProgrammaException(errorMessage, CodiceErroreEnum.P04);
+			throw new ProgrammaException(CodiceErroreEnum.P04, errorMessage);
 		}
 		final ProgrammaEntity programmaFetch = this.getProgrammaEagerById(idProgramma);
 		String statoProgramma = programmaFetch.getStato();
 		if (!isProgrammmaCancellabileByStatoProgramma(statoProgramma)) {
 			final String errorMessage = String.format("Impossibile cancellare Programma con id=%s perchè stato diverso da 'NON ATTIVO'.", idProgramma);
-			throw new ProgrammaException(errorMessage, CodiceErroreEnum.P04);
+			throw new ProgrammaException(CodiceErroreEnum.P04, errorMessage);
 		}
 		final List<ProgettoEntity> progettiAssociatiAlProgramma = this.progettoService.getProgettiByIdProgramma(idProgramma);
 		progettiAssociatiAlProgramma.forEach(progetto -> {
@@ -576,14 +576,14 @@ public class ProgrammaService {
 			programmaFetchDB = this.getProgrammaById(idProgramma);
 		} catch (ResourceNotFoundException ex) {
 			String errorMessage = String.format("Impossibile assegnare Programma con id=%s all'ente gestore con id=%s. Programma non presente", idProgramma, idEnteGestore);
-			throw new ProgrammaException(errorMessage, CodiceErroreEnum.P05);
+			throw new ProgrammaException(CodiceErroreEnum.P05, errorMessage);
 		}
 		EnteEntity enteFetchDB = null;
 		try {
 			enteFetchDB = this.enteService.getEnteById(idEnteGestore);
 		} catch (ResourceNotFoundException ex) {
 			String errorMessage = String.format("Impossibile assegnare Programma con id=%s all'ente gestore con id=%s. Ente non presente", idProgramma, idEnteGestore);
-			throw new ProgrammaException(errorMessage, CodiceErroreEnum.P05);
+			throw new ProgrammaException(CodiceErroreEnum.P05, errorMessage);
 		}
 		programmaFetchDB.setEnteGestoreProgramma(enteFetchDB);
 		programmaFetchDB.setStatoGestoreProgramma(StatoEnum.NON_ATTIVO.getValue());
@@ -600,17 +600,17 @@ public class ProgrammaService {
 		WarningResource warningResource = new WarningResource();
 		if (!this.programmaRepository.existsById(idProgramma)) {
 			final String errorMessage = String.format("Impossibile aggiornare il Programma con id=%s. Programma non presente", idProgramma);
-			throw new ProgrammaException(errorMessage, CodiceErroreEnum.P06);
+			throw new ProgrammaException(CodiceErroreEnum.P06, errorMessage);
 		}
 		final ProgrammaEntity programmaFetch = this.getProgrammaById(idProgramma);
 		if(this.programmaRepository.countProgrammiByCodice(programmaRequest.getCodice(), programmaFetch.getId()) > 0) {
 			final String errorMessage = String.format("Impossibile aggiornare il Programma con id=%s. Codice già in uso", idProgramma);
-			throw new ProgrammaException(errorMessage, CodiceErroreEnum.P06);
+			throw new ProgrammaException(CodiceErroreEnum.P06, errorMessage);
 		}
 		final String statoProgramma = programmaFetch.getStato();
 		if(!isProgrammmaAggiornabileByStatoProgramma(statoProgramma)) {
 			final String errorMessage = String.format("Impossibile aggiornare Programma con id=%s perchè stato=%s.", idProgramma, statoProgramma);
-			throw new ProgrammaException(errorMessage, CodiceErroreEnum.P06);
+			throw new ProgrammaException(CodiceErroreEnum.P06, errorMessage);
 		}
 		boolean cupModificato = !programmaRequest.getCup().equals(programmaFetch.getCup());
 		this.programmaMapper.toEntityFrom(programmaRequest, programmaFetch);
@@ -751,17 +751,17 @@ public class ProgrammaService {
 		Date currentDate = c.getTime();
 		if(dataTerminazione.after(currentDate)) {
 			final String errorMessage = String.format("la data terminazione non può essere nel futuro");
-			throw new ProgrammaException(errorMessage, CodiceErroreEnum.P03);
+			throw new ProgrammaException(CodiceErroreEnum.P03, errorMessage);
 		}
 		if (!this.programmaRepository.existsById(idProgramma)) {
 			final String errorMessage = String.format("Impossibile terminare il Programma con id=%s. Programma non presente", idProgramma);
-			throw new ProgrammaException(errorMessage, CodiceErroreEnum.P03);
+			throw new ProgrammaException(CodiceErroreEnum.P03, errorMessage);
 		}
 		final ProgrammaEntity programmaFetch = this.getProgrammaById(idProgramma);
 		final String statoProgramma = programmaFetch.getStato();
 		if (!isProgrammmaTerminabileByStatoProgramma(statoProgramma)) {
 			final String errorMessage = String.format("Impossibile terminare Programma con id=%s perchè stato=%s.", idProgramma, statoProgramma);
-			throw new ProgrammaException(errorMessage, CodiceErroreEnum.P03);
+			throw new ProgrammaException(CodiceErroreEnum.P03, errorMessage);
 		}
 		final List<ProgettoEntity> progettiAssociatiAlProgramma = this.progettoService.getProgettiByIdProgramma(idProgramma);
 		progettiAssociatiAlProgramma.forEach(progetto -> {
@@ -782,7 +782,7 @@ public class ProgrammaService {
 					programmaFetch.setStatoGestoreProgramma(StatoEnum.TERMINATO.getValue());
 			}
 			catch (Exception e) {
-				throw new ProgrammaException("Impossibile Storicizzare Ente", CodiceErroreEnum.C02);
+				throw new ProgrammaException(CodiceErroreEnum.C02);
 			}
 		} else if (StatoEnum.NON_ATTIVO.getValue().equals(programmaFetch.getStatoGestoreProgramma())) {
 			programmaFetch.setEnteGestoreProgramma(null);
@@ -807,11 +807,11 @@ public class ProgrammaService {
 	public void associaQuestionarioTemplateAProgramma(Long idProgramma, String idQuestionario) {
 		if (!this.programmaRepository.existsById(idProgramma)) {
 			final String errorMessage = String.format("Impossibile associare il questionario al Programma con id=%s. Programma non presente", idProgramma);
-			throw new ProgrammaException(errorMessage, CodiceErroreEnum.P07);
+			throw new ProgrammaException(CodiceErroreEnum.P07, errorMessage);
 		}
 		if(!this.questionarioTemplateSqlService.esisteQuestionarioById(idQuestionario)) {
 			final String errorMessage = String.format("Impossibile associare il questionario con id=%s al Programma. Questionario non presente", idQuestionario);
-			throw new ProgrammaException(errorMessage, CodiceErroreEnum.P07);
+			throw new ProgrammaException(CodiceErroreEnum.P07, errorMessage);
 		}
 
 		QuestionarioTemplateEntity questionarioTemplate = this.questionarioTemplateSqlService.getQuestionarioTemplateById(idQuestionario);

@@ -57,7 +57,7 @@ public class RestTemplateWrapper {
             String messaggioErrore = String.format("%s", risposta);
 
             log.error("Errore durante la chiamata {} a {}: {}", method, url, messaggioErrore, ex);
-            throw new ZendeskException(messaggioErrore, ex, CodiceErroreEnum.ZD00);
+            throw new ZendeskException(CodiceErroreEnum.ZD00, messaggioErrore, ex);
         }
 
         return response != null ? response.getBody() : null;

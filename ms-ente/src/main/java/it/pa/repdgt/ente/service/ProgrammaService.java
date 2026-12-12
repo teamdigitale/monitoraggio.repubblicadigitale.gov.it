@@ -46,7 +46,7 @@ public class ProgrammaService {
 	public ProgrammaEntity getProgrammaById(Long id) {
 		String messaggioErrore = String.format("Programma con id=%s non presente", String.valueOf(id));
 		return this.programmaRepository.findById(id)
-									   .orElseThrow( () -> new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01));
+									   .orElseThrow( () -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore));
 	}
 
 	@LogMethod
@@ -82,14 +82,14 @@ public class ProgrammaService {
 			programmaFetchDB = this.getProgrammaById(idProgramma);
 		} catch (ResourceNotFoundException ex) {
 			String errorMessage = String.format("Impossibile assegnare ente con id=%s come gestore del programma con id=%s. Programma non presente", idEnteGestore, idProgramma);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN03);
+			throw new EnteException(CodiceErroreEnum.EN03, errorMessage);
 		}
 		EnteEntity enteFetchDB = null;
 		try {
 			enteFetchDB = this.enteService.getEnteById(idEnteGestore);
 		} catch (ResourceNotFoundException ex) {
 			String errorMessage = String.format("Impossibile assegnare ente con id=%s come gestore del programma con id=%s. Ente non presente", idEnteGestore, idProgramma);
-			throw new EnteException(errorMessage, CodiceErroreEnum.EN03);
+			throw new EnteException(CodiceErroreEnum.EN03, errorMessage);
 		}
 		programmaFetchDB.setEnteGestoreProgramma(enteFetchDB);
 		programmaFetchDB.setStatoGestoreProgramma(StatoEnum.NON_ATTIVO.getValue());

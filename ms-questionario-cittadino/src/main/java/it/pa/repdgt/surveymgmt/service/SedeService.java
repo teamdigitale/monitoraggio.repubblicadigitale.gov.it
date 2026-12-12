@@ -28,7 +28,7 @@ public class SedeService {
 	public SedeEntity getById(final Long idSede) {
 		final String messaggioErrore = String.format("Sede con id %s non presente", idSede);
 		return this.sedeRepository.findById(idSede)
-				.orElseThrow(() -> new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01));
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore));
 	}
 
 	@LogMethod

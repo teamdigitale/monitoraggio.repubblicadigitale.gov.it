@@ -148,14 +148,14 @@ public class ContestoService implements RuoliUtentiConstants{
 			case REG:
 			case DEG:		
 				if(contestoRepository.verificaUtenteRuoloDEGREGPerProgramma(idProgramma, codiceFiscaleUtente, codiceRuoloUtente) == 0) {
-					throw new ContestoException("ERRORE: ruolo non definito per l'utente per il programma scelto", CodiceErroreEnum.C04);
+					throw new ContestoException(CodiceErroreEnum.C04);
 				}
 				//se sono REG/DEG verifico se il programma su cui mi trovo è NON ATTIVO --> passo ad ATTIVO il programma e stato_ente_gestore_programma
 				//se PROGETTO-SEDE-FACILITATORE associato porto ad attivabile anche il progetto
 				String errorMessage = String.format("Programma con id = %s non presente", String.valueOf(idProgramma));
 				ProgrammaEntity programma = contestoRepository.findById(idProgramma).
 						orElseThrow(() -> {
-							return new ResourceNotFoundException(errorMessage, CodiceErroreEnum.C01);
+							return new ResourceNotFoundException(CodiceErroreEnum.C01, errorMessage);
 						});
 				
 				if(StatoEnum.NON_ATTIVO.getValue().equalsIgnoreCase(programma.getStato())) {
@@ -166,7 +166,7 @@ public class ContestoService implements RuoliUtentiConstants{
 					try {
 						storicoService.storicizzaEnteGestoreProgramma(programma, StatoEnum.ATTIVO.getValue());
 					} catch (Exception ex) {
-						throw new ContestoException("ERRORE: Impossibile storicizzare ente", ex, CodiceErroreEnum.C02);
+						throw new ContestoException(CodiceErroreEnum.C02, ex);
 					}
 				}
 				if(!StatoEnum.TERMINATO.getValue().equalsIgnoreCase(programma.getStato())) {
@@ -183,7 +183,7 @@ public class ContestoService implements RuoliUtentiConstants{
 				getProgettoProgramma(idProgetto, idProgramma);
 				
 				if(contestoRepository.verificaUtenteRuoloDEGPREGPPerProgetto(idProgetto, codiceFiscaleUtente, codiceRuoloUtente) == 0) {
-					throw new ContestoException("ERRORE: ruolo non definito per l'utente per il progetto scelto", CodiceErroreEnum.C03);
+					throw new ContestoException(CodiceErroreEnum.C03);
 				}
 				//se sono REGP/DEGP se STATO_ENTE_GESTORE_PROGETTO è NON ATTIVO --> STATO A ATTIVO
 				//trovo progetto e verifico se STATO_GESTORE_PROGETTO è = NON ATTIVO
@@ -195,7 +195,7 @@ public class ContestoService implements RuoliUtentiConstants{
 					try {
 						storicoService.storicizzaEnteGestoreProgetto(progettoService.getProgettoById(idProgetto), StatoEnum.ATTIVO.getValue());
 					} catch (Exception ex) {
-						throw new ContestoException("ERRORE: Impossibile storicizzare ente", ex, CodiceErroreEnum.C01);
+						throw new ContestoException(CodiceErroreEnum.C02);
 					}
 				}
 				contestoRepository.attivaREGPDEGP(idProgetto, codiceFiscaleUtente, codiceRuoloUtente);
@@ -205,20 +205,20 @@ public class ContestoService implements RuoliUtentiConstants{
 				getProgettoProgramma(idProgetto, idProgramma);
 				
 				if(contestoRepository.verificaUtenteRuoloDEPPREPPPerProgetto(idProgetto, codiceFiscaleUtente, codiceRuoloUtente) == 0) {
-					throw new ContestoException("ERRORE: ruolo non definito per l'utente per il progetto scelto", CodiceErroreEnum.C05);
+					throw new ContestoException(CodiceErroreEnum.C05);
 				}
 				//se sono REPP/DEPP se STATO_ENTE_PARTNER è NON ATTIVO --> STATO A ATTIVO
 				//trovo le coppie progetto - ente all'interno del progetto idProgetto in cui l'utente è REPP o DEPP
 				//ricerca per ente
 				ProgettoEnteProjection progettoEnte = contestoRepository.findEntePartnerNonTerminatoPerProgettoAnIdEnteAndCodiceFiscaleReferenteDelegato(idProgramma, idProgetto, idEnte, codiceFiscaleUtente, codiceRuoloUtente);
 				//aggiorno lo stato dell'ente PARTNER ad ATTIVO
-				//solo per le coppie progetto - ente partner in stato non attivo le porto in attivo
+			//solo per le coppie progetto - ente partner in stato non attivo le porto in attivo
 				if(StatoEnum.NON_ATTIVO.getValue().equals(progettoEnte.getStato())) {
 					contestoRepository.updateStatoEntePartnerProgettoToAttivo(progettoEnte.getIdProgetto(), progettoEnte.getIdEnte());
 					try {
 						storicoService.storicizzaEntePartner(entePartnerService.findEntePartnerByIdProgettoAndIdEnte(progettoEnte.getIdEnte(), progettoEnte.getIdProgetto()), StatoEnum.ATTIVO.getValue());
 					} catch (Exception ex) {
-						throw new ContestoException("ERRORE: Impossibile storicizzare ente", ex, CodiceErroreEnum.C02);
+						throw new ContestoException(CodiceErroreEnum.C02, ex);
 					}
 				}
 				//a prescindere porto ad ATTIVO lo stato dell'utente come REPP/DEPP per quel progetto ente partner all'interno del programma che ho scelto
@@ -241,7 +241,7 @@ public class ContestoService implements RuoliUtentiConstants{
 	
 	private void getProgettoProgramma(Long idProgetto, Long idProgramma) {
 		if(contestoRepository.getProgettoProgramma(idProgetto, idProgramma) == 0){
-			throw new ContestoException("ERRORE: non esiste la combinazione progetto-programma a sistema", CodiceErroreEnum.C06);
+			throw new ContestoException(CodiceErroreEnum.C06);
 		}
 	}
 
@@ -258,7 +258,7 @@ public class ContestoService implements RuoliUtentiConstants{
 		if(integraContestoRequestRequest.getAbilitazioneConsensoTrattamentoDatiPersonali() != Boolean.TRUE) {
 			final String messaggioErrore = "Impossibile richiedere integrazione dati senza"
 					+ " prima abilitare il consenso al trattamento dati personale.";
-			throw new ContestoException(messaggioErrore, CodiceErroreEnum.C07);
+			throw new ContestoException(CodiceErroreEnum.C07, messaggioErrore);
 		}
 		
 		utenteDBFtech.setAbilitazioneConsensoTrammentoDati(Boolean.TRUE);
@@ -268,7 +268,7 @@ public class ContestoService implements RuoliUtentiConstants{
 		try {
 			this.utenteService.salvaUtente(utenteDBFtech);
 		}catch(Exception e) {
-			throw new ContestoException("ERRORE - integrazione: " + e.getMessage(), e);
+			throw new ContestoException(CodiceErroreEnum.C07, "ERRORE - integrazione: " + e.getMessage(), e);
 		}
 	}
 }

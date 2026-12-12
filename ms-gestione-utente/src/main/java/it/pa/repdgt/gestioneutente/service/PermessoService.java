@@ -20,7 +20,7 @@ public class PermessoService {
 	public PermessoEntity getPermessoById(Long idPermesso) {
 		String messaggioErrore = String.format("Permesso con id=%s non trovato", idPermesso);
 		return this.permessoRepository.findById(idPermesso)
-				.orElseThrow( () -> new ResourceNotFoundException(messaggioErrore,CodiceErroreEnum.C01) );
+				.orElseThrow( () -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore) );
 	}
 	
 	@LogExecutionTime

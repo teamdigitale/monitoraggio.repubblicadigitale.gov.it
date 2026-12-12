@@ -51,7 +51,7 @@ public class QuestionarioTemplateSqlService {
 		final String idQuestionarioTemplate = questionarioTemplateEntity.getId();
 		if(this.templateQuestionarioSqlRepository.existsById(idQuestionarioTemplate)) {
 			final String messaggioErrore = String.format("Impossibile salvare il questionario. Questionario con id='%s' già presente", idQuestionarioTemplate);
-			throw new QuestionarioTemplateException(messaggioErrore, CodiceErroreEnum.QT07);
+			throw new QuestionarioTemplateException(CodiceErroreEnum.QT07, messaggioErrore);
 		}
 		questionarioTemplateEntity.setDataOraCreazione(new Date());
 		return this.templateQuestionarioSqlRepository.save(questionarioTemplateEntity);
@@ -68,7 +68,7 @@ public class QuestionarioTemplateSqlService {
 		//  Verifico se esiste il questionarioTemplate
 		if(!questionarioDBFetch.isPresent()) {
 			final String messaggioErrore = String.format("Impossibile aggiornare il questionario. Questionario con id='%s' non presente", idQuestionarioTemplate);
-			throw new QuestionarioTemplateException(messaggioErrore, CodiceErroreEnum.QT02);
+			throw new QuestionarioTemplateException(CodiceErroreEnum.QT02, messaggioErrore);
 		}
 		
 		questionarioTemplateEntity.setDataOraAggiornamento(new Date());
@@ -237,7 +237,7 @@ public class QuestionarioTemplateSqlService {
 	public QuestionarioTemplateEntity getQuestionarioTemplateById(String idQuestionarioTemplate) {
 		final String messaggioErrore = String.format("Questionario template con id='%s' non presente", idQuestionarioTemplate);
 		return this.templateQuestionarioSqlRepository.findById(idQuestionarioTemplate)
-					.orElseThrow(() -> new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01));
+					.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore));
 	}
 
 	public Optional<QuestionarioTemplateEntity> getQuestionarioTemplateByNome(String nomeQuestionarioTemplate) {

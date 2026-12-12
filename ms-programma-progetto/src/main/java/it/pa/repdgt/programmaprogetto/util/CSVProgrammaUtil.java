@@ -39,7 +39,7 @@ public class CSVProgrammaUtil {
 			csvPrinter.flush();
 			return new ByteArrayInputStream(outputStream.toByteArray());
 		} catch (IOException ex) {
-			throw new EnteException("Errore export csv programmi", ex, CodiceErroreEnum.P08);
+			throw new EnteException(CodiceErroreEnum.P08, ex);
 		}
 	}
 

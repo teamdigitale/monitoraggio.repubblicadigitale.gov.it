@@ -31,7 +31,7 @@ public class UtenteService {
 	public UtenteEntity getUtenteByCodiceFiscale(@NotNull final String codiceFiscaleUtente) {
 		final String messaggioErrore = String.format("Utente con codice fiscale '%s' non presente.", codiceFiscaleUtente);
 		return this.utenteRepository.findByCodiceFiscale(codiceFiscaleUtente)
-				.orElseThrow(() -> new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01) );
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore) );
 	}
 
 	@LogMethod

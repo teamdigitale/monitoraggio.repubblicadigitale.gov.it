@@ -38,7 +38,7 @@ public class CSVProgettoUtil {
 			csvPrinter.flush();
 			return new ByteArrayInputStream(outputStream.toByteArray());
 		} catch (IOException ex) {
-			throw new ProgettoException("Errore export csv progetti", ex, CodiceErroreEnum.PR08);
+			throw new ProgettoException(CodiceErroreEnum.PR08, ex);
 		}
 	}
 

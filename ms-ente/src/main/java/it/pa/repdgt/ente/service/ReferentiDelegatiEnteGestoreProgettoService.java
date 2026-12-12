@@ -98,7 +98,7 @@ public class ReferentiDelegatiEnteGestoreProgettoService {
 			String codiceFiscaleUtente, Long idEnte, String codiceRuolo) {
 		String errorMessage = String.format("Associazione di utente con codiceFiscale =%s a ente gestore di progetto con id=%s per progetto con id=%s con codice ruolo =%s non trovata", codiceFiscaleUtente, idEnte, idProgetto, codiceRuolo);
 		return this.referentiDelegatiEnteGestoreProgettoRepository.findReferenteDelegatiEnteGestoreProgetto(idProgetto, codiceFiscaleUtente, idEnte, codiceRuolo)
-																   .orElseThrow( () -> new ResourceNotFoundException(errorMessage, CodiceErroreEnum.C01));
+																   .orElseThrow( () -> new ResourceNotFoundException(CodiceErroreEnum.C01, errorMessage));
 	}
 
 	@LogMethod

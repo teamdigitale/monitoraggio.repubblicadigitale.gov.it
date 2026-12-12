@@ -50,7 +50,7 @@ public class CSVUtil {
 			csvPrinter.flush();
 			return new ByteArrayInputStream(outputStream.toByteArray());
 		} catch (IOException ex) {
-			throw new EnteException("Errore export csv enti", ex, CodiceErroreEnum.EN01);
+			throw new EnteException(CodiceErroreEnum.EN01, ex);
 		}
 	}
 

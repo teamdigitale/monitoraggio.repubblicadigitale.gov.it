@@ -18,6 +18,10 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import it.pa.repdgt.shared.exception.CodiceErroreEnum;
+import it.pa.repdgt.shared.exception.ErrorResponseBuilder;
 import it.pa.repdgt.shared.service.PermessoApiService;
 import it.pa.repdgt.shared.service.PermessoService;
 import it.pa.repdgt.shared.service.RuoloService;
@@ -27,6 +31,8 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @Profile("dev")
 public class RequestFilter implements Filter {
+	private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+
 	@Autowired
 	@Qualifier(value = "ruoloServiceFiltro")
 	private RuoloService ruoloService;
@@ -52,7 +58,7 @@ public class RequestFilter implements Filter {
 			wrappedRequest = new RequestWrapper((HttpServletRequest) request);
 		} catch (Exception ex) {
 			log.error("{}", ex);
-			responseHttp.sendError(HttpServletResponse.SC_UNAUTHORIZED, "AUTH ERROR");
+			rifiutaRichiesta(responseHttp, CodiceErroreEnum.A07, "AUTH ERROR");
 			return;
 		}
 
@@ -80,7 +86,7 @@ public class RequestFilter implements Filter {
 					.anyMatch(codiceRuolo -> codiceRuolo.equalsIgnoreCase(codiceRuoloUtenteLoggato));
 
 			if(!hasRuoloUtente) {
-				responseHttp.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Utente Non Autorizzato");
+				rifiutaRichiesta(responseHttp, CodiceErroreEnum.A08, "Utente Non Autorizzato");
 			} else {
 				/*
 				 * controllo per vedere se idProgramma/idProgetto/idEnte sono coerenti con utente e ruolo che chiama API
@@ -89,7 +95,7 @@ public class RequestFilter implements Filter {
 						&& !"".equals(bodyRequest.trim())
 						&& !filterUtil.verificaSceltaProfilo(codiceFiscaleUtenteLoggato, codiceRuoloUtenteLoggato, bodyRequest )
 						) {
-					responseHttp.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Utente Non Autorizzato");
+					rifiutaRichiesta(responseHttp, CodiceErroreEnum.A09, "Utente Non Autorizzato");
 				}else {
 					/*
 					 * le seguenti api non hanno bisogno del controllo dei codici permesso
@@ -120,7 +126,7 @@ public class RequestFilter implements Filter {
 						}
 
 						if(!isUtenteAbilitatoPerApi) {
-							responseHttp.sendError(HttpServletResponse.SC_UNAUTHORIZED, String.format("Utente Non Autorizzato per endpoint: %s %s", metodoHttp, endpoint));
+							rifiutaRichiesta(responseHttp, CodiceErroreEnum.A10, String.format("Utente Non Autorizzato per endpoint: %s %s", metodoHttp, endpoint));
 						}else {
 							chain.doFilter(wrappedRequest, response);
 						}
@@ -128,6 +134,19 @@ public class RequestFilter implements Filter {
 				}
 			}
 		}
+	}
+
+	/**
+	 * Rifiuta la richiesta con HTTP 401 e lo stesso body JSON degli altri errori di business
+	 * (errorCode, message, titolo, messaggioUtente, traceId). Il filtro viene eseguito prima di
+	 * Spring MVC, quindi il body non puo' essere prodotto dall'ApplicationExceptionHandler.
+	 * Lo status resta 401: il frontend lo usa per forzare il logout.
+	 */
+	private void rifiutaRichiesta(HttpServletResponse response, CodiceErroreEnum codice, String dettaglio) throws IOException {
+		response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+		response.setContentType("application/json");
+		response.setCharacterEncoding("UTF-8");
+		OBJECT_MAPPER.writeValue(response.getWriter(), ErrorResponseBuilder.buildBusiness(dettaglio, codice.toString(), response));
 	}
 
 	@Override

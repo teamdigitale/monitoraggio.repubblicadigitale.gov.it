@@ -13,12 +13,20 @@ import lombok.Setter;
 @ResponseStatus(code = HttpStatus.NOT_FOUND)
 public class ResourceNotFoundException extends BaseException {
 
-	public ResourceNotFoundException(String messageException, Exception ex, CodiceErroreEnum codiceErroreEnum) {
-		super(messageException, ex);
-		this.codiceErroreEnum = codiceErroreEnum;
+	// Costruttori enum-first: titolo e messaggio utente vengono dal CodiceErroreEnum
+	public ResourceNotFoundException(CodiceErroreEnum codiceErroreEnum) {
+		super(codiceErroreEnum);
 	}
-	
-	public ResourceNotFoundException(String messageException, CodiceErroreEnum codiceErroreEnum) {
-		super(messageException, codiceErroreEnum);
+
+	public ResourceNotFoundException(CodiceErroreEnum codiceErroreEnum, String dettaglio) {
+		super(codiceErroreEnum, dettaglio);
+	}
+
+	public ResourceNotFoundException(CodiceErroreEnum codiceErroreEnum, Throwable causa) {
+		super(codiceErroreEnum, causa);
+	}
+
+	public ResourceNotFoundException(CodiceErroreEnum codiceErroreEnum, String dettaglio, Throwable causa) {
+		super(codiceErroreEnum, dettaglio, causa);
 	}
 }

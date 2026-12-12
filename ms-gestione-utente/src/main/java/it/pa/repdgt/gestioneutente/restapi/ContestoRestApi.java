@@ -48,7 +48,7 @@ public class ContestoRestApi {
 		final String codiceFiscaleUtenteLoggato = creaContestoRequest.getCfUtenteLoggato();
 		if(!this.utenteRepository.findByCodiceFiscale(codiceFiscaleUtenteLoggato).isPresent()) {
 			String messaggioErrore = String.format("Errore creazione contesto. Utente con codiceFiscale '%s' non esiste", codiceFiscaleUtenteLoggato);
-			throw new UtenteException(messaggioErrore, CodiceErroreEnum.U20);
+			throw new UtenteException(CodiceErroreEnum.U20, messaggioErrore);
 		}
 
 		UtenteEntity utenteFetched = contestoService.creaContesto(creaContestoRequest.getCfUtenteLoggato());

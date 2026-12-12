@@ -58,7 +58,7 @@ public class QuestionarioTemplateRestApi {
 	public QuestionarioTemplateCollection getQuestionarioTemplateByIdProgrammaByProfilo(@PathVariable(value = "idProgramma") Long idProgramma,
 			@RequestBody SceltaProfiloParam sceltaProfiloParam) {
 		if(sceltaProfiloParam != null && !this.questionarioTemplateService.isAutorizzatoForProgramma(sceltaProfiloParam, idProgramma)) {
-			throw new QuestionarioTemplateException("Errore permesso accesso alla risorsa", CodiceErroreEnum.A02);
+			throw new QuestionarioTemplateException(CodiceErroreEnum.A02);
 		}
 		return this.questionarioTemplateService.getQuestionarioTemplateByIdProgramma(idProgramma);
 	}
@@ -138,7 +138,7 @@ public class QuestionarioTemplateRestApi {
 			@PathVariable(value = "idQuestionario") final String templateQuestionarioId,
 			@RequestBody @Valid final SceltaProfiloParam profilazioneParam) {
 		if(profilazioneParam != null && !this.questionarioTemplateService.isAutorizzatoForGetQuestionarioTemplateById(templateQuestionarioId, profilazioneParam)) {
-			throw new QuestionarioTemplateException("Errore permesso accesso alla risorsa", CodiceErroreEnum.A02);
+			throw new QuestionarioTemplateException(CodiceErroreEnum.A02);
 		}
 		final QuestionarioTemplateCollection questionarioTemplate = this.questionarioTemplateService.getQuestionarioTemplateById(templateQuestionarioId.trim());
 		return questionarioTemplateMapper.toResourceFrom(questionarioTemplate);
@@ -170,7 +170,7 @@ public class QuestionarioTemplateRestApi {
 			@PathVariable(value = "idQuestionario")  final String questionarioTemplateId,
 			@NotNull @RequestBody @Valid final QuestionarioTemplateRequest questionarioTemplateDaAggiornareRequest) {
 		if(questionarioTemplateDaAggiornareRequest != null && !this.questionarioTemplateService.isAutorizzatoForGetQuestionarioTemplateById(questionarioTemplateId, questionarioTemplateDaAggiornareRequest)) {
-			throw new QuestionarioTemplateException("Errore permesso accesso alla risorsa", CodiceErroreEnum.A02);
+			throw new QuestionarioTemplateException(CodiceErroreEnum.A02);
 		}
 		final QuestionarioTemplateCollection questionarioTemplate = this.questionarioTemplateMapper.toCollectionFrom(questionarioTemplateDaAggiornareRequest);
 		this.questionarioTemplateService.aggiornaQuestionarioTemplate(
@@ -190,7 +190,7 @@ public class QuestionarioTemplateRestApi {
 			@RequestParam final String tipoDefault,
 			@RequestBody SceltaProfiloParam sceltaProfiloParam) {
 		if(sceltaProfiloParam != null && !this.questionarioTemplateService.isAutorizzatoForGetQuestionarioTemplateById(idQuestionario, sceltaProfiloParam)) {
-			throw new QuestionarioTemplateException("Errore permesso accesso alla risorsa", CodiceErroreEnum.A02);
+			throw new QuestionarioTemplateException(CodiceErroreEnum.A02);
 		}
 		this.questionarioTemplateService.aggiornaDefaultQuestionarioTemplate(idQuestionario, tipoDefault);
 	}

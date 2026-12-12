@@ -253,7 +253,7 @@ public class AssistenzaService {
             return new BasicData(new BigDecimal(ticketId), nuovoSubject, "Ticket creato con successo con ID: " + ticketId);
         } catch (Exception e) {
             log.error("Errore durante la creazione/aggiornamento del ticket: ", e);
-            throw new ZendeskException(e.getMessage(), CodiceErroreEnum.ZD00);
+            throw new ZendeskException(CodiceErroreEnum.ZD00, e.getMessage());
         }
     }
 

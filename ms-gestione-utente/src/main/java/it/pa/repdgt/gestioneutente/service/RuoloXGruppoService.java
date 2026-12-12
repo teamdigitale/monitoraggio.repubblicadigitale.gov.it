@@ -30,7 +30,7 @@ public class RuoloXGruppoService {
 		RuoloXGruppoKey id = new RuoloXGruppoKey(codiceRuolo, codiceGruppo);
 		String messaggioErrore = String.format("Il gruppo con codice=%s non associato al ruolo con codice=%s", codiceRuolo, codiceGruppo);
 		return this.ruoloXGruppoRepository.findById(id)
-				.orElseThrow(() -> new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01));
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore));
 	}
 	
 	@LogMethod
@@ -56,7 +56,7 @@ public class RuoloXGruppoService {
 	public void salvaAssociazioniInRuoloXGruppo(String codiceRuolo, List<String> codiciGruppi) {
 		if(codiceRuolo == null || codiciGruppi == null) {
 			String messaggioErrore = String.format("Impossibile creare associazione tra: ruolo con codiceRuolo='%s' e gruppi=[%s] al.", codiciGruppi, codiceRuolo);
-			throw new RuoloXGruppoException(messaggioErrore, CodiceErroreEnum.RG01);
+			throw new RuoloXGruppoException(CodiceErroreEnum.RG01, messaggioErrore);
 		}
 		if(this.gruppoService.existsAllGruppiByCodiciGruppi(codiciGruppi)) {
 			codiciGruppi.forEach(codiceGruppo -> this.salvaNuovaAssociazioneInRuoloXGruppo(codiceRuolo, codiceGruppo));
@@ -69,7 +69,7 @@ public class RuoloXGruppoService {
 	public void aggiornaAssociazioniRuoloGruppo(String codiceRuolo, List<String> codiciGruppi) {
 		if(codiceRuolo == null || codiciGruppi == null) {
 			String messaggioErrore = String.format("Impossibile aggiornare associazione tra: ruolo con codiceRuolo='%s' e gruppi=[%s].", codiciGruppi, codiceRuolo);
-			throw new RuoloXGruppoException(messaggioErrore, CodiceErroreEnum.RG02);
+			throw new RuoloXGruppoException(CodiceErroreEnum.RG02, messaggioErrore);
 		}
 		if(this.gruppoService.existsAllGruppiByCodiciGruppi(codiciGruppi)) {
 			this.cancellaAssociazioniInRuoloXGruppoByCodiceRuolo(codiceRuolo);

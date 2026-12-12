@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import it.pa.repdgt.shared.exception.BaseException;
 import it.pa.repdgt.shared.exception.CodiceErroreEnum;
 import it.pa.repdgt.shared.exception.ErrorResponseBuilder;
 import lombok.extern.slf4j.Slf4j;
@@ -57,27 +58,16 @@ public class ApplicationExceptionHandler {
 	@ExceptionHandler(value = ResourceNotFoundException.class)
 	public Map<String, String> handleResourceNotFound(ResourceNotFoundException exc, HttpServletResponse response) {
 		log.error("Resource not found", exc);
-		return ErrorResponseBuilder.buildBusiness(
-				exc.getMessage(),
-				exc.getCodiceErroreEnum().toString(), response);
+		return ErrorResponseBuilder.buildBusiness(exc, response);
 	}
 
-	// Eccezioni business custom: il messaggio e' controllato dagli sviluppatori
+	// Eccezioni business (BaseException): il messaggio e' controllato dagli sviluppatori,
+	// codice errore e messaggio utente sono letti dall'eccezione
 	@ResponseStatus(value = HttpStatus.INTERNAL_SERVER_ERROR)
-	@ExceptionHandler(value = { UtenteException.class, RuoloException.class, UtenteXRuoloException.class })
-	public Map<String, String> handleBusinessException(Exception exc, HttpServletResponse response) {
+	@ExceptionHandler(value = BaseException.class)
+	public Map<String, String> handleBusinessException(BaseException exc, HttpServletResponse response) {
 		log.error("Business exception", exc);
-		String errorCode;
-		if (exc instanceof UtenteException) {
-			errorCode = ((UtenteException) exc).getCodiceErroreEnum().toString();
-		} else if (exc instanceof RuoloException) {
-			errorCode = ((RuoloException) exc).getCodiceErroreEnum().toString();
-		} else if (exc instanceof UtenteXRuoloException) {
-			errorCode = ((UtenteXRuoloException) exc).getCodiceErroreEnum().toString();
-		} else {
-			errorCode = CodiceErroreEnum.G01.toString();
-		}
-		return ErrorResponseBuilder.buildBusiness(exc.getMessage(), errorCode, response);
+		return ErrorResponseBuilder.buildBusiness(exc, response);
 	}
 
 	// Catch-all per eccezioni non previste: messaggio generico, mai dettagli interni

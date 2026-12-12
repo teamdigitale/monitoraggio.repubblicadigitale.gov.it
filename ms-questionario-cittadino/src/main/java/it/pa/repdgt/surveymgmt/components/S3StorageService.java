@@ -1,15 +1,14 @@
 package it.pa.repdgt.surveymgmt.components;
 
+import it.pa.repdgt.shared.exception.CodiceErroreEnum;
+import it.pa.repdgt.surveymgmt.exception.RegistroAttivitaException;
 import com.amazonaws.HttpMethod;
 import com.amazonaws.services.s3.AmazonS3;
 import it.pa.repdgt.surveymgmt.configurations.S3PropertiesConfig;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
-import java.net.URL;
 import java.util.Calendar;
 import java.util.Date;
 
@@ -25,7 +24,7 @@ public class S3StorageService {
         log.debug("bucketName {} e fileName {}", bucketName, fileName);
         log.info("bucketName {} e fileName {}", bucketName, fileName);
         if (stripSOPrefix(fileName) != null && stripSOPrefix(fileName).equals("")) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+            throw new RegistroAttivitaException(CodiceErroreEnum.RA05);
         }
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(new Date());

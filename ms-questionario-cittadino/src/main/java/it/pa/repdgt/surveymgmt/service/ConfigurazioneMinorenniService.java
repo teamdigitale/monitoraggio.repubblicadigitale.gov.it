@@ -112,12 +112,12 @@ public class ConfigurazioneMinorenniService {
         ProgrammaEntity programma = programmaService.getProgrammaById(request.getIdProgramma()); //verifico che il programma esista
         
         if (request.getDataDecorrenza().compareTo(programma.getDataInizioProgramma()) < 0 || request.getDataDecorrenza().compareTo(programma.getDataFineProgramma()) > 0) {            
-            throw new CittadinoException("La data decorrenza non è compresa tra le date di inizio e fine del programma", CodiceErroreEnum.M03);
+            throw new CittadinoException(CodiceErroreEnum.M03);
         }          //verificare che la dataDecorrenza sia compresa nelle date di programma(che esiste)
 
 
         if(!request.getIntervento().equals(programma.getPolicy().toString())) { //verifico che l'intervento sia coerente con il programma
-            throw new CittadinoException("L'intervento inserito non è coerente con l'intervento del programma", CodiceErroreEnum.M04);
+            throw new CittadinoException(CodiceErroreEnum.M04);
         }          
 
         if(request.getId() != null) {   //modifica
@@ -126,19 +126,19 @@ public class ConfigurazioneMinorenniService {
                 configurazioneMinorenniEntity = configurazioneMinorenniOpt.get();
 
                 if(configurazioneMinorenniEntity.getDataDecorrenza().before(new Date())){ //verifico che la configurazione non sia già abilitata
-                    throw new CittadinoException("Impossibile modificare la configurazione minorenni poiché essa è abilitata", CodiceErroreEnum.M02);
+                    throw new CittadinoException(CodiceErroreEnum.M02);
                 }
 
                 configurazioneMinorenniEntity.setDataDecorrenza(request.getDataDecorrenza());
                 configurazioneMinorenniEntity.setUpdateUser(request.getCfUtente());
                 configurazioneMinorenniEntity.setUpdateTimestamp(new Date());
             }else{
-                throw new CittadinoException("Configurazione minorenni non trovata", CodiceErroreEnum.M01);
+                throw new CittadinoException(CodiceErroreEnum.M01);
             }
         }else {  //creazione
 
             if(configurazioneMinorenniRepository.getConfigurazioneMinorenniByIdProgramma(request.getIdProgramma()).isPresent()) { //verifico che non ci sia già una configurazione per il programma
-                throw new CittadinoException("Configurazione minorenni già esistente per il programma", CodiceErroreEnum.M05);
+                throw new CittadinoException(CodiceErroreEnum.M05);
             }
 
             configurazioneMinorenniEntity.setIdProgramma(request.getIdProgramma());
@@ -174,11 +174,11 @@ public class ConfigurazioneMinorenniService {
         if (configurazioneMinorenniOpt.isPresent()) {
             ConfigurazioneMinorenniEntity configurazioneMinorenni = configurazioneMinorenniOpt.get();
             if(!configurazioneMinorenni.getDataDecorrenza().after(new Date())){ //verifico che la configurazione non sia già abilitata
-                throw new CittadinoException("Impossibile cancellare la configurazione minorenni poiché essa è abilitata", CodiceErroreEnum.M02);
+                throw new CittadinoException(CodiceErroreEnum.M02);
             }
             configurazioneMinorenniRepository.delete(configurazioneMinorenni);
         }else{
-            throw new CittadinoException("Configurazione minorenni non trovata", CodiceErroreEnum.M01);
+            throw new CittadinoException(CodiceErroreEnum.M01);
         }
     }
 

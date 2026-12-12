@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import it.pa.repdgt.shared.exception.BaseException;
 import it.pa.repdgt.shared.exception.CodiceErroreEnum;
 import it.pa.repdgt.shared.exception.ErrorResponseBuilder;
 import lombok.extern.slf4j.Slf4j;
@@ -55,28 +56,15 @@ public class ApplicationExceptionHandler {
 	@ExceptionHandler(value = ResourceNotFoundException.class)
 	public Map<String, String> handleResourceNotFound(ResourceNotFoundException exc, HttpServletResponse response) {
 		log.error("Resource not found", exc);
-		return ErrorResponseBuilder.buildBusiness(
-				exc.getMessage(),
-				exc.getCodiceErroreEnum().toString(), response);
+		return ErrorResponseBuilder.buildBusiness(exc, response);
 	}
 
+	/** Tutte le eccezioni di business (BaseException): codice e messaggio sono letti dall'eccezione. */
 	@ResponseStatus(value = HttpStatus.INTERNAL_SERVER_ERROR)
-	@ExceptionHandler(value = { ProgrammaException.class, ProgettoException.class, EnteException.class, RuoloException.class })
-	public Map<String, String> handleBusinessException(Exception exc, HttpServletResponse response) {
+	@ExceptionHandler(value = BaseException.class)
+	public Map<String, String> handleBusinessException(BaseException exc, HttpServletResponse response) {
 		log.error("Business exception", exc);
-		String errorCode;
-		if (exc instanceof ProgrammaException) {
-			errorCode = ((ProgrammaException) exc).getCodiceErroreEnum().toString();
-		} else if (exc instanceof ProgettoException) {
-			errorCode = ((ProgettoException) exc).getCodiceErroreEnum().toString();
-		} else if (exc instanceof EnteException) {
-			errorCode = ((EnteException) exc).getCodiceErroreEnum().toString();
-		} else if (exc instanceof RuoloException) {
-			errorCode = ((RuoloException) exc).getCodiceErroreEnum().toString();
-		} else {
-			errorCode = CodiceErroreEnum.G01.toString();
-		}
-		return ErrorResponseBuilder.buildBusiness(exc.getMessage(), errorCode, response);
+		return ErrorResponseBuilder.buildBusiness(exc, response);
 	}
 
 	@ResponseStatus(value = HttpStatus.INTERNAL_SERVER_ERROR)

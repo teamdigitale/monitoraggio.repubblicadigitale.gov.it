@@ -35,7 +35,7 @@ public class EnteSedeProgettoFacilitatoreService {
 				id.getIdProgetto());
 		
 		return this.enteSedeProgettoFacilitatoreRepository.findById(id)
-				.orElseThrow(() -> new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01));
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore));
 	}
 
 	@LogMethod

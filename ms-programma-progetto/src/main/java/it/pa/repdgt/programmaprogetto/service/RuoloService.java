@@ -35,11 +35,11 @@ public class RuoloService {
 	public void cancellaRuoloUtente(String codiceFiscaleUtente, String codiceRuolo) {
 		boolean esisteUtente = this.utenteService.esisteUtenteByCodiceFiscale(codiceFiscaleUtente);
 		if(!esisteUtente) {
-			throw new RuoloException(String.format("Impossibile attivare ruolo per utente con codice fiscale = %s non esistente.", codiceFiscaleUtente), CodiceErroreEnum.R07);
+			throw new RuoloException(CodiceErroreEnum.R07, String.format("Impossibile attivare ruolo per utente con codice fiscale = %s non esistente.", codiceFiscaleUtente));
 		}
 		boolean esisteRuolo = this.ruoloRepository.existsById(codiceRuolo);
 		if(!esisteRuolo) {
-			throw new RuoloException(String.format("Impossibile attivare ruolo con codice = %s non esistente a utente", codiceRuolo), CodiceErroreEnum.R07);
+			throw new RuoloException(CodiceErroreEnum.R07, String.format("Impossibile attivare ruolo con codice = %s non esistente a utente", codiceRuolo));
 		}
 		UtenteXRuoloKey id = new UtenteXRuoloKey(codiceFiscaleUtente, codiceRuolo);
 		this.utenteXRuoloService.cancellaRuoloUtente(id);

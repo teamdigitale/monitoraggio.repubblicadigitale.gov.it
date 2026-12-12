@@ -27,7 +27,7 @@ public class ProgettoService {
 	public ProgettoEntity getProgettoById(@NotNull final Long idProgetto) {
 		final String messaggioErrore = String.format("Progetto con id '%s' non presente.", idProgetto);
 		return this.progettoRepository.findById(idProgetto)
-					.orElseThrow(() -> new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01));
+					.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore));
 	}
 	
 	@LogMethod

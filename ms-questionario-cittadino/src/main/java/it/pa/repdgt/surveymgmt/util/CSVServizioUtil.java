@@ -74,7 +74,7 @@ public class CSVServizioUtil {
 			csvPrinter.flush();
 			return new ByteArrayInputStream(outputStream.toByteArray());
 		} catch (IOException ex) {
-			throw new ServizioException("Errore export csv servizi", ex, CodiceErroreEnum.S02);
+			throw new ServizioException(CodiceErroreEnum.S02, ex);
 		}
 	}
 

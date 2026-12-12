@@ -37,7 +37,7 @@ public class RuoloService {
 	@LogExecutionTime
 	public RuoloEntity getRuoloByCodiceRuolo(String codiceRuolo) {
 		return this.ruoloRepository.findByCodice(codiceRuolo)
-				.orElseThrow(() -> new RuoloException(String.format("Ruolo con codice '%s' non esiste", codiceRuolo), CodiceErroreEnum.U09));
+				.orElseThrow(() -> new RuoloException(CodiceErroreEnum.U09, String.format("Ruolo con codice '%s' non esiste", codiceRuolo)));
 	}
 
 	@LogMethod
@@ -46,15 +46,11 @@ public class RuoloService {
 	public void aggiungiRuoloAUtente(String codiceFiscaleUtente, String codiceRuolo) {
 		boolean esisteUtente = this.utenteService.esisteUtenteByCodiceFiscale(codiceFiscaleUtente);
 		if(!esisteUtente) {
-			throw new RuoloException(
-					String.format("Impossibile aggiungere ruolo all'utente. Utente con codice fiscale '%s' non esiste", codiceFiscaleUtente),
-					CodiceErroreEnum.U09);
+			throw new RuoloException(CodiceErroreEnum.U09, String.format("Impossibile aggiungere ruolo all'utente. Utente con codice fiscale '%s' non esiste", codiceFiscaleUtente));
 		}
 		boolean esisteRuolo = this.ruoloRepository.existsById(codiceRuolo);
 		if(!esisteRuolo) {
-			throw new RuoloException(
-					String.format("Impossibile aggiungere il ruolo all'utente. Ruolo con codice '%s' non esiste", codiceRuolo), 
-					CodiceErroreEnum.U09);
+			throw new RuoloException(CodiceErroreEnum.U09, String.format("Impossibile aggiungere il ruolo all'utente. Ruolo con codice '%s' non esiste", codiceRuolo));
 		}
 		UtenteXRuoloKey id = new UtenteXRuoloKey(codiceFiscaleUtente, codiceRuolo);
 		UtenteXRuolo utenteXRuolo = new UtenteXRuolo();
@@ -70,16 +66,12 @@ public class RuoloService {
 	public void cancellaRuoloUtente(String codiceFiscaleUtente, String codiceRuolo) {
 		boolean esisteUtente = this.utenteService.esisteUtenteByCodiceFiscale(codiceFiscaleUtente);
 		if(!esisteUtente) {
-			throw new RuoloException(
-					String.format("Impossibile cancellare il ruolo per l'utente. Utente con codice fiscale '%s' non esiste", codiceFiscaleUtente),
-					CodiceErroreEnum.U10);
+			throw new RuoloException(CodiceErroreEnum.U10, String.format("Impossibile cancellare il ruolo per l'utente. Utente con codice fiscale '%s' non esiste", codiceFiscaleUtente));
 		}
 		
 		boolean esisteRuolo = this.ruoloRepository.existsById(codiceRuolo);
 		if(!esisteRuolo) {
-			throw new RuoloException(
-					String.format("Impossibile cancellare il ruolo per l'utente. Ruolo con codice '%s' non esiste", codiceRuolo),
-					CodiceErroreEnum.U10);
+			throw new RuoloException(CodiceErroreEnum.U10, String.format("Impossibile cancellare il ruolo per l'utente. Ruolo con codice '%s' non esiste", codiceRuolo));
 		}
 		
 		UtenteXRuoloKey id = new UtenteXRuoloKey(codiceFiscaleUtente, codiceRuolo);

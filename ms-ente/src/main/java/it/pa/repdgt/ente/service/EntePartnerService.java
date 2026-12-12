@@ -86,12 +86,12 @@ public class EntePartnerService {
 		   progettoEntity.getEnteGestoreProgetto().getId() != null && 
 		   progettoEntity.getEnteGestoreProgetto().getId().equals(idEntePartner)) {
 			String messaggioErrore = String.format("Impossibile associare ente partner perche l'ente con id=%s è già associato come ente gestore del progetto con id=%s", idEntePartner, idProgetto);
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN26);
+			throw new EnteException(CodiceErroreEnum.EN26, messaggioErrore);
 		}
 		EntePartnerKey entePartnerKey = new EntePartnerKey(idProgetto, idEntePartner);
 		if(entePartnerRepository.findById(entePartnerKey).isPresent()){
 			String messaggioErrore = String.format("Impossibile associare ente partner perche l'ente con id=%s è già associato al progetto con id=%s come ente partner", idEntePartner, idProgetto);
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN27);
+			throw new EnteException(CodiceErroreEnum.EN27, messaggioErrore);
 		}
 		EntePartnerEntity entePartnerEntity = new EntePartnerEntity();
 		entePartnerEntity.setId(entePartnerKey);
@@ -112,7 +112,7 @@ public class EntePartnerService {
 		EnteProjection ente = this.entePartnerRepository.findEntePartnerByIdProgettoAndIdEnte(idProgetto, idEnte);
 		if(ente == null) {
 			String messaggioErrore = String.format("ente partner non presente per idEnte %s, idProgetto %s", idEnte, idProgetto);
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN24);
+			throw new EnteException(CodiceErroreEnum.EN24, messaggioErrore);
 		}
 		List<UtenteProjection> referenti = this.referentiDelegatiEntePartnerDiProgettoService.getReferentiEntePartnerByIdProgettoAndIdEnte(codiceRuolo, idProgetto, idEnte);
 		List<UtenteProjection> delegati = this.referentiDelegatiEntePartnerDiProgettoService.getDelegatiEntePartnerByIdProgettoAndIdEnte(codiceRuolo, idProgetto, idEnte);
@@ -164,16 +164,16 @@ public class EntePartnerService {
 
 		if(!this.progettoService.esisteProgettoById(idProgetto)) {
 			String messaggioErrore = String.format("Impossibile assegnare referente/delegato ente partner per progetto con id=%s non esistente", idProgetto);
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN04);
+			throw new EnteException(CodiceErroreEnum.EN04, messaggioErrore);
 		}
 
 		if(!this.enteService.esisteEnteById(idEntePartner)) {
 			String messaggioErrore = String.format("Impossibile assegnare referente/delegato ente partner per ente con id=%s non esistente", idEntePartner);
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN04);
+			throw new EnteException(CodiceErroreEnum.EN04, messaggioErrore);
 		}
 		if(this.getEntiPartnerByProgetto(idProgetto).isEmpty()) {
 			String messaggioErrore = String.format("ERRORE: l'ente con id = %s non è associato al progetto con id = %s", idEntePartner, idProgetto);
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN04);
+			throw new EnteException(CodiceErroreEnum.EN04, messaggioErrore);
 		}
 
 		UtenteEntity utenteFetch;
@@ -181,12 +181,12 @@ public class EntePartnerService {
 			utenteFetch = this.utenteService.getUtenteByCodiceFiscale(codiceFiscaleUtente);
 		} catch (ResourceNotFoundException ex) {
 			String messaggioErrore = String.format("Impossibile assegnare referente/delegato ente partner perche l'utente con codice fiscale=%s non esiste", codiceFiscaleUtente);
-			throw new EnteException(messaggioErrore, ex, CodiceErroreEnum.EN04);
+			throw new EnteException(CodiceErroreEnum.EN04, messaggioErrore, ex);
 		}
 
 		if(!(RuoloUtenteEnum.REPP.toString().equals(codiceRuolo) || RuoloUtenteEnum.DEPP.toString().equals(codiceRuolo))) {
 			String messaggioErrore = String.format("Impossibile assegnare referente/delegato ente partner di progetto all'ente con id=%s, codice ruolo errato: usare 'REPP' o 'DEPP'", idEntePartner);
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN04);
+			throw new EnteException(CodiceErroreEnum.EN04, messaggioErrore);
 		}
 
 		if(utenteFetch.getMansione() == null) {
@@ -205,7 +205,7 @@ public class EntePartnerService {
 		//Controllo se l'associazione già esiste
 		if(this.referentiDelegatiEntePartnerDiProgettoService.esisteById(id)) {
 			String messaggioErrore = String.format("Impossibile assegnare referente/delegato a ente partner perche l'utente con codice fiscale=%s è già referente/delegato", codiceFiscaleUtente);
-			throw new EnteException(messaggioErrore, CodiceErroreEnum.EN04);
+			throw new EnteException(CodiceErroreEnum.EN04, messaggioErrore);
 		}
 
 		//Se l'associazione non esiste la creo
@@ -340,7 +340,7 @@ public class EntePartnerService {
 				esiti.add(ente);
 			}
 		} catch (Exception e) {
-			throw new EnteException("Impossibile effettuare upload lista enti partner", e, CodiceErroreEnum.EN05);
+			throw new EnteException(CodiceErroreEnum.EN05, e);
 		}
 		return esiti;
 	}
@@ -374,10 +374,7 @@ public class EntePartnerService {
 
 		//Se l'utente è REPP(referente) e non ci sono altri REPP(referenti) oltre a lui lancio eccezione.
 		if (codiceRuolo.equalsIgnoreCase("REPP") && unicoReferenteODelegato) {
-			throw new EnteException(
-					"Impossibile cancellare associazione referente. E' l'unico referente ATTIVO del partner. "
-							+ "Per eliminarlo procedere prima con l'associazione di un altro referente al partner.",
-							CodiceErroreEnum.EN06);
+			throw new EnteException(CodiceErroreEnum.EN06);
 		}
 		referenteDelegatoEntePartnerDiProgettoEntity.setStatoUtente(StatoEnum.TERMINATO.getValue());
 		referenteDelegatoEntePartnerDiProgettoEntity.setDataOraAggiornamento(new Date());

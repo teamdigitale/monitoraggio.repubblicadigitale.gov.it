@@ -7,12 +7,20 @@ import lombok.Getter;
 @Getter
 public class ServizioException extends BaseException {
 
-	public ServizioException(String messageException, Exception ex, CodiceErroreEnum codiceErroreEnum) {
-		super(messageException, ex);
-		this.codiceErroreEnum = codiceErroreEnum;
+	// Costruttori enum-first: titolo e messaggio utente vengono dal CodiceErroreEnum
+	public ServizioException(CodiceErroreEnum codiceErroreEnum) {
+		super(codiceErroreEnum);
 	}
-	
-	public ServizioException(String messageException, CodiceErroreEnum codiceErroreEnum) {
-		super(messageException, codiceErroreEnum);
+
+	public ServizioException(CodiceErroreEnum codiceErroreEnum, String dettaglio) {
+		super(codiceErroreEnum, dettaglio);
+	}
+
+	public ServizioException(CodiceErroreEnum codiceErroreEnum, Throwable causa) {
+		super(codiceErroreEnum, causa);
+	}
+
+	public ServizioException(CodiceErroreEnum codiceErroreEnum, String dettaglio, Throwable causa) {
+		super(codiceErroreEnum, dettaglio, causa);
 	}
 }

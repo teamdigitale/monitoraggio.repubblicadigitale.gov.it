@@ -6,12 +6,21 @@ import lombok.Getter;
 
 @Getter
 public class EnteSedeProgettoFacilitatoreException extends BaseException {
-	public EnteSedeProgettoFacilitatoreException(String exceptionMessage, CodiceErroreEnum codiceErroreEnum) {
-		super(exceptionMessage, codiceErroreEnum);
+
+	// Costruttori enum-first: titolo e messaggio utente vengono dal CodiceErroreEnum
+	public EnteSedeProgettoFacilitatoreException(CodiceErroreEnum codiceErroreEnum) {
+		super(codiceErroreEnum);
 	}
-	
-	public EnteSedeProgettoFacilitatoreException(String exceptionMessage, Exception ex, CodiceErroreEnum codiceErroreEnum) {
-		super (exceptionMessage, ex);
-		this.codiceErroreEnum = codiceErroreEnum;
+
+	public EnteSedeProgettoFacilitatoreException(CodiceErroreEnum codiceErroreEnum, String dettaglio) {
+		super(codiceErroreEnum, dettaglio);
+	}
+
+	public EnteSedeProgettoFacilitatoreException(CodiceErroreEnum codiceErroreEnum, Throwable causa) {
+		super(codiceErroreEnum, causa);
+	}
+
+	public EnteSedeProgettoFacilitatoreException(CodiceErroreEnum codiceErroreEnum, String dettaglio, Throwable causa) {
+		super(codiceErroreEnum, dettaglio, causa);
 	}
 }

@@ -46,7 +46,7 @@ public class CSVQuestionarioTemplateUtil {
 			csvPrinter.flush();
 			return new ByteArrayInputStream(outputStream.toByteArray());
 		} catch (IOException ex) {
-			throw new ServizioException("Errore export csv questionariTemplate", ex, CodiceErroreEnum.QT01);
+			throw new ServizioException(CodiceErroreEnum.QT01, ex);
 		}
 	}
 

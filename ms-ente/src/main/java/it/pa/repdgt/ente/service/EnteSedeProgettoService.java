@@ -47,7 +47,7 @@ public class EnteSedeProgettoService {
 		String errorMessage = String.format("Associazione sede-ente-progetto non presente per sede con id=%s, ente con id=%s, progetto con id=%s",
 				idSede, idEnte, idProgetto);
 		return this.enteSedeProgettoRepository.findById(id)
-					.orElseThrow(() -> new ResourceNotFoundException(errorMessage, CodiceErroreEnum.C01));
+					.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, errorMessage));
 	}
 
 	/**
@@ -74,7 +74,7 @@ public class EnteSedeProgettoService {
 			progetto = this.progettoService.getProgettoById(idProgetto);
 		} catch (ResourceNotFoundException ex) {
 			String errorMessage = "Impossibile associare ente-sede-progetto perchè uno dei 3 non esiste";
-			throw new EnteSedeProgettoException(errorMessage, ex, CodiceErroreEnum.C01);
+			throw new EnteSedeProgettoException(CodiceErroreEnum.C01, errorMessage, ex);
 		}
 		EnteSedeProgettoKey id = new EnteSedeProgettoKey(idEnte, idSede, idProgetto);
 		EnteSedeProgetto enteSedeProgetto = new EnteSedeProgetto();
@@ -111,14 +111,14 @@ public class EnteSedeProgettoService {
 		EnteSedeProgettoKey id = new EnteSedeProgettoKey(idEnte, idSede, idProgetto);
 		EnteSedeProgetto enteSedeProgettoFetch = this.enteSedeProgettoRepository.findById(id).get();
 		if(enteSedeProgettoFetch == null)
-			throw new EnteSedeProgettoException("Impossibile cancellare associazione Ente-Sede-Progetto perchè inesistente", CodiceErroreEnum.EN09);
+			throw new EnteSedeProgettoException(CodiceErroreEnum.EN09);
 		
 		if(enteSedeProgettoFetch.getStatoSede().equals(StatoEnum.NON_ATTIVO.getValue())) {
 			this.cancellazioneAssociazioneEnteSedeProgetto(idEnte, idSede, idProgetto);
 			return;
 		}
 		if(!isEnteSedeProgettoDisassociabili(idEnte, idSede, idProgetto)) {
-			throw new EnteSedeProgettoException("Impossibile cancellare associazione Ente-Sede-Progetto", CodiceErroreEnum.EN09);
+			throw new EnteSedeProgettoException(CodiceErroreEnum.EN09);
 		}
 		this.terminaAssociazioneEnteSedeProgetto(idEnte, idSede, idProgetto);
 	}
@@ -131,7 +131,7 @@ public class EnteSedeProgettoService {
 		if(!this.enteSedeProgettoRepository.existsById(enteSedeProgettoId)) {
 			String errorMessage = String.format("Impossibile cancellare associazione Ente-Sede-Progetto. Associazione Ente-Sede-Progetto=%s-%s-%s non presente.", 
 					idEnte, idSede, idProgetto);
-			throw new EnteSedeProgettoException(errorMessage, CodiceErroreEnum.EN09);
+			throw new EnteSedeProgettoException(CodiceErroreEnum.EN09, errorMessage);
 		}
 		
 		List<EnteSedeProgettoFacilitatoreEntity> facilitatori = this.enteSedeProgettoFacilitatoreService.getAllFacilitatoriByEnteAndSedeAndProgetto(idEnte, idSede, idProgetto);
@@ -175,7 +175,7 @@ public class EnteSedeProgettoService {
 		if(!this.enteSedeProgettoRepository.existsById(enteSedeProgettoId)) {
 			String errorMessage = String.format("Impossibile cancellare associazione Ente-Sede-Progetto. Associazione Ente-Sede-Progetto=%s-%s-%s non presente.", 
 					idEnte, idSede, idProgetto);
-			throw new EnteSedeProgettoException(errorMessage, CodiceErroreEnum.EN09);
+			throw new EnteSedeProgettoException(CodiceErroreEnum.EN09, errorMessage);
 		}
 		this.enteSedeProgettoFacilitatoreService.cancellaAssociazioniFacilitatoriOVolontariAEnteSedeProgetto(idSede, idEnte, idProgetto);
 		EnteSedeProgetto enteSedeProgettoDBFetch = this.getAssociazioneEnteSedeProgetto(idSede, idEnte, idProgetto);

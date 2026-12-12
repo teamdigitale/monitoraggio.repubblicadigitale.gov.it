@@ -274,7 +274,7 @@ public class UtenteService {
 	public UtenteEntity getUtenteByCodiceFiscale(String  codiceFiscaleUtente) {
 		String messaggioErrore = String.format("risorsa con codice Fiscale=%s non trovata", codiceFiscaleUtente);
 		return this.utenteRepository.findByCodiceFiscale(codiceFiscaleUtente)
-				.orElseThrow(() -> new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01) );
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore) );
 	}
 
 	@LogMethod
@@ -282,7 +282,7 @@ public class UtenteService {
 	public UtenteEntity getUtenteById(Long idUtente) {
 		String messaggioErrore = String.format("risorsa con id=%s non trovata", idUtente);
 		return this.utenteRepository.findById(idUtente)
-				.orElseThrow(() -> new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01) );
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore) );
 	}
 
 	@LogMethod
@@ -296,12 +296,12 @@ public class UtenteService {
 	@Transactional
 	public UtenteEntity creaNuovoUtente(UtenteEntity utente, String codiceRuolo) {
 		if(isEmailDuplicata(utente.getEmail(), utente.getCodiceFiscale())) {
-			throw new UtenteException("ERRORE: non possono esistere a sistema due email per due utenti diversi", CodiceErroreEnum.U21);
+			throw new UtenteException(CodiceErroreEnum.U21);
 		}
 		// Verifico se esiste sul DB un utente con stesso codice fiscale e in caso affermativo lancio eccezione
 		Optional<UtenteEntity> utenteDBFetch = this.utenteRepository.findByCodiceFiscale(utente.getCodiceFiscale());
 		if(utenteDBFetch.isPresent()) {
-			throw new UtenteException(String.format("Utente con codice fiscale '%s' già esistente", utente.getCodiceFiscale()), CodiceErroreEnum.U01);
+			throw new UtenteException(CodiceErroreEnum.U01, String.format("Utente con codice fiscale '%s' già esistente", utente.getCodiceFiscale()));
 		}
 
 		utente.setStato(StatoEnum.NON_ATTIVO.getValue());
@@ -356,10 +356,10 @@ public class UtenteService {
 			utenteFetchDB = this.getUtenteById(idUtente);
 		} catch (ResourceNotFoundException ex) {
 			String messaggioErrore = String.format("utente con id=%s non trovato", idUtente);
-			throw new UtenteException(messaggioErrore, ex, CodiceErroreEnum.U11);
+			throw new UtenteException(CodiceErroreEnum.U11, messaggioErrore, ex);
 		}
 		if(isEmailDuplicataPerId(aggiornaUtenteRequest.getEmail(),idUtente)) {
-			throw new UtenteException("ERRORE: non possono esistere a sistema due email per due utenti diversi", CodiceErroreEnum.U21);
+			throw new UtenteException(CodiceErroreEnum.U21);
 		}
 		
 		if(!utenteFetchDB.getCodiceFiscale().equals(aggiornaUtenteRequest.getCodiceFiscale())) {
@@ -369,7 +369,7 @@ public class UtenteService {
 			
 			if(this.utenteRepository.findUtenteByCodiceFiscaleAndIdDiverso(codiceFiscaleDaAggiornare, idUtente).isPresent()) {
 				String messaggioErrore = String.format("utente con codice fiscale=%s già presente", aggiornaUtenteRequest.getCodiceFiscale());
-				throw new UtenteException(messaggioErrore, CodiceErroreEnum.U01);
+				throw new UtenteException(CodiceErroreEnum.U01, messaggioErrore);
 			}
 			//se è stato modificato il CF potenzialmente devo aggiornarlo in tutte le tabelle in cui è presente come FK
 			List<UtenteXRuolo> ruoliUtente = utenteXRuoloService.getListUtenteXRuoloByCfUtenteAndCodiceRuolo(codiceFiscaleCorrente);
@@ -506,11 +506,11 @@ public class UtenteService {
 			utente = this.getUtenteById(idUtente);
 		} catch (ResourceNotFoundException ex) {
 			String messaggioErrore = String.format("Impossibile cancellare un utente che non esiste");
-			throw new UtenteException(messaggioErrore, ex, CodiceErroreEnum.U12);
+			throw new UtenteException(CodiceErroreEnum.U12, messaggioErrore, ex);
 		}
 		if(this.utenteXRuoloService.countRuoliByCfUtente(utente.getCodiceFiscale()) > 0) {
 			String errorMessage = String.format("Impossibile cancellare l'utente con codice fiscale %s poiché ha almeno un ruolo associato", utente.getCodiceFiscale());
-			throw new UtenteException(errorMessage, CodiceErroreEnum.U13);
+			throw new UtenteException(CodiceErroreEnum.U13, errorMessage);
 		}
 		this.utenteRepository.delete(utente);
 	}
@@ -544,18 +544,18 @@ public class UtenteService {
 			ruolo = this.ruoloService.getRuoloByCodiceRuolo(codiceRuolo);
 		} catch (ResourceNotFoundException ex) {
 			String messaggioErrore = String.format("Impossibile assegnare il ruolo con codice = %s poiché non esistente", codiceRuolo);
-			throw new UtenteException(messaggioErrore, ex, CodiceErroreEnum.U14);
+			throw new UtenteException(CodiceErroreEnum.U14, messaggioErrore, ex);
 		}
 		UtenteEntity utente = null;
 		try {
 			utente = this.getUtenteById(idUtente);
 		} catch (ResourceNotFoundException ex) {
 			String messaggioErrore = String.format("Impossibile assegnare il ruolo con codice = %s poiché l'utente con id = %s non esiste", codiceRuolo, idUtente);
-			throw new UtenteException(messaggioErrore, ex, CodiceErroreEnum.U15);
+			throw new UtenteException(CodiceErroreEnum.U15, messaggioErrore, ex);
 		}
 		if(utente.getRuoli().contains(ruolo)) {
 			String messaggioErrore = String.format("L'utente con id = %s ha già il ruolo con codice = %s assegnato", idUtente, codiceRuolo);
-			throw new UtenteException(messaggioErrore, CodiceErroreEnum.U16);
+			throw new UtenteException(CodiceErroreEnum.U16, messaggioErrore);
 		}
 		if(codiceRuolo.equals("DTD") || codiceRuolo.equals("DSCU")) {
 			ruolo.setStato(StatoEnum.ATTIVO.getValue());
@@ -570,7 +570,7 @@ public class UtenteService {
 			return;
 		}
 		String errorMessage = String.format("Impossibile assegnare un ruolo predefinito all'infuori di DTD e DSCU");
-		throw new UtenteException(errorMessage, CodiceErroreEnum.R13);
+		throw new UtenteException(CodiceErroreEnum.R13, errorMessage);
 	}
 
 	@LogMethod
@@ -616,7 +616,7 @@ public class UtenteService {
 	@LogExecutionTime
 	public List<String> getAllRuoliDropdown(UtenteRequest sceltaContesto) {
 		if(this.ruoloService.getRuoliByCodiceFiscaleUtente(sceltaContesto.getCfUtenteLoggato()).stream().filter(codiceRuolo -> codiceRuolo.equals(sceltaContesto.getCodiceRuoloUtenteLoggato())).count() == 0) {
-			throw new UtenteException("ERRORE: ruolo non definito per l'utente", CodiceErroreEnum.U06);
+			throw new UtenteException(CodiceErroreEnum.U06);
 		}
 		return this.getAllRuoliByRuoloAndcfUtente(sceltaContesto.getCodiceRuoloUtenteLoggato(),sceltaContesto.getCfUtenteLoggato(), 
 				sceltaContesto.getIdProgramma(), sceltaContesto.getIdProgetto(), sceltaContesto.getIdEnte(), sceltaContesto.getFiltroRequest());
@@ -1101,17 +1101,17 @@ public class UtenteService {
 	public void cancellaRuoloDaUtente(Long idUtente, String codiceRuolo) {
 		if(this.ruoloService.getRuoloByCodiceRuolo(codiceRuolo) == null) {
 			String errorMessage = String.format("Il codice ruolo %s inserito non corrisponde a nessun ruolo esistente", codiceRuolo);
-			throw new RuoloException(errorMessage, CodiceErroreEnum.R14);
+			throw new RuoloException(CodiceErroreEnum.R14, errorMessage);
 		}
 		UtenteEntity utente = this.getUtenteById(idUtente);
 		if(utente == null ) {
 			String errorMessage = String.format("L'utente con id %s non esiste", idUtente);
-			throw new UtenteException(errorMessage, CodiceErroreEnum.U11);
+			throw new UtenteException(CodiceErroreEnum.U11, errorMessage);
 		}
 		RuoloEntity ruolo = this.ruoloService.getRuoloByCodiceRuolo(codiceRuolo);
 		if(!utente.getRuoli().contains(ruolo)) {
 			String errorMessage = String.format("Impossibile cancellare un ruolo non associato all'utente");
-			throw new RuoloException(errorMessage, CodiceErroreEnum.R15);
+			throw new RuoloException(CodiceErroreEnum.R15, errorMessage);
 		}
 		if(ruolo.getPredefinito() == false) {
 			UtenteXRuolo utenteRuolo = this.utenteXRuoloService.getUtenteXRuoloByCfUtenteAndCodiceRuolo(utente.getCodiceFiscale(), codiceRuolo);
@@ -1124,7 +1124,7 @@ public class UtenteService {
 			return;
 		}
 		String errorMessage = String.format("Impossibile cancellare un ruolo predefinito all'infuori di DTD e DSCU");
-		throw new RuoloException(errorMessage, CodiceErroreEnum.R13);
+		throw new RuoloException(CodiceErroreEnum.R13, errorMessage);
 	}
 
 	public int countUtentiTrovati(@Valid UtenteRequest sceltaContesto) {

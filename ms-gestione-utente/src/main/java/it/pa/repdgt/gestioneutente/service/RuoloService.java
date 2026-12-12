@@ -48,7 +48,7 @@ public class RuoloService {
 		
 		tipologiaRuolo = tipologiaRuolo.trim().toUpperCase();
 		if(!TipologiaRuoloConstants.LISTA_TIPOLOGIA_RUOLI.contains(tipologiaRuolo)) {
-			throw new RuoloException("Tipologia ruolo non presente", CodiceErroreEnum.R08);
+			throw new RuoloException(CodiceErroreEnum.R08);
 		}
 		
 		if(tipologiaRuolo.equalsIgnoreCase(TipologiaRuoloConstants.PREDEFINITO)) {
@@ -64,7 +64,7 @@ public class RuoloService {
 	public RuoloEntity getRuoloByCodiceRuolo(String codiceRuolo) {
 		String messaggioErrore = String.format("Ruolo con codice = %s non trovato", codiceRuolo);
 		return this.ruoloRepository.findById(codiceRuolo)
-				.orElseThrow( () -> new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01));
+				.orElseThrow( () -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore));
 	}
 	
 	public List<String> getRuoliByCodiceFiscaleUtente(String codiceFiscale) {
@@ -111,7 +111,7 @@ public class RuoloService {
 	public List<GruppoEntity> getGruppByRuolo(String codiceRuolo){
 		if(!this.esisteRuoloByCodice(codiceRuolo)) {
 			String messaggioErrore = String.format("Il ruolo %s non esiste", codiceRuolo);
-			throw new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01);
+			throw new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore);
 		}
 		return this.gruppoService.getGruppiByRuolo(codiceRuolo);
 	}
@@ -122,7 +122,7 @@ public class RuoloService {
 		String nomeRuolo = nuovoRuoloRequest.getNomeRuolo();
 		String messaggioErrore = String.format("Ruolo con nome = %s già presente", nomeRuolo);
 		if(this.existsRuoloByNomeOrCodice(nomeRuolo)) {
-			throw new RuoloException(messaggioErrore, CodiceErroreEnum.R01);
+			throw new RuoloException(CodiceErroreEnum.R01, messaggioErrore);
 		}
 		RuoloEntity nuovoRuolo = new RuoloEntity();
 		nuovoRuolo.setCodice(nomeRuolo);
@@ -149,11 +149,11 @@ public class RuoloService {
 		// se ruolo è un ruolo predefinito, allora non è possibile aggiornalo ==> errore
 		if(ruoloFetch.getPredefinito() == Boolean.TRUE) {
 			String messaggioErrore = String.format("Impossibile aggiornare ruolo predefinito con codice ruolo = %s", codiceRuolo);
-			throw new RuoloException(messaggioErrore, CodiceErroreEnum.R09);
+			throw new RuoloException(CodiceErroreEnum.R09, messaggioErrore);
 		}
 		String messaggioErrore = String.format("Ruolo con nome = %s già presente", ruoloRequest.getNomeRuolo());
 		if(this.existsRuoloByNomeNot(ruoloRequest.getNomeRuolo(), codiceRuolo)) {
-			throw new RuoloException(messaggioErrore, CodiceErroreEnum.R01);
+			throw new RuoloException(CodiceErroreEnum.R01, messaggioErrore);
 		}
 		ruoloFetch.setNome(ruoloRequest.getNomeRuolo());
 		ruoloFetch.setDataOraAggiornamento(new Date());
@@ -165,17 +165,14 @@ public class RuoloService {
 	@Transactional(rollbackOn = Exception.class)
 	public void cancellazioneRuolo(String codiceRuolo) {
 		if(codiceRuolo.equals("DTD") || codiceRuolo.equals("DSCU")) {
-			String errorMessage = String.format("Impossibile cancellare i ruoli di DTD e DSCU");
-			throw new RuoloException(errorMessage, CodiceErroreEnum.R10);
+			throw new RuoloException(CodiceErroreEnum.R10);
 		}
 		RuoloEntity ruoloFetch = this.getRuoloByCodiceRuolo(codiceRuolo);
 		if(ruoloFetch.getPredefinito() == true) {
-			String errorMessage = String.format("Impossibile cancellare i ruoli predefiniti");
-			throw new RuoloException(errorMessage, CodiceErroreEnum.R11);
+			throw new RuoloException(CodiceErroreEnum.R11);
 		}
 		if(this.countUtentiPerRuolo(codiceRuolo) > 0) {
-			String errorMessage = String.format("Impossibile cancellare i ruoli associati agli utenti");
-			throw new RuoloException(errorMessage, CodiceErroreEnum.R12);
+			throw new RuoloException(CodiceErroreEnum.R12);
 		}
 		this.ruoloRepository.delete(ruoloFetch);
 	}

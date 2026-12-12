@@ -7,12 +7,21 @@ import lombok.Getter;
 @Getter
 public class ResourceNotFoundException extends BaseException {
 	private static final long serialVersionUID = 4751093921632088853L;
-	
-	public ResourceNotFoundException(String exceptionMessage) {
-		super(exceptionMessage, CodiceErroreEnum.C01);
+
+	// Costruttori enum-first: titolo e messaggio utente vengono dal CodiceErroreEnum
+	public ResourceNotFoundException(CodiceErroreEnum codiceErroreEnum) {
+		super(codiceErroreEnum);
 	}
-	
-	public ResourceNotFoundException(String exceptionMessage, CodiceErroreEnum codiceErroreEnum) {
-		super(exceptionMessage, codiceErroreEnum);
+
+	public ResourceNotFoundException(CodiceErroreEnum codiceErroreEnum, String dettaglio) {
+		super(codiceErroreEnum, dettaglio);
+	}
+
+	public ResourceNotFoundException(CodiceErroreEnum codiceErroreEnum, Throwable causa) {
+		super(codiceErroreEnum, causa);
+	}
+
+	public ResourceNotFoundException(CodiceErroreEnum codiceErroreEnum, String dettaglio, Throwable causa) {
+		super(codiceErroreEnum, dettaglio, causa);
 	}
 }

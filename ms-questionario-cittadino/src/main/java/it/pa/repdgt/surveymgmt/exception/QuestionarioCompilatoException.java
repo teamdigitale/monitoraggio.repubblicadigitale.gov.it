@@ -6,12 +6,21 @@ import lombok.Getter;
 
 @Getter
 public class QuestionarioCompilatoException extends BaseException {
-	public QuestionarioCompilatoException(String messageException, Exception ex, CodiceErroreEnum codiceErroreEnum) {
-		super(messageException, ex);
-		this.codiceErroreEnum = codiceErroreEnum;
+
+	// Costruttori enum-first: titolo e messaggio utente vengono dal CodiceErroreEnum
+	public QuestionarioCompilatoException(CodiceErroreEnum codiceErroreEnum) {
+		super(codiceErroreEnum);
 	}
-	
-	public QuestionarioCompilatoException(String messageException, CodiceErroreEnum codiceErroreEnum) {
-		super(messageException, codiceErroreEnum);
+
+	public QuestionarioCompilatoException(CodiceErroreEnum codiceErroreEnum, String dettaglio) {
+		super(codiceErroreEnum, dettaglio);
+	}
+
+	public QuestionarioCompilatoException(CodiceErroreEnum codiceErroreEnum, Throwable causa) {
+		super(codiceErroreEnum, causa);
+	}
+
+	public QuestionarioCompilatoException(CodiceErroreEnum codiceErroreEnum, String dettaglio, Throwable causa) {
+		super(codiceErroreEnum, dettaglio, causa);
 	}
 }

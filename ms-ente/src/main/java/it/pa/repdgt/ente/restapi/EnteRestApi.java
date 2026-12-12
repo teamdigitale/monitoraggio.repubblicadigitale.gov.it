@@ -119,7 +119,7 @@ public class EnteRestApi {
 			@PathVariable(value = "idEnte") Long idEnte,
 			@RequestBody @Valid SceltaProfiloParam sceltaProfiloParam) {
 		if(!accessControServiceUtils.checkPermessoIdEnte(sceltaProfiloParam, idEnte))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		return this.enteService.getSchedaEnteById(idEnte);
 	}
 	
@@ -138,7 +138,7 @@ public class EnteRestApi {
 			@PathVariable(value = "idProgramma") Long idProgramma,
 			@RequestBody @Valid SceltaProfiloParam sceltaProfiloParam) {
 		if(!accessControServiceUtils.checkPermessoIdProgramma(sceltaProfiloParam, idProgramma))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		return this.enteService.getSchedaEnteGestoreProgrammaByIdProgramma(sceltaProfiloParam.getCodiceRuoloUtenteLoggato(), idProgramma);
 	}
 
@@ -149,7 +149,7 @@ public class EnteRestApi {
 			@PathVariable(value = "idProgetto") Long idProgetto,
 			@RequestBody @Valid EntiPaginatiParam entiPaginatiParam) {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(entiPaginatiParam, idProgetto))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		return this.enteService.getSchedaEnteGestoreProgettoByIdProgettoAndSceltaProfilo(entiPaginatiParam.getCodiceRuoloUtenteLoggato(), idProgetto, entiPaginatiParam);
 	}
 
@@ -162,7 +162,7 @@ public class EnteRestApi {
 			@RequestBody @Valid EntiPaginatiParam entiPaginatiParam) {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(entiPaginatiParam, idProgetto) || 
 				!accessControServiceUtils.checkPermessoIdEnte(entiPaginatiParam, idEnte))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		return this.entePartnerService.getSchedaEntePartnerByIdProgettoAndIdEnteAndSceltaProfilo(entiPaginatiParam.getCodiceRuoloUtenteLoggato(), idProgetto, idEnte, entiPaginatiParam);
 	}
 
@@ -180,7 +180,7 @@ public class EnteRestApi {
 	public void associaReferenteODelegatoGestoreProgramma(
 			@RequestBody @Valid ReferenteDelegatoGestoreProgrammaRequest referenteDelegatoGestoreProgrammaRequest ) {
 		if(!accessControServiceUtils.checkPermessoIdProgramma(referenteDelegatoGestoreProgrammaRequest, referenteDelegatoGestoreProgrammaRequest.getIdProgrammaGestore()))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.enteService.associaReferenteODelegatoGestoreProgramma(referenteDelegatoGestoreProgrammaRequest);
 	}
 	
@@ -190,7 +190,7 @@ public class EnteRestApi {
 	public void cancellaOTerminaAssociazioneReferenteODelegatoGestoreProgramma(
 			@RequestBody @Valid ReferenteDelegatoGestoreProgrammaRequest referenteDelegatoGestoreProgrammaRequest) {
 		if(!accessControServiceUtils.checkPermessoIdProgramma(referenteDelegatoGestoreProgrammaRequest, referenteDelegatoGestoreProgrammaRequest.getIdProgrammaGestore()))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.enteService.cancellaOTerminaAssociazioneReferenteODelegatoGestoreProgramma(referenteDelegatoGestoreProgrammaRequest);
 	}
 
@@ -200,7 +200,7 @@ public class EnteRestApi {
 	public void associaReferenteODelegatoGestoreProgetto(
 			@RequestBody @Valid ReferenteDelegatoGestoreProgettoRequest referenteDelegatoGestoreProgettoRequest ) {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(referenteDelegatoGestoreProgettoRequest, referenteDelegatoGestoreProgettoRequest.getIdProgettoGestore()))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.enteService.associaReferenteODelegatoGestoreProgetto(referenteDelegatoGestoreProgettoRequest);
 	}
 	
@@ -210,7 +210,7 @@ public class EnteRestApi {
 	public void cancellaOTerminaAssociazioneReferenteODelegatoGestoreProgetto(
 			@RequestBody @Valid ReferenteDelegatoGestoreProgettoRequest referenteDelegatoGestoreProgettoRequest) {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(referenteDelegatoGestoreProgettoRequest, referenteDelegatoGestoreProgettoRequest.getIdProgettoGestore()))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.enteService.cancellaOTerminaAssociazioneReferenteODelegatoGestoreProgetto(referenteDelegatoGestoreProgettoRequest);
 	}
 
@@ -220,7 +220,7 @@ public class EnteRestApi {
 	public void associaReferenteODelegatoPartner(
 			@RequestBody @Valid ReferenteDelegatoPartnerRequest referenteDelegatoPartnerRequest ) {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(referenteDelegatoPartnerRequest, referenteDelegatoPartnerRequest.getIdProgettoDelPartner()))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.entePartnerService.associaReferenteODelegatoPartner(referenteDelegatoPartnerRequest);
 	}
 	
@@ -230,7 +230,7 @@ public class EnteRestApi {
 	public void cancellaOTerminaAssociazioneReferenteODelegatoPartner(
 			@RequestBody @Valid ReferenteDelegatoPartnerRequest referenteDelegatoPartnerRequest ) {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(referenteDelegatoPartnerRequest, referenteDelegatoPartnerRequest.getIdProgettoDelPartner()))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.entePartnerService.cancellaOTerminaAssociazioneReferenteODelegatoPartner(referenteDelegatoPartnerRequest);
 	}
 
@@ -242,7 +242,7 @@ public class EnteRestApi {
 			@PathVariable(value = "idProgetto") Long idProgetto,
 			@RequestBody SceltaProfiloParam sceltaProfilo) {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(sceltaProfilo, idProgetto))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.entePartnerService.associaEntePartnerPerProgetto(idEntePartner, idProgetto);
 	}
 
@@ -266,7 +266,7 @@ public class EnteRestApi {
 			@PathVariable(value = "idEnte") Long idEnte,
 			@PathVariable(value = "idProgramma")   Long idProgramma) {
 			if(!accessControServiceUtils.checkPermessoIdProgramma(aggiornaEnteRequest, idProgramma))
-				throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+				throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		EnteEntity enteEntity = this.enteMapper.toEntityFrom(aggiornaEnteRequest);
 		this.enteService.modificaEnteGestoreProgramma(enteEntity, idEnte, idProgramma);
 	}
@@ -279,7 +279,7 @@ public class EnteRestApi {
 			@PathVariable(value = "idEnte") Long idEnte,
 			@PathVariable(value = "idProgetto")   Long idProgetto) {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(aggiornaEnteRequest, idProgetto))
-				throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+				throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		EnteEntity enteEntity = this.enteMapper.toEntityFrom(aggiornaEnteRequest);
 		this.enteService.modificaEnteGestoreProgetto(enteEntity, idEnte, idProgetto);
 	}
@@ -292,7 +292,7 @@ public class EnteRestApi {
 			@PathVariable(value = "idProgramma") Long idProgramma,
 			@RequestBody SceltaProfiloParam sceltaProfilo) {
 		if(!accessControServiceUtils.checkPermessoIdProgramma(sceltaProfilo, idProgramma))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.enteService.cancellaGestoreProgramma(idEnte,idProgramma);
 	}
 	
@@ -304,7 +304,7 @@ public class EnteRestApi {
 			@PathVariable(value = "idProgramma") Long idProgramma,
 			@RequestBody SceltaProfiloParam sceltaProfilo) {
 		if(!accessControServiceUtils.checkPermessoIdProgramma(sceltaProfilo, idProgramma))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.enteService.terminaGestoreProgramma(idEnte,idProgramma);
 	}
 	
@@ -316,7 +316,7 @@ public class EnteRestApi {
 			@PathVariable(value = "idProgetto") Long idProgetto,
 			@RequestBody SceltaProfiloParam sceltaProfilo) {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(sceltaProfilo, idProgetto))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.enteService.cancellaGestoreProgetto(idEnte, idProgetto);
 	}
 	
@@ -329,7 +329,7 @@ public class EnteRestApi {
 			@RequestBody SceltaProfiloParam sceltaProfilo
 			) throws Exception {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(sceltaProfilo, idProgetto))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.enteService.terminaGestoreProgetto(idEnte, idProgetto);
 	}
 
@@ -341,7 +341,7 @@ public class EnteRestApi {
 			@PathVariable(value = "idProgetto") Long idProgetto,
 			@RequestBody SceltaProfiloParam sceltaProfilo) {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(sceltaProfilo, idProgetto))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.enteService.cancellaEntePartnerPerProgetto(idEnte,idProgetto);
 	}
 	
@@ -353,7 +353,7 @@ public class EnteRestApi {
 			@PathVariable(value = "idProgetto") Long idProgetto,
 			@RequestBody SceltaProfiloParam sceltaProfilo) {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(sceltaProfilo, idProgetto))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.enteService.terminaEntePartnerPerProgetto(idEnte,idProgetto);
 	}
 
@@ -382,9 +382,9 @@ public class EnteRestApi {
 		sceltaProfilo.setCfUtenteLoggato(request.getAttribute("cfUtenteLoggato").toString());
 		sceltaProfilo.setCodiceRuoloUtenteLoggato(request.getAttribute("codiceRuoloUtenteLoggato").toString());
 		if(!accessControServiceUtils.checkPermessoIdProgetto(sceltaProfilo, idProgetto))
-			throw new EnteException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new EnteException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		if (file == null || !CSVUtil.hasCSVFormat(file)) {
-			throw new EnteException("il file non è valido", CodiceErroreEnum.EN02); 
+			throw new EnteException(CodiceErroreEnum.EN02); 
 		}
 		return this.entePartnerService.caricaEntiPartner(file, idProgetto);
 	}

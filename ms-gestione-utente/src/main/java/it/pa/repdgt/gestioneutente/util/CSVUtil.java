@@ -39,7 +39,7 @@ public class CSVUtil {
 			csvPrinter.flush();
 			return new ByteArrayInputStream(outputStream.toByteArray());
 		} catch (IOException ex) {
-			throw new UtenteException("Errore export csv utenti", ex, CodiceErroreEnum.U19);
+			throw new UtenteException(CodiceErroreEnum.U19, ex);
 		}
 	}
 

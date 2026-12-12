@@ -86,7 +86,7 @@ public class QuestionarioCompilatoService {
 		final String messaggioErrore = String.format("Questionario compilato con id=%s non trovato",
 				idQuestionarioCompilato);
 		return questionarioCompilatoMongoRepository.findQuestionarioCompilatoById(idQuestionarioCompilato)
-				.orElseThrow(() -> new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01));
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore));
 	}
 
 	@LogMethod
@@ -105,22 +105,22 @@ public class QuestionarioCompilatoService {
 		if (!questionarioCompilatoEntity.isPresent()) {
 			final String messaggioErrore = String.format("Questionario compilato con id=%s non presente in MySql",
 					idQuestionarioCompilato);
-			throw new QuestionarioCompilatoException(messaggioErrore, CodiceErroreEnum.QC01);
+			throw new QuestionarioCompilatoException(CodiceErroreEnum.QC01, messaggioErrore);
 		}
 		if (!questionarioCompilatoCollection.isPresent()) {
 			final String messaggioErrore = String.format("Questionario compilato con id=%s non presente in MongoDB",
 					idQuestionarioCompilato);
-			throw new QuestionarioCompilatoException(messaggioErrore, CodiceErroreEnum.QC02);
+			throw new QuestionarioCompilatoException(CodiceErroreEnum.QC02, messaggioErrore);
 		}
 
 		if (questionarioCompilatoEntity.get().getStato().equals(StatoQuestionarioEnum.COMPILATA.getValue()))
-			throw new ServizioException("Il questionario risulta già compilato", CodiceErroreEnum.Q02);
+			throw new ServizioException(CodiceErroreEnum.Q02);
 
 		if (!cittadinoService.getCittadinoPerCfOrNumDoc(questionarioCompilatoRequest.getCodiceFiscaleDaAggiornare(),
 				questionarioCompilatoEntity.get().getCittadino().getId()).isEmpty()) {
 			String errorMessage = String.format(
 					"Impossibile aggiornare il cittadino. Cittadino con codice fiscale o numero documento già esistente");
-			throw new CittadinoException(errorMessage, CodiceErroreEnum.U07);
+			throw new CittadinoException(CodiceErroreEnum.U01, errorMessage);
 		}
 		if (questionarioCompilatoRequest.getConsensoTrattamentoDatiRequest() != null) {
 			// Recupero dalla request:
@@ -249,8 +249,7 @@ public class QuestionarioCompilatoService {
 		// Se cittadino non ha mai dato il consenso, allora devo eseguire operazioni per
 		// la registrazione del consenso dati
 		if (!this.consensoCittadinoGiaDatoByCodiceFiscaleCittadino(codiceFiscaleCittadino)) {
-			CittadinoEntity cittadinoDBFetch = this.cittadinoService
-					.getCittadinoByCodiceFiscale(codiceFiscaleCittadino).get();
+			CittadinoEntity cittadinoDBFetch = this.cittadinoService.getCittadinoByCodiceFiscale(codiceFiscaleCittadino).get();
 			Date dateNow = new Date();
 			SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy");
 			q1Text = q1Text.replace("$dataConsenso", sdf.format(dateNow));
@@ -304,18 +303,18 @@ public class QuestionarioCompilatoService {
 		if (!questionarioCompilatoEntity.isPresent()) {
 			final String messaggioErrore = String.format("Questionario compilato con id=%s non presente in MySql",
 					idQuestionarioCompilato);
-			throw new QuestionarioCompilatoException(messaggioErrore, CodiceErroreEnum.QC01);
+			throw new QuestionarioCompilatoException(CodiceErroreEnum.QC01, messaggioErrore);
 		}
 		if (!questionarioCompilatoCollection.isPresent()) {
 			final String messaggioErrore = String.format("Questionario compilato con id=%s non presente in MongoDB",
 					idQuestionarioCompilato);
-			throw new QuestionarioCompilatoException(messaggioErrore, CodiceErroreEnum.QC02);
+			throw new QuestionarioCompilatoException(CodiceErroreEnum.QC02, messaggioErrore);
 		}
 
 		QuestionarioCompilatoEntity questionarioCompilato = questionarioCompilatoEntity.get();
 
 		if (questionarioCompilato.getStato().equals(StatoQuestionarioEnum.COMPILATA.getValue()))
-			throw new ServizioException("Il questionario risulta già compilato", CodiceErroreEnum.Q02);
+			throw new ServizioException(CodiceErroreEnum.Q02);
 
 		verificaTokenQuestionario(idQuestionarioCompilato, token);
 		compilaQuestionarioPerAnonimo(idQuestionarioCompilato, questionarioCompilatoAnonimoRequest,
@@ -331,13 +330,12 @@ public class QuestionarioCompilatoService {
 		Optional<QuestionarioCompilatoEntity> questionarioCompilatoOptional = this.questionarioCompilatoSQLRepository
 				.findById(idQuestionarioCompilato);
 		if (!questionarioCompilatoOptional.isPresent())
-			throw new ServizioException("Errore impossibile recuperare il questionario poichè inesistente su MySql",
-					CodiceErroreEnum.QT05);
+			throw new ServizioException(CodiceErroreEnum.QT05);
 
 		QuestionarioCompilatoEntity questionarioCompilato = questionarioCompilatoOptional.get();
 
 		if (questionarioCompilato.getStato().equals(StatoQuestionarioEnum.COMPILATA.getValue()))
-			throw new ServizioException("Il questionario risulta già compilato", CodiceErroreEnum.Q02);
+			throw new ServizioException(CodiceErroreEnum.Q02);
 
 		verificaTokenQuestionario(idQuestionarioCompilato, token);
 
@@ -356,7 +354,7 @@ public class QuestionarioCompilatoService {
 		} catch (ResourceNotFoundException ex) {
 			errorMessage = String.format("QuestionarioTemplate con id=%s non presente in MongoDB",
 					idQuestionarioTemplate);
-			throw new ServizioException(errorMessage, ex, CodiceErroreEnum.QT04);
+			throw new ServizioException(CodiceErroreEnum.QT04, errorMessage, ex);
 		}
 		return questionarioCompilatoBean;
 	}
@@ -364,12 +362,10 @@ public class QuestionarioCompilatoService {
 	public void verificaTokenQuestionario(String idQuestionario, String token) throws ParseException {
 		QuestionarioInviatoOnlineEntity tokenQuestionario = questionarioInviatoOnlineRepository
 				.findByIdQuestionarioCompilatoAndToken(idQuestionario, token)
-				.orElseThrow(() -> new QuestionarioCompilatoException(
-						String.format("token non valido per idQuestionario %s", idQuestionario), CodiceErroreEnum.T01));
+				.orElseThrow(() -> new QuestionarioCompilatoException(CodiceErroreEnum.T01, String.format("token non valido per idQuestionario %s", idQuestionario)));
 
 		if (isTokenExpired(tokenQuestionario)) {
-			throw new QuestionarioCompilatoException(
-					String.format("token scaduto per idQuestionario %s", idQuestionario), CodiceErroreEnum.T02);
+			throw new QuestionarioCompilatoException(CodiceErroreEnum.T02, String.format("token scaduto per idQuestionario %s", idQuestionario));
 		}
 	}
 

@@ -15,9 +15,9 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
+import it.pa.repdgt.shared.exception.BaseException;
 import it.pa.repdgt.shared.exception.CodiceErroreEnum;
 import it.pa.repdgt.shared.exception.ErrorResponseBuilder;
-import it.pa.repdgt.shared.exception.ZendeskException;
 import lombok.extern.slf4j.Slf4j;
 
 @RestControllerAdvice(basePackages = {"it.pa.repdgt"})
@@ -58,16 +58,15 @@ public class ApplicationExceptionHandler {
 	@ExceptionHandler(value = ResourceNotFoundException.class)
 	public Map<String, String> handleResourceNotFound(ResourceNotFoundException exc, HttpServletResponse response) {
 		log.error("Resource not found", exc);
-		return ErrorResponseBuilder.buildBusiness(
-				exc.getMessage(),
-				exc.getCodiceErroreEnum().toString(), response);
+		return ErrorResponseBuilder.buildBusiness(exc, response);
 	}
 
+	/** Tutte le eccezioni di business (BaseException, es. ZendeskException): codice e messaggio sono letti dall'eccezione. */
 	@ResponseStatus(value = HttpStatus.INTERNAL_SERVER_ERROR)
-	@ExceptionHandler(value = ZendeskException.class)
-	public Map<String, String> handleBusinessException(ZendeskException exc, HttpServletResponse response) {
+	@ExceptionHandler(value = BaseException.class)
+	public Map<String, String> handleBusinessException(BaseException exc, HttpServletResponse response) {
 		log.error("Business exception", exc);
-		return ErrorResponseBuilder.buildBusiness(exc.getMessage(), exc.getCodiceErroreEnum().toString(), response);
+		return ErrorResponseBuilder.buildBusiness(exc, response);
 	}
 
 	@ResponseStatus(value = HttpStatus.INTERNAL_SERVER_ERROR)

@@ -8,13 +8,21 @@ import lombok.Setter;
 @Getter
 @Setter
 public class QuestionarioTemplateException extends BaseException {
-	
-	public QuestionarioTemplateException(String messageException, Exception ex, CodiceErroreEnum codiceErroreEnum) {
-		super(messageException, ex);
-		this.codiceErroreEnum = codiceErroreEnum;
+
+	// Costruttori enum-first: titolo e messaggio utente vengono dal CodiceErroreEnum
+	public QuestionarioTemplateException(CodiceErroreEnum codiceErroreEnum) {
+		super(codiceErroreEnum);
 	}
-	
-	public QuestionarioTemplateException(String messageException, CodiceErroreEnum codiceErroreEnum) {
-		super(messageException, codiceErroreEnum);
+
+	public QuestionarioTemplateException(CodiceErroreEnum codiceErroreEnum, String dettaglio) {
+		super(codiceErroreEnum, dettaglio);
+	}
+
+	public QuestionarioTemplateException(CodiceErroreEnum codiceErroreEnum, Throwable causa) {
+		super(codiceErroreEnum, causa);
+	}
+
+	public QuestionarioTemplateException(CodiceErroreEnum codiceErroreEnum, String dettaglio, Throwable causa) {
+		super(codiceErroreEnum, dettaglio, causa);
 	}
 }

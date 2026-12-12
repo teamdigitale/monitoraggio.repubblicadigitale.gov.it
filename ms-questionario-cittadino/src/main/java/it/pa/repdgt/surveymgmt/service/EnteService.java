@@ -20,6 +20,6 @@ public class EnteService {
 	public EnteEntity getById(final Long idEnte) {
 		final String messaggioErrore = String.format("Ente con id %s non presente", idEnte);
 		return this.enteRepository.findById(idEnte)
-				.orElseThrow(() -> new ResourceNotFoundException(messaggioErrore, CodiceErroreEnum.C01));
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, messaggioErrore));
 	}
 }

@@ -65,7 +65,7 @@ public class SedeService {
 	public SedeEntity getSedeById(@NotNull Long idSede) {
 		String errorMessage = String.format("Sede con id=%s non presente", String.valueOf(idSede));
 		return this.sedeRepository.findById(idSede)
-				.orElseThrow(() -> new ResourceNotFoundException(errorMessage, CodiceErroreEnum.C01));
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, errorMessage));
 	}
 
 	@LogMethod
@@ -95,7 +95,7 @@ public class SedeService {
 		if (this.esisteSedeByNome(nomeSedeModified)) {
 			final String messaggioErrore = String.format("Errore Creazione Sede. Sede con nome='%s' già presente",
 					nomeSede);
-			throw new SedeException(messaggioErrore, CodiceErroreEnum.SD01);
+			throw new SedeException(CodiceErroreEnum.SD01, messaggioErrore);
 		}
 
 		final SedeEntity sede = this.sedeMapper.toEntityFrom(nuovaSedeRequest);
@@ -246,12 +246,12 @@ public class SedeService {
 	public void aggiornaSede(Long idSede, @Valid NuovaSedeRequest nuovaSedeRequest) {
 		if (!this.sedeRepository.existsById(idSede)) {
 			String errorMessage = String.format("La Sede con id = %s non esiste", idSede);
-			throw new SedeException(errorMessage, CodiceErroreEnum.SD02);
+			throw new SedeException(CodiceErroreEnum.SD02, errorMessage);
 		}
 		if (this.esisteSedeByNomeAndNotIdSede(nuovaSedeRequest.getNome(), idSede)) {
 			final String messaggioErrore = String.format("Errore Creazione Sede. Sede con nome='%s' già presente",
 					nuovaSedeRequest.getNome());
-			throw new SedeException(messaggioErrore, CodiceErroreEnum.SD02);
+			throw new SedeException(CodiceErroreEnum.SD02, messaggioErrore);
 		}
 		// aggiorno la sede
 		SedeEntity sedeFetchDB = this.getSedeById(idSede);

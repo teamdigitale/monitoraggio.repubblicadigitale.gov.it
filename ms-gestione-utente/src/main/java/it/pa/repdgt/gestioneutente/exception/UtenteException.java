@@ -8,12 +8,20 @@ import lombok.Getter;
 public class UtenteException  extends BaseException	{
 	private static final long serialVersionUID = 4183828778797680729L;
 
-	public UtenteException(String exceptionMessage, CodiceErroreEnum codiceErroreEnum) {
-		super(exceptionMessage, codiceErroreEnum);
+	// Costruttori enum-first: titolo e messaggio utente vengono dal CodiceErroreEnum
+	public UtenteException(CodiceErroreEnum codiceErroreEnum) {
+		super(codiceErroreEnum);
 	}
-	
-	public UtenteException(String exceptionMessage, Exception ex, CodiceErroreEnum codiceErroreEnum) {
-		super(exceptionMessage, ex);
-		this.codiceErroreEnum = codiceErroreEnum;
+
+	public UtenteException(CodiceErroreEnum codiceErroreEnum, String dettaglio) {
+		super(codiceErroreEnum, dettaglio);
+	}
+
+	public UtenteException(CodiceErroreEnum codiceErroreEnum, Throwable causa) {
+		super(codiceErroreEnum, causa);
+	}
+
+	public UtenteException(CodiceErroreEnum codiceErroreEnum, String dettaglio, Throwable causa) {
+		super(codiceErroreEnum, dettaglio, causa);
 	}
 }

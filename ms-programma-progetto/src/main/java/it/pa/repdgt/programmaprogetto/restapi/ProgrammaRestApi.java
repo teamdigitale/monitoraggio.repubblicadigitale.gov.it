@@ -94,7 +94,7 @@ public class ProgrammaRestApi {
 			@PathVariable(value = "idProgramma") Long idProgramma,
 			@RequestBody SceltaProfiloParam sceltaProfiloParam) {
 		if(!accessControServiceUtils.checkPermessoIdProgramma(sceltaProfiloParam, idProgramma))
-			throw new ProgrammaException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new ProgrammaException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		return this.programmaService.getSchedaProgrammaByIdAndSceltaProfilo(idProgramma, sceltaProfiloParam);
 	}
 	
@@ -115,7 +115,7 @@ public class ProgrammaRestApi {
 			@PathVariable(value = "idProgramma") final Long idProgramma,
 			@RequestBody @Valid final ProgrammaRequest programmaRequest) {
 		if(!accessControServiceUtils.checkPermessoIdProgramma(programmaRequest, idProgramma))
-			throw new ProgrammaException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new ProgrammaException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		WarningResource warningResource = this.programmaService.aggiornaProgramma(programmaRequest, idProgramma);
 		return warningResource;
 	}
@@ -128,7 +128,7 @@ public class ProgrammaRestApi {
 			@PathVariable(value = "idEnteGestore") Long idEnteGestore,
 			@RequestBody SceltaProfiloParam sceltaProfiloParam) {
 		if(!accessControServiceUtils.checkPermessoIdProgramma(sceltaProfiloParam, idProgramma))
-			throw new ProgrammaException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new ProgrammaException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.programmaService.assegnaEnteGestoreProgramma(idProgramma, idEnteGestore);
 	}
 	
@@ -140,7 +140,7 @@ public class ProgrammaRestApi {
 			@PathVariable(value = "idQuestionario") String idQuestionario,
 			@RequestBody SceltaProfiloParam sceltaProfiloParam) {
 		if(!accessControServiceUtils.checkPermessoIdProgramma(sceltaProfiloParam, idProgramma))
-			throw new ProgrammaException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new ProgrammaException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.programmaService.associaQuestionarioTemplateAProgramma(idProgramma, idQuestionario);
 	}
 	
@@ -151,7 +151,7 @@ public class ProgrammaRestApi {
 			@PathVariable(value = "idProgramma") Long idProgramma, 
 			@RequestBody TerminaRequest terminaRequest) throws ParseException {
 		if(!accessControServiceUtils.checkPermessoIdProgramma(terminaRequest, idProgramma))
-			throw new ProgrammaException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new ProgrammaException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		SimpleDateFormat sdf= new SimpleDateFormat("dd-MM-yyyy");
 		this.programmaService.terminaProgramma(idProgramma, sdf.parse(terminaRequest.getDataTerminazione()));
 	}
@@ -162,7 +162,7 @@ public class ProgrammaRestApi {
 	public void cancellazioneProgramma(@PathVariable(value = "idProgramma") Long idProgramma,
 			@RequestBody SceltaProfiloParam sceltaProfiloParam) {
 		if(!accessControServiceUtils.checkPermessoIdProgramma(sceltaProfiloParam, idProgramma))
-			throw new ProgrammaException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new ProgrammaException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.programmaService.cancellazioneProgramma(idProgramma);
 	}
 	

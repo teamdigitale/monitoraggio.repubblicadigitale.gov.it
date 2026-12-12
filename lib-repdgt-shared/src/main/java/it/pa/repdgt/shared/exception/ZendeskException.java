@@ -6,14 +6,21 @@ import lombok.Setter;
 @Getter
 @Setter
 public class ZendeskException extends BaseException {
-    
-    public ZendeskException(String messageException, Exception ex, CodiceErroreEnum codiceErroreEnum) {
-        super(messageException, ex);
-        this.codiceErroreEnum = codiceErroreEnum;
-    }
 
-    public ZendeskException(String messageException, CodiceErroreEnum codiceErroreEnum) {
-        super(messageException, codiceErroreEnum);
-    }
-    
+	// Costruttori enum-first: titolo e messaggio utente vengono dal CodiceErroreEnum
+	public ZendeskException(CodiceErroreEnum codiceErroreEnum) {
+		super(codiceErroreEnum);
+	}
+
+	public ZendeskException(CodiceErroreEnum codiceErroreEnum, String dettaglio) {
+		super(codiceErroreEnum, dettaglio);
+	}
+
+	public ZendeskException(CodiceErroreEnum codiceErroreEnum, Throwable causa) {
+		super(codiceErroreEnum, causa);
+	}
+
+	public ZendeskException(CodiceErroreEnum codiceErroreEnum, String dettaglio, Throwable causa) {
+		super(codiceErroreEnum, dettaglio, causa);
+	}
 }

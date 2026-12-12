@@ -40,11 +40,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.bson.json.JsonObject;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.server.ResponseStatusException;
 
 import javax.annotation.PostConstruct;
 import org.springframework.transaction.annotation.Transactional;
@@ -143,7 +141,7 @@ public class CittadiniServizioService implements DomandeStrutturaQ1AndQ2Constant
             final String messaggioErrore = String.format(
                     "Servizio non accessibile per l'utente con codice fiscale '%s in quanto non risulta il creatore del servizio'",
                     codiceFiscaleUtenteLoggato);
-            throw new ServizioException(messaggioErrore, CodiceErroreEnum.A02);
+            throw new ServizioException(CodiceErroreEnum.A02, messaggioErrore);
         }
 
         // Recupero tutti i cittadini del servizion con id idServizio in base ai filtri
@@ -212,7 +210,7 @@ public class CittadiniServizioService implements DomandeStrutturaQ1AndQ2Constant
             final String messaggioErrore = String.format(
                     "Servizio non accessibile per l'utente con codice fiscale '%s in quanto non risulta il creatore del servizio'",
                     sceltaProfilo.getCfUtenteLoggato());
-            throw new ServizioException(messaggioErrore, CodiceErroreEnum.A02);
+            throw new ServizioException(CodiceErroreEnum.A02, messaggioErrore);
         }
         return filtroListaCittadiniServizio.getStatiQuestionario().isEmpty()
                 ? this.getAllStatiQuestionarioByProfilazioneAndFiltro(idServizio, filtroListaCittadiniServizio)
@@ -259,7 +257,7 @@ public class CittadiniServizioService implements DomandeStrutturaQ1AndQ2Constant
             final String messaggioErrore = String.format(
                     "Servizio non accessibile per l'utente con codice fiscale '%s in quanto non risulta il creatore del servizio'",
                     nuovoCittadinoRequest.getCfUtenteLoggato());
-            throw new ServizioException(messaggioErrore, CodiceErroreEnum.A02);
+            throw new ServizioException(CodiceErroreEnum.A02, messaggioErrore);
         }
         final List<CittadinoEntity> cittadinoDBFetchList = this.cittadinoService
                 .getCittadinoByCodiceFiscaleList(
@@ -270,7 +268,7 @@ public class CittadiniServizioService implements DomandeStrutturaQ1AndQ2Constant
                 final String messaggioErrore = String.format(
                         "Cittadino gia' esistente",
                         cittadinoDBFetchList.get(0).getCodiceFiscale());
-                throw new CittadinoException(messaggioErrore, CodiceErroreEnum.U07);
+                throw new CittadinoException(CodiceErroreEnum.U01, messaggioErrore);
             }
             cittadino = cittadinoDBFetchList.get(0);
         } else {
@@ -278,20 +276,17 @@ public class CittadiniServizioService implements DomandeStrutturaQ1AndQ2Constant
                     && !nuovoCittadinoRequest.getCodiceFiscale().isEmpty()) {
                 codiceFiscaleDecrypted = EncodeUtils.decrypt(nuovoCittadinoRequest.getCodiceFiscale());
                 if (codiceFiscaleDecrypted.length() != 16)
-                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                            "Il codice fiscale deve essere composto da 16 caratteri");
+                    throw new CittadinoException(CodiceErroreEnum.CIT04);
                 ConfigurazioneMinorenniDto configurazioneMinorenniDto = configurazioneMinorenniService
                         .getConfigurazioneMinorenniByIdServizioOrIdProgramma(idServizio, null);
                 if (!isCittadinoMaggiorenne(codiceFiscaleDecrypted)) {
                     if (configurazioneMinorenniDto.getId() != null
                             && !new Date().before(configurazioneMinorenniDto.getDataDecorrenza())) {
                         if (!isCittadinoMaggioreUgualeDi14(codiceFiscaleDecrypted)) {
-                            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                                    "Il cittadino deve avere almeno 14 anni");
+                            throw new CittadinoException(CodiceErroreEnum.CIT05);
                         }
                     } else
-                        throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                                "Il cittadino deve essere maggiorenne");
+                        throw new CittadinoException(CodiceErroreEnum.CIT06);
                 }
                 nuovoCittadinoRequest.setCodiceFiscale(EncodeUtils.encrypt(codiceFiscaleDecrypted));
             }
@@ -304,7 +299,7 @@ public class CittadiniServizioService implements DomandeStrutturaQ1AndQ2Constant
                     "Cittadino gia' esistente sul Servizio con id=%s",
                     cittadino.getCodiceFiscale(),
                     idServizio);
-            throw new CittadinoException(messaggioErrore, CodiceErroreEnum.U23);
+            throw new CittadinoException(CodiceErroreEnum.U23, messaggioErrore);
         }
         cittadino.setDataOraAggiornamento(new Date());
         cittadino = cittadinoRepository.saveAndFlush(cittadino);
@@ -336,25 +331,23 @@ public class CittadiniServizioService implements DomandeStrutturaQ1AndQ2Constant
             final String messaggioErrore = String.format(
                     "Servizio non accessibile per l'utente con codice fiscale '%s in quanto non risulta il creatore del servizio'",
                     nuovoCittadinoRequest.getCfUtenteLoggato());
-            throw new ServizioException(messaggioErrore, CodiceErroreEnum.A02);
+            throw new ServizioException(CodiceErroreEnum.A02, messaggioErrore);
         }
         if (nuovoCittadinoRequest.getCodiceFiscale() != null && !nuovoCittadinoRequest.getCodiceFiscale().isEmpty()) {
             codiceFiscaleDecrypted = EncodeUtils.decrypt(nuovoCittadinoRequest.getCodiceFiscale());
             codiceFiscaleDecrypted = codiceFiscaleDecrypted.toUpperCase();
             if (codiceFiscaleDecrypted.length() != 16)
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                        "Il codice fiscale deve essere composto da 16 caratteri");
+                throw new CittadinoException(CodiceErroreEnum.CIT04);
                         ConfigurazioneMinorenniDto configurazioneMinorenniDto = configurazioneMinorenniService
                         .getConfigurazioneMinorenniByIdServizioOrIdProgramma(idServizio, null);
 
                 if(!isCittadinoMaggiorenne(codiceFiscaleDecrypted)){
                     if (configurazioneMinorenniDto.getId() != null && !new Date().before(configurazioneMinorenniDto.getDataDecorrenza())) {
                         if (!isCittadinoMaggioreUgualeDi14(codiceFiscaleDecrypted)) {
-                            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                                    "Il cittadino deve avere almeno 14 anni");
+                            throw new CittadinoException(CodiceErroreEnum.CIT05);
                         }
                     } else
-                        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Il cittadino deve essere maggiorenne");
+                        throw new CittadinoException(CodiceErroreEnum.CIT06);
                 }
             nuovoCittadinoRequest.setCodiceFiscale(EncodeUtils.encrypt(codiceFiscaleDecrypted));
         }
@@ -373,7 +366,7 @@ public class CittadiniServizioService implements DomandeStrutturaQ1AndQ2Constant
                 final String messaggioErrore = String.format(
                         "Cittadino gia' esistente",
                         cittadinoDBFetchList.get(0).getCodiceFiscale());
-                throw new CittadinoException(messaggioErrore, CodiceErroreEnum.U07);
+                throw new CittadinoException(CodiceErroreEnum.U01, messaggioErrore);
             }
             cittadino = cittadinoDBFetchList.get(0);
             nuovoCittadino = false;
@@ -388,7 +381,7 @@ public class CittadiniServizioService implements DomandeStrutturaQ1AndQ2Constant
                     "Cittadino gia' esistente sul Servizio con id=%s",
                     cittadino.getCodiceFiscale(),
                     idServizio);
-            throw new CittadinoException(messaggioErrore, CodiceErroreEnum.U23);
+            throw new CittadinoException(CodiceErroreEnum.U23, messaggioErrore);
         }
         cittadino.setDataOraAggiornamento(new Date());
         cittadino = cittadinoRepository.saveAndFlush(cittadino);
@@ -434,7 +427,7 @@ public class CittadiniServizioService implements DomandeStrutturaQ1AndQ2Constant
             Date dataDiNascita = estraiDataDiNascita(codiceFiscale);
             return isMaggiorenne(dataDiNascita);
         } catch (ParseException e) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Errore nella data di nascita");
+            throw new CittadinoException(CodiceErroreEnum.CIT07);
         }
     }
 
@@ -443,7 +436,7 @@ public class CittadiniServizioService implements DomandeStrutturaQ1AndQ2Constant
             Date dataDiNascita = estraiDataDiNascita(codiceFiscale);
             return isMaggioreUgualeDi14(dataDiNascita);
         } catch (ParseException e) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Errore nella data di nascita");
+            throw new CittadinoException(CodiceErroreEnum.CIT07);
         }
     }
 
@@ -563,7 +556,7 @@ public class CittadiniServizioService implements DomandeStrutturaQ1AndQ2Constant
                             + "Verifica che il templateQ3 con id={} esiste su MongoDB",
                     servizio.getId(), idQuestionarioTemplateQ3AssociatoAlServizio,
                     idQuestionarioTemplateQ3AssociatoAlServizio);
-            throw new QuestionarioCompilatoException(messaggioErrore, CodiceErroreEnum.QT08);
+            throw new QuestionarioCompilatoException(CodiceErroreEnum.QT08, messaggioErrore);
         }
 
         List<DatiIstanza> sezioniQuestionarioTemplateIstanze = new ArrayList<>();
@@ -696,7 +689,7 @@ public class CittadiniServizioService implements DomandeStrutturaQ1AndQ2Constant
         List<CittadinoUploadBean> esiti = new ArrayList<>();
 
         if (this.servizioSqlService.getServizioById(idServizio) == null) {
-            throw new ServizioException("Servizio con id " + idServizio + " non esistente", CodiceErroreEnum.S09);
+            throw new ServizioException(CodiceErroreEnum.S09, "Servizio con id " + idServizio + " non esistente");
         }
 
         // Verifico se il facilitatore è il creatore di quel servizio
@@ -705,7 +698,7 @@ public class CittadiniServizioService implements DomandeStrutturaQ1AndQ2Constant
             final String messaggioErrore = String.format(
                     "Servizio non accessibile per l'utente con codice fiscale '%s in quanto non risulta il creatore del servizio'",
                     codiceFiscaleUtenteLoggato);
-            throw new ServizioException(messaggioErrore, CodiceErroreEnum.A02);
+            throw new ServizioException(CodiceErroreEnum.A02, messaggioErrore);
         }
 
         try {
@@ -764,7 +757,7 @@ public class CittadiniServizioService implements DomandeStrutturaQ1AndQ2Constant
 
             return esiti;
         } catch (IOException e) {
-            throw new ServizioException("Impossibile effettuare upload lista cittadini", e, CodiceErroreEnum.CIT01);
+            throw new ServizioException(CodiceErroreEnum.CIT01, e);
         }
     }
 

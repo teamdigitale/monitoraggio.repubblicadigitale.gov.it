@@ -1,5 +1,7 @@
 package it.pa.repdgt.surveymgmt.restapi;
 
+import it.pa.repdgt.shared.exception.CodiceErroreEnum;
+import it.pa.repdgt.surveymgmt.exception.RegistroAttivitaException;
 import it.pa.repdgt.shared.entity.RegistroAttivitaEntity;
 import it.pa.repdgt.shared.restapi.param.SceltaProfiloParam;
 import it.pa.repdgt.surveymgmt.model.FileUpdated;
@@ -7,10 +9,8 @@ import it.pa.repdgt.surveymgmt.model.URIPresigned;
 import it.pa.repdgt.surveymgmt.service.RegistroAttivitaService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 
 import javax.persistence.Entity;
 import javax.persistence.EntityNotFoundException;
@@ -30,7 +30,7 @@ public class RegistroAttivitaRestApi {
         try {
             return registroAttivitaService.saveRegistroAttivita(registroAttivitaEntity);
         } catch (IllegalArgumentException e) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Sede non trovata");
+            throw new RegistroAttivitaException(CodiceErroreEnum.RA03, e);
         }
     }
 
@@ -47,8 +47,7 @@ public class RegistroAttivitaRestApi {
         try {
             return registroAttivitaService.getRegistroAttivita(page, size, sceltaProfiloParam);
         } catch (IllegalArgumentException e) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
-                    "Non hai i permessi per accedere a questa pagina");
+            throw new RegistroAttivitaException(CodiceErroreEnum.RA04, e);
         }
     }
 

@@ -68,7 +68,7 @@ public class CittadinoService {
 	public CittadinoEntity getCittadinoById(Long idCittadino) {
 		String errorMessage = String.format("Cittadino con id=%s non presente", String.valueOf(idCittadino));
 		return this.cittadinoRepository.findById(idCittadino)
-				.orElseThrow(() -> new ResourceNotFoundException(errorMessage, CodiceErroreEnum.C01));
+				.orElseThrow(() -> new ResourceNotFoundException(CodiceErroreEnum.C01, errorMessage));
 	}
 
 	@LogMethod
@@ -81,7 +81,7 @@ public class CittadinoService {
 
 		if (!RuoloUtenteEnum.FAC.toString().equals(codiceRuoloUtente)
 				&& !RuoloUtenteEnum.VOL.toString().equals(codiceRuoloUtente)) {
-			throw new CittadinoException(CodiceErroreEnum.U06.getDescrizioneErrore(), CodiceErroreEnum.U06);
+			throw new CittadinoException(CodiceErroreEnum.U06);
 		}
 
 		Page<CittadinoProjection> cittadiniProjection = this
@@ -133,7 +133,7 @@ public class CittadinoService {
 
 		if (!RuoloUtenteEnum.FAC.toString().equals(codiceRuoloUtente)
 				&& !RuoloUtenteEnum.VOL.toString().equals(codiceRuoloUtente)) {
-			throw new CittadinoException(CodiceErroreEnum.U06.getDescrizioneErrore(), CodiceErroreEnum.U06);
+			throw new CittadinoException(CodiceErroreEnum.U06);
 		}
 
 		List<SedeProjection> listaSediProjection = this.sedeService
@@ -211,7 +211,7 @@ public class CittadinoService {
 	public Optional<CittadinoEntity> getCittadinoByCodiceFiscale(
 			final String codiceFiscale) {
 		if (codiceFiscale == null || codiceFiscale.isEmpty())
-			throw new CittadinoException("ERRORE: occorre definire il CF", CodiceErroreEnum.U08);
+			throw new CittadinoException(CodiceErroreEnum.U08);
 		return cittadinoRepository.findByCodiceFiscale(codiceFiscale);
 	}
 
@@ -220,7 +220,7 @@ public class CittadinoService {
 	public List<CittadinoEntity> getCittadinoByCodiceFiscaleList(
 			final String codiceFiscale) {
 		if (codiceFiscale == null || codiceFiscale.isEmpty())
-			throw new CittadinoException("ERRORE: occorre definire il CF", CodiceErroreEnum.U08);
+			throw new CittadinoException(CodiceErroreEnum.U08);
 		return cittadinoRepository.findAllByCodiceFiscale(codiceFiscale);
 	}
 
@@ -238,7 +238,7 @@ public class CittadinoService {
 		String errorMessage = null;
 		if (!this.cittadinoRepository.findById(id).isPresent()) {
 			errorMessage = String.format("Impossibile aggiornare il cittadino. Cittadino con id=%s non presente", id);
-			throw new CittadinoException(errorMessage, CodiceErroreEnum.CIT02);
+			throw new CittadinoException(CodiceErroreEnum.CIT02, errorMessage);
 		}
 		CittadinoEntity cittadinoFetchDb = this.cittadinoRepository.findById(id).get();
 
@@ -246,7 +246,7 @@ public class CittadinoService {
 				id).isEmpty()) {
 			errorMessage = String.format(
 					"Impossibile aggiornare il cittadino. Cittadino con codice fiscale o numero documento già esistente");
-			throw new CittadinoException(errorMessage, CodiceErroreEnum.U07);
+			throw new CittadinoException(CodiceErroreEnum.U01, errorMessage);
 		}
 
 		CittadinoEntity cittadinoEntity = this.cittadinoMapper.toEntityFrom(cittadinoRequest);
@@ -268,7 +268,7 @@ public class CittadinoService {
 			if (!optionalQuestionarioCompilatoCollection.isPresent()) {
 				final String messaggioErrore = String.format("Questionario compilato con id=%s non presente in MongoDB",
 						idQuestionarioCompilato);
-				throw new QuestionarioCompilatoException(messaggioErrore, CodiceErroreEnum.QC02);
+				throw new QuestionarioCompilatoException(CodiceErroreEnum.QC02, messaggioErrore);
 			}
 
 			final QuestionarioCompilatoCollection questionarioCompilatoDBMongoFetch = optionalQuestionarioCompilatoCollection

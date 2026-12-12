@@ -13,13 +13,20 @@ import lombok.Setter;
 @ResponseStatus(code = HttpStatus.INTERNAL_SERVER_ERROR)
 public class ValidationException extends BaseException {
 
-    public ValidationException(String messageException, Exception ex, CodiceErroreEnum codiceErroreEnum) {
-		super(messageException, ex);
-		this.codiceErroreEnum = codiceErroreEnum;
+	// Costruttori enum-first: titolo e messaggio utente vengono dal CodiceErroreEnum
+	public ValidationException(CodiceErroreEnum codiceErroreEnum) {
+		super(codiceErroreEnum);
 	}
-	
-	public ValidationException(String messageException, CodiceErroreEnum codiceErroreEnum) {
-		super(messageException, codiceErroreEnum);
+
+	public ValidationException(CodiceErroreEnum codiceErroreEnum, String dettaglio) {
+		super(codiceErroreEnum, dettaglio);
 	}
-    
+
+	public ValidationException(CodiceErroreEnum codiceErroreEnum, Throwable causa) {
+		super(codiceErroreEnum, causa);
+	}
+
+	public ValidationException(CodiceErroreEnum codiceErroreEnum, String dettaglio, Throwable causa) {
+		super(codiceErroreEnum, dettaglio, causa);
+	}
 }

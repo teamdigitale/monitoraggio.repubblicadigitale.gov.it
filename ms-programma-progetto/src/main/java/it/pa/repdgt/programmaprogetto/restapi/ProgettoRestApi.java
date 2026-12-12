@@ -103,7 +103,7 @@ public class ProgettoRestApi {
 			@PathVariable(value = "idProgetto") Long idProgetto,
 			@RequestBody SceltaProfiloParam sceltaProfiloParam) {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(sceltaProfiloParam, idProgetto))
-			throw new ProgettoException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new ProgettoException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		return this.progettoService.getSchedaProgettoByIdAndSceltaProfilo(idProgetto, sceltaProfiloParam);
 	}
 	
@@ -123,7 +123,7 @@ public class ProgettoRestApi {
 	public WarningResource aggiornaProgetto(@PathVariable(value = "idProgetto") Long idProgetto,
 								 @RequestBody @Valid ProgettoRequest progettoRequest) {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(progettoRequest, idProgetto))
-			throw new ProgettoException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new ProgettoException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		WarningResource warningResource = this.progettoService.aggiornaProgetto(progettoRequest, idProgetto);
 		return warningResource;
 	}
@@ -136,7 +136,7 @@ public class ProgettoRestApi {
 			@PathVariable(value = "idEnteGestore") Long idEnteGest,
 			@RequestBody SceltaProfiloParam sceltaProfiloParama) {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(sceltaProfiloParama, idProgetto))
-			throw new ProgettoException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new ProgettoException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.progettoService.assegnaEnteGestoreProgetto(idProgetto, idEnteGest);
 	}
 	
@@ -147,7 +147,7 @@ public class ProgettoRestApi {
 			@PathVariable(value = "idProgetto") Long idProgetto, 
 			@RequestBody TerminaRequest terminaRequest) throws ParseException {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(terminaRequest, idProgetto))
-			throw new ProgettoException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new ProgettoException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		SimpleDateFormat sdf= new SimpleDateFormat("dd-MM-yyyy");
 		this.progettoService.terminaProgetto(idProgetto, sdf.parse(terminaRequest.getDataTerminazione()));
 	}
@@ -158,7 +158,7 @@ public class ProgettoRestApi {
 	public void cancellazioneProgetto(@PathVariable(value = "idProgetto") Long idProgetto,
 			@RequestBody SceltaProfiloParam sceltaProfiloParama) {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(sceltaProfiloParama, idProgetto))
-			throw new ProgettoException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new ProgettoException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.progettoService.cancellazioneProgetto(idProgetto);
 	}
 	
@@ -169,7 +169,7 @@ public class ProgettoRestApi {
 			@PathVariable(value = "idProgetto") Long idProgetto,
 			@RequestBody SceltaProfiloParam sceltaProfiloParama) {
 		if(!accessControServiceUtils.checkPermessoIdProgetto(sceltaProfiloParama, idProgetto))
-			throw new ProgettoException(ERROR_MESSAGE_PERMESSO, CodiceErroreEnum.A02);
+			throw new ProgettoException(CodiceErroreEnum.A02, ERROR_MESSAGE_PERMESSO);
 		this.progettoService.attivaProgetto(idProgetto);
 	}
 	

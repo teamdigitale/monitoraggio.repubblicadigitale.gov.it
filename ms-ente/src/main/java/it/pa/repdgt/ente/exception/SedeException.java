@@ -6,12 +6,21 @@ import lombok.Getter;
 
 @Getter
 public class SedeException extends BaseException {
-	public SedeException(String exceptionMessage, CodiceErroreEnum codiceErroreEnum) {
-		super(exceptionMessage, codiceErroreEnum);
+
+	// Costruttori enum-first: titolo e messaggio utente vengono dal CodiceErroreEnum
+	public SedeException(CodiceErroreEnum codiceErroreEnum) {
+		super(codiceErroreEnum);
 	}
-	
-	public SedeException(String exceptionMessage, Exception ex, CodiceErroreEnum codiceErroreEnum) {
-		super (exceptionMessage, ex);
-		this.codiceErroreEnum = codiceErroreEnum;
+
+	public SedeException(CodiceErroreEnum codiceErroreEnum, String dettaglio) {
+		super(codiceErroreEnum, dettaglio);
+	}
+
+	public SedeException(CodiceErroreEnum codiceErroreEnum, Throwable causa) {
+		super(codiceErroreEnum, causa);
+	}
+
+	public SedeException(CodiceErroreEnum codiceErroreEnum, String dettaglio, Throwable causa) {
+		super(codiceErroreEnum, dettaglio, causa);
 	}
 }

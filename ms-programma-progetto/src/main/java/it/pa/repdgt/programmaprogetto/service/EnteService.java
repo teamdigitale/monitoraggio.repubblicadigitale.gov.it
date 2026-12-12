@@ -38,8 +38,7 @@ public class EnteService {
 	@LogExecutionTime
 	public EnteEntity getEnteById(Long idEnte) {
 		String errorMessage = String.format("Ente con id=%s non presente", idEnte);
-		return this.enteRepository.findById(idEnte)
-				.orElseThrow( () -> new ResourceNotFoundException(errorMessage) );
+		return this.enteRepository.findById(idEnte).orElseThrow( () -> new ResourceNotFoundException(CodiceErroreEnum.C01, errorMessage) );
 	}
 	
 	@LogMethod
@@ -71,7 +70,7 @@ public class EnteService {
 						   try {
 							this.storicoService.storicizzaEntePartner(ente, StatoEnum.TERMINATO.getValue());
 						} catch (Exception e) {
-							throw new ProgrammaException("Impossibile Storicizzare Ente", CodiceErroreEnum.C02);
+							throw new ProgrammaException(CodiceErroreEnum.C02);
 						}
 						   this.terminaEntePartner(ente);
 					   }

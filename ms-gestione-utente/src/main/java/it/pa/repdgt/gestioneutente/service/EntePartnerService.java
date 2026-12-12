@@ -29,6 +29,6 @@ public class EntePartnerService {
 	public EntePartnerEntity findEntePartnerByIdProgettoAndIdEnte(Long idEnte, Long idProgetto) {
 		String messaggioErrore = String.format("ente partner non presente per idEnte %s, idProgetto %s", idEnte, idProgetto);
 		return this.entePartnerRepository.findById(new EntePartnerKey(idProgetto, idEnte))
-				.orElseThrow(() -> new UtenteException(messaggioErrore, CodiceErroreEnum.EN24));
+				.orElseThrow(() -> new UtenteException(CodiceErroreEnum.EN24, messaggioErrore));
 	}
 }
